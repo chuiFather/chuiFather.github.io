@@ -54,8 +54,8 @@
     "code": "PUZZLE-OPEN",
     "reward": "coins",
     "amount": 500,
-    "start": "2026-11-20",
-    "end": "2027-02-18",
+    "start": "2026-11-28",
+    "end": "2027-02-27",
     "label": "동전 500 + 이동 +5 2개 (오픈 기념)",
     "label_en": "500 Coins + 2 Moves +5 (Grand Opening)"
   },
@@ -64,8 +64,8 @@
     "code": "PUZZLE-OPEN",
     "reward": "moves",
     "amount": 2,
-    "start": "2026-11-20",
-    "end": "2027-02-18",
+    "start": "2026-11-28",
+    "end": "2027-02-27",
     "label": "동전 500 + 이동 +5 2개 (오픈 기념)",
     "label_en": "500 Coins + 2 Moves +5 (Grand Opening)"
   },
