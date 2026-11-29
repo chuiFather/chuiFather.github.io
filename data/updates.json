@@ -90,6 +90,16 @@
     "body_en": "Help Captain Chui grow the space station!\n\n• Grand Opening event: check in for 7 days to get the limited crew \"Starry\" (until Nov 21)\n• 117 crew: you get 1 Recruit Ticket every 80 minutes, and meeting the same crew again raises its stars\n• 4 kinds of exploration: do well in the mini-games for up to +50% rewards\n• 15 Boost Puzzle stages: solve them for 2× production (bottom of the Explore tab)\n• Production keeps going while the app is closed! Claim the Gift Box at the top when you come back\n\nIf anything is unclear, tap the yellow ? button at the top."
   },
   {
+    "app": "puzzle",
+    "id": 1,
+    "version": "0.1.0",
+    "date": "2026-11-28",
+    "title": "츄이의 퍼즐놀이 문을 열었어요!",
+    "body": "퍼즐 여덟 가지와 오늘의 도전이 기다려요. 매일 들어와 출석 선물과 미션을 받고, 친구 29마리를 모두 만나 보세요!",
+    "title_en": "Chui's Puzzle Play is open!",
+    "body_en": "Eight puzzle modes and a Daily Challenge are waiting. Check in every day for gifts and missions, and collect all 29 friends!"
+  },
+  {
     "app": "defense",
     "id": 2,
     "version": "0.3.1",
