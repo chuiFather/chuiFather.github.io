@@ -47,7 +47,7 @@
   },
   {
     "id": "idle", "show": false, "status": "dev", "collab_live": false,
-    "name": "츄이 키우기", "name_en": "Chui Idle RPG",
+    "name": "츄이와 길냥이", "name_en": "Chui and the Calico",
     "tagline": "방치형 RPG", "tagline_en": "Idle RPG",
     "desc": "", "desc_en": "", "icon": "", "page": "", "play": "", "onestore": "",
     "collab_code": "CHUI-IDLE"
