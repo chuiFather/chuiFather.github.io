@@ -1,6 +1,16 @@
 [
   {
     "app": "survivors",
+    "id": 6,
+    "version": "0.1.8",
+    "date": "2026-11-29",
+    "title": "새 버전 바로 받기",
+    "body": "• 스토어에 새 버전이 나오면 바로 받아요. 받은 뒤에 계속할 수 있어요 (산책 중이면 끝난 뒤에)\n• 기록·구매는 그대로 남아요",
+    "title_en": "Updates right away",
+    "body_en": "• When a new version is out, the game updates right away. You can keep playing after it updates (after your walk if you're on one)\n• Your progress and purchases stay"
+  },
+  {
+    "app": "survivors",
     "id": 5,
     "version": "0.1.7",
     "date": "2026-10-28",
