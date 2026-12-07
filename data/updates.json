@@ -1,6 +1,16 @@
 [
   {
     "app": "survivors",
+    "id": 7,
+    "version": "0.1.9",
+    "date": "2026-12-07",
+    "title": "산책 조작과 쿠폰 확인",
+    "body": "츄이를 움직이고 원하는 쪽으로 짖게 하는 방법을 더 쉽게 안내해요. 입력한 쿠폰과 지급 결과가 정확히 일치하도록 고쳤어요. 쿠폰을 확인하는 동안 진행 상태를 보여 주고 중복 입력을 막아요.",
+    "title_en": "Walk controls and coupon checks",
+    "body_en": "The walk guide explains how to move and aim Chui’s bark. Coupon rewards now match the submitted code. You can see when a coupon is being checked and cannot submit it twice."
+  },
+  {
+    "app": "survivors",
     "id": 6,
     "version": "0.1.8",
     "date": "2026-11-29",
@@ -61,6 +71,16 @@
   },
   {
     "app": "station",
+    "id": 11,
+    "version": "0.1.11",
+    "date": "2026-12-07",
+    "title": "광석 캐기와 드릴 안내",
+    "body": "위쪽 장면을 눌러 광석을 캐고 드릴을 사는 방법을 더 쉽게 안내해요. 쿠폰을 확인하는 동안 진행 상태를 보여 주고 중복 입력을 막아요.",
+    "title_en": "Mine ore and buy your first drill",
+    "body_en": "The guide shows where to tap for ore and how to buy a Mining Drill. You can see when a coupon is being checked and cannot submit it twice."
+  },
+  {
+    "app": "station",
     "id": 10,
     "version": "0.1.10",
     "date": "2026-10-28",
@@ -101,6 +121,16 @@
   },
   {
     "app": "puzzle",
+    "id": 2,
+    "version": "0.1.1",
+    "date": "2026-12-07",
+    "title": "친구를 밀어 합쳐요",
+    "body": "판을 밀 때 친구들이 움직이는 방향과 같은 친구 둘을 합치는 방법을 더 쉽게 안내해요. 쿠폰을 확인하는 동안 진행 상태를 보여 주고 중복 입력을 막아요.",
+    "title_en": "Slide matching friends together",
+    "body_en": "The slide puzzle guide shows how every friend moves and how two matching friends merge. You can see when a coupon is being checked and cannot submit it twice."
+  },
+  {
+    "app": "puzzle",
     "id": 1,
     "version": "0.1.0",
     "date": "2026-11-28",
@@ -108,6 +138,16 @@
     "body": "퍼즐 여덟 가지와 오늘의 도전이 기다려요. 매일 들어와 출석 선물과 미션을 받고, 친구 29마리를 모두 만나 보세요!",
     "title_en": "Chui's Puzzle Play is open!",
     "body_en": "Eight puzzle modes and a Daily Challenge are waiting. Check in every day for gifts and missions, and collect all 29 friends!"
+  },
+  {
+    "app": "defense",
+    "id": 3,
+    "version": "0.3.2",
+    "date": "2026-12-07",
+    "title": "크루 합성과 판매 안내",
+    "body": "같은 크루를 겹쳐 합치고 휴지통에 놓아 판매하는 방법을 더 쉽게 안내해요. 쿠폰을 확인하는 동안 진행 상태를 보여 주고 중복 입력을 막아요.",
+    "title_en": "Merge and sell your crew",
+    "body_en": "The guide shows how to merge matching crew and where to drop a crew member to sell them. You can see when a coupon is being checked and cannot submit it twice."
   },
   {
     "app": "defense",
