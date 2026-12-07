@@ -221,7 +221,7 @@ def art_for(app_id, lang):
 
 
 def game_page(a, lang):
-    """앱 소개 페이지 경로 (사이트 루트 기준). 우주정거장은 영어 소개 페이지가 없다."""
+    """앱 소개 페이지 경로 (사이트 루트 기준). 영어 홈에서는 영어 소개(<앱>/en/)가 있으면 그것을."""
     if not a.get("page"):
         return ""
     if lang == "en" and exists(a["page"] + "en/index.html"):

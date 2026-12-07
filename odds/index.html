@@ -1,16 +1,66 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>모집 확률 — 츄이의 우주정거장</title><style>
-:root{--bg:#1a1630;--panel:#26204a;--edge:#4a3f8a;--text:#ecebf7;--muted:#b9b4d6;--gold:#ffcd75}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);
+<title>모집 확률 — 츄이의 우주정거장</title>
+<meta name="description" content="츄이의 우주정거장 모집 확률: 모집권으로 나오는 크루의 등급별·크루별 확률을 공개합니다.">
+<meta name="theme-color" content="#1a1630">
+<link rel="canonical" href="https://chuifather.github.io/odds/">
+<link rel="alternate" hreflang="ko" href="https://chuifather.github.io/odds/"><link rel="alternate" hreflang="en" href="https://chuifather.github.io/en/odds/"><link rel="alternate" hreflang="x-default" href="https://chuifather.github.io/odds/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="츄이 시리즈">
+<meta property="og:title" content="모집 확률 — 츄이의 우주정거장"><meta property="og:description" content="츄이의 우주정거장 모집 확률: 모집권으로 나오는 크루의 등급별·크루별 확률을 공개합니다.">
+<meta property="og:url" content="https://chuifather.github.io/odds/"><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://chuifather.github.io/assets/games/station.webp"><meta property="og:image:width" content="1024"><meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="모집 확률 — 츄이의 우주정거장"><meta name="twitter:description" content="츄이의 우주정거장 모집 확률: 모집권으로 나오는 크루의 등급별·크루별 확률을 공개합니다."><meta name="twitter:image" content="https://chuifather.github.io/assets/games/station.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a1630;--panel:#26204a;--panel2:#2f2858;--edge:#4a3f8a;--text:#ecebf7;--muted:#b9b4d6;--gold:#ffcd75;--gold2:#ffe3a6;--gold3:#c9963f;--cyan:#73eff7;--shadow:#0d0b1c;--ease:cubic-bezier(.23,1,.32,1);color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);word-break:keep-all;overflow-wrap:break-word;
 font:16px/1.7 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
-main{max-width:760px;margin:0 auto;padding:32px 16px 64px}
-h1{color:var(--gold);font-size:1.6rem;line-height:1.3}h2{color:var(--gold);font-size:1.15rem;margin-top:2rem}
-a{color:#73eff7}table{width:100%;border-collapse:collapse;font-size:.9rem;display:block;overflow-x:auto}
+.skip{position:absolute;left:12px;top:-80px;z-index:9;background:var(--gold);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+header.top,main,footer{max-width:760px;margin:0 auto;padding:0 16px}
+header.top{padding-top:20px}
+header nav{display:flex;gap:8px;flex-wrap:wrap}
+main{padding-bottom:48px}
+h1,h2,h3,.chip,.btn{font-family:"Jua",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:400}
+h1{color:var(--gold);font-size:2rem;line-height:1.25;margin:1.4rem 0 .8rem;text-shadow:0 3px 0 var(--shadow);text-wrap:balance}
+h2{color:var(--gold);font-size:1.35rem;line-height:1.3;margin:2.2rem 0 .6rem;text-shadow:0 2px 0 var(--shadow)}
+h3{color:var(--gold);font-size:1.1rem;line-height:1.3;margin:1.6rem 0 .4rem}
+a{color:var(--cyan);text-underline-offset:3px}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--edge);border-radius:999px;background:var(--panel);color:var(--text);text-decoration:none;font-size:1rem;transition:border-color 150ms ease,transform 150ms var(--ease)}
+.chip:active{transform:scale(.97)}
+.chip.lang{margin-left:auto}
+.hero{display:flex;gap:14px;align-items:center;margin-top:1.4rem}
+.hero img{width:72px;height:72px;border-radius:16px;flex:none}
+.hero h1{margin:0}
+.tagline{color:var(--muted);margin:2px 0 0}
+.art{display:block;width:100%;height:auto;aspect-ratio:1024/500;margin:1.2rem 0 0;border:2px solid var(--edge);border-radius:14px;background:var(--panel2);box-shadow:0 4px 0 var(--shadow)}
+.card{background:var(--panel);border:2px solid var(--edge);border-radius:14px;padding:16px 18px;margin:16px 0;box-shadow:0 4px 0 var(--shadow)}
+.card p{margin:0}.card p+p,.card ul{margin-top:.6rem}
+.card ul{margin-bottom:0;padding-left:1.2rem}
+.stores{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.btn{flex:1 1 160px;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 14px;border-radius:12px;font-size:1.1rem;line-height:1.2;text-align:center;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform 140ms var(--ease),filter 140ms ease,background-color 140ms ease}
+.btn-play{color:var(--bg);background:linear-gradient(var(--gold2),var(--gold) 60%);box-shadow:0 3px 0 var(--gold3)}
+.btn-store{color:var(--text);background:var(--panel2);border:2px solid var(--cyan)}
+.btn:active{transform:translateY(2px) scale(.98)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;padding:0;margin:16px 0;list-style:none}
+.links a{display:inline-flex;align-items:center;min-height:40px}
+table{width:100%;border-collapse:collapse;font-size:.9rem;display:block;overflow-x:auto}
 th,td{border:1px solid var(--edge);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--panel)}
-hr{border:0;border-top:1px solid var(--edge);margin:2.5rem 0}.muted{color:var(--muted)}
-.card{background:var(--panel);border:2px solid var(--edge);border-radius:12px;padding:20px;margin:16px 0}
-</style></head><body><main>
+hr{border:0;border-top:2px solid var(--edge);margin:2.5rem 0}.muted{color:var(--muted)}
+code{background:var(--panel);padding:0 4px;border-radius:4px}
+footer{padding-bottom:48px;font-size:.85rem;color:var(--muted)}
+footer .line{border-top:2px solid var(--edge);padding-top:1rem}
+footer a{color:var(--muted)}
+@media (hover:hover) and (pointer:fine){.chip:hover{border-color:var(--cyan)}.btn-play:hover{filter:brightness(1.06)}.btn-store:hover{background:#3a3170}a:hover{text-decoration-thickness:2px}}
+@media (max-width:480px){h1{font-size:1.7rem}.hero img{width:60px;height:60px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style></head><body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><nav aria-label="사이트 메뉴"><a class="chip" href="/">츄이 시리즈</a><a class="chip" href="/station/">츄이의 우주정거장</a><a class="chip lang" href="/en/odds/" hreflang="en" lang="en">English</a></nav></header>
+<main id="main">
 <h1>모집 확률 공개 — 츄이의 우주정거장</h1>
 <p>모집권 1장으로 크루 1마리를 모집합니다 (10장 = 11마리). 모집권은 게임 안에서 시간이 지나면 생기고, 상점에서 구매할 수도 있습니다.</p>
 <ul>
@@ -1495,4 +1545,6 @@ hr{border:0;border-top:1px solid var(--edge);margin:2.5rem 0}.muted{color:var(--
 </tr>
 </tbody>
 </table>
-</main></body></html>
+</main>
+<footer><div class="line">개발자 chuiFather · 흑백너구리 · 문의 <a href="mailto:polalis715@gmail.com">polalis715@gmail.com</a></div></footer>
+</body></html>
