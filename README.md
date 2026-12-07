@@ -10,7 +10,11 @@
   - `data/coupons.json`: 쿠폰. `builtin: true` = 앱 core에 든 영구 쿠폰(사이트에만), 아니면 Firebase `coupons`에도. 기간 지난 쿠폰은 페이지가 알아서 숨김
 - Firebase에 넣을 값: `python3 tools/firebase_values.py [앱 id]` → PC 세션이 그 앱 Remote Config에 게시 (`collab_partners`·`notices`·`coupons`)
 - 앱 아이콘 `assets/icons/<id>.png` = 각 앱 `docs/store/icon_512.png` 사본 (확정된 것만)
-- **앱 저장소의 사이트 스크립트는 루트 `index.html`·`en/index.html`·`data/`·`tools/`·`assets/`를 덮어쓰지 않는다.**
+- 게임 카드 그림 `assets/games/<id>.webp`(영어 그림이 따로 있으면 `<id>_en.webp`) = 각 앱 `docs/store` 대표 이미지(1024×500) 사본: `python3 tools/make_images.py feature <id> <png> [en]` (Pillow). 스토어 대표 이미지를 바꾸면 같이 바꾼다
+- 공유 그림 `assets/og/series.png`(1200×630, 홈에 보이는 앱 아이콘 한 줄) = `python3 tools/make_images.py og`. 아이콘·`show`가 바뀌면 다시
+- `make_home.py`가 `sitemap.xml`(사이트 전체 페이지, 한/영 짝은 hreflang)·`robots.txt`도 만든다. 앱 저장소가 새 페이지(예: `/<앱>/odds/`)를 복사해 넣으면 `make_home.py`를 다시 돌려 커밋한다. 홈에 안 보이는 앱(`show: false`) 폴더는 sitemap에서 뺀다
+- 홈 `<head>`: 제목·설명·canonical·hreflang(ko/en/x-default=ko)·Open Graph·Twitter 카드·구조화 데이터(Organization·WebSite·출시 게임 VideoGame — 가격·평점처럼 확인 안 된 값은 넣지 않음)
+- **앱 저장소의 사이트 스크립트는 루트 `index.html`·`en/index.html`·`sitemap.xml`·`robots.txt`·`data/`·`tools/`·`assets/`를 덮어쓰지 않는다.**
 
 ## 츄이의 우주정거장 (`/station/`, 처리방침·확률은 루트 경로 유지)
 - https://chuifather.github.io/station/ — 게임 소개 (2026-10-19 루트에서 옮김)

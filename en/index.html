@@ -1,49 +1,112 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chui Series</title>
-<meta name="description" content="Cute pixel games starring Chui, a black-and-white parti Pomeranian">
+<title>Chui Series | Mobile Games Starring Chui the Pomeranian</title>
+<meta name="description" content="Mobile games starring Chui, a black-and-white parti Pomeranian. Out now: Chui&#x27;s Space Station, Chui Survivors, Chui Defense, Chui&#x27;s Puzzle Play. News, coupons and collab codes in one place.">
+<meta name="theme-color" content="#1a1630">
+<link rel="canonical" href="https://chuifather.github.io/en/">
+<link rel="alternate" hreflang="ko" href="https://chuifather.github.io/"><link rel="alternate" hreflang="en" href="https://chuifather.github.io/en/"><link rel="alternate" hreflang="x-default" href="https://chuifather.github.io/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Chui Series">
+<meta property="og:title" content="Chui Series | Mobile Games Starring Chui the Pomeranian"><meta property="og:description" content="Mobile games starring Chui, a black-and-white parti Pomeranian. Out now: Chui&#x27;s Space Station, Chui Survivors, Chui Defense, Chui&#x27;s Puzzle Play. News, coupons and collab codes in one place.">
+<meta property="og:url" content="https://chuifather.github.io/en/"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:image" content="https://chuifather.github.io/assets/og/series.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Chui series game icons">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Chui Series | Mobile Games Starring Chui the Pomeranian"><meta name="twitter:description" content="Mobile games starring Chui, a black-and-white parti Pomeranian. Out now: Chui&#x27;s Space Station, Chui Survivors, Chui Defense, Chui&#x27;s Puzzle Play. News, coupons and collab codes in one place.">
+<meta name="twitter:image" content="https://chuifather.github.io/assets/og/series.png"><meta name="twitter:image:alt" content="Chui series game icons">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#1a1630;--panel:#26204a;--panel2:#2f2858;--edge:#4a3f8a;--text:#ecebf7;--muted:#b9b4d6;--gold:#ffcd75;--cyan:#73eff7;--green:#a7f070}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);
+:root{--bg:#1a1630;--panel:#26204a;--panel2:#2f2858;--edge:#4a3f8a;--text:#ecebf7;--muted:#b9b4d6;--gold:#ffcd75;--gold2:#ffe3a6;--gold3:#c9963f;--cyan:#73eff7;--green:#a7f070;--shadow:#0d0b1c;--ease:cubic-bezier(.23,1,.32,1);color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);word-break:keep-all;overflow-wrap:break-word;
 font:16px/1.7 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
-main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
-h1,h2,.name{font-family:"Jua",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:400}
-h1{color:var(--gold);font-size:2rem;line-height:1.2;margin:0 0 4px}
-h2{color:var(--gold);font-size:1.3rem;margin:2.2rem 0 .6rem}
-a{color:var(--cyan)}.muted{color:var(--muted)}.small{font-size:.85rem}
-nav{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0 0;font-size:.95rem}
-.card{background:var(--panel);border:2px solid var(--edge);border-radius:12px;padding:16px;margin:10px 0}
-.games .card{margin:0}
-.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.game{display:flex;gap:14px;align-items:flex-start}
-.game img{width:72px;height:72px;border-radius:16px;image-rendering:pixelated;flex:none}
-.name{font-size:1.2rem;color:var(--text)}
-.badge{display:inline-block;font-size:.75rem;padding:0 8px;border-radius:99px;border:1px solid var(--edge);color:var(--muted);margin-left:4px;vertical-align:middle}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-80px;z-index:9;background:var(--gold);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+main,header.top{max-width:900px;margin:0 auto;padding:0 16px}
+header.top{padding-top:28px}
+main{padding-bottom:64px}
+h1,h2,h3,.btn,.chip{font-family:"Jua",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:400}
+h1{color:var(--gold);font-size:2.4rem;line-height:1.2;margin:0;text-shadow:0 3px 0 var(--shadow);text-wrap:balance}
+h2{color:var(--gold);font-size:1.45rem;line-height:1.3;margin:2.6rem 0 .8rem;scroll-margin-top:16px;text-shadow:0 2px 0 var(--shadow)}
+h3{margin:0;font-size:1.2rem;line-height:1.3;color:var(--text)}
+p{margin:0}
+a{color:var(--cyan);text-underline-offset:3px}
+.muted{color:var(--muted)}.small{font-size:.85rem}
+.titlebar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lead{color:var(--muted);margin-top:6px;font-size:1.05rem}.lead b{color:var(--text)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--edge);border-radius:999px;background:var(--panel);color:var(--text);text-decoration:none;font-size:1rem;transition:border-color 150ms ease,transform 150ms var(--ease)}
+.chip:active{transform:scale(.97)}
+.card{background:var(--panel);border:2px solid var(--edge);border-radius:14px;padding:16px;box-shadow:0 4px 0 var(--shadow)}
+.stack>.card+.card{margin-top:12px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.game{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.game .art{display:block;width:100%;height:auto;aspect-ratio:1024/500;background:var(--panel2);border-bottom:2px solid var(--edge)}
+.game .body{display:flex;flex-direction:column;gap:10px;flex:1;padding:14px 16px 16px}
+.head{display:flex;gap:12px;align-items:center;min-width:0}
+.head img{width:52px;height:52px;border-radius:12px;flex:none}
+.tagline{color:var(--muted);font-size:.85rem;margin-top:2px}
+.badge{display:inline-block;font-size:.75rem;line-height:1.6;padding:0 8px;border-radius:99px;border:1px solid var(--muted);color:var(--muted);margin-right:6px;vertical-align:1px}
 .badge.released{border-color:var(--green);color:var(--green)}
-.links{display:flex;gap:10px;flex-wrap:wrap;font-size:.9rem;margin-top:6px}
-.news .date{color:var(--muted);font-size:.85rem}.news b{color:var(--gold)}
+.desc{font-size:.92rem}
+.foot{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:2px}
+.stores{display:flex;gap:8px}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 12px;border-radius:12px;font-size:1.05rem;line-height:1.2;text-align:center;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform 140ms var(--ease),filter 140ms ease,background-color 140ms ease}
+.btn-play{color:var(--bg);background:linear-gradient(var(--gold2),var(--gold) 60%);box-shadow:0 3px 0 var(--gold3)}
+.btn-store{color:var(--text);background:var(--panel2);border:2px solid var(--cyan)}
+.btn:active{transform:translateY(2px) scale(.98)}
+.more{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:.88rem}
+.more a{display:inline-flex;align-items:center;min-height:40px}
+.news .date,.meta{color:var(--muted);font-size:.85rem}
+.news h3{color:var(--gold);font-size:1.1rem;margin:2px 0 4px}
 .ver{color:var(--cyan);font-weight:700}
-.code{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.code code{font:700 1.05rem/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--cyan);background:var(--panel2);padding:4px 10px;border-radius:8px;letter-spacing:.04em;word-break:break-all}
-button{font:inherit;font-size:.85rem;color:var(--bg);background:var(--gold);border:0;border-radius:8px;padding:4px 12px;cursor:pointer}
-footer{margin-top:3rem;border-top:1px solid var(--edge);padding-top:1rem;font-size:.85rem;color:var(--muted)}
+.how{color:var(--muted);font-size:.92rem;margin:-.2rem 0 .9rem}.how b{color:var(--text)}
+.codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.code{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 6px}
+.code code{display:inline-flex;align-items:center;min-height:44px;font:700 1.08rem/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--cyan);background:var(--panel2);padding:0 12px;border-radius:10px;letter-spacing:.04em;overflow-wrap:anywhere;user-select:all}
+.reward{font-size:.92rem}
+button.copy{display:inline-grid;align-items:center;justify-items:center;min-height:44px;padding:0 16px;font:700 .95rem/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--bg);background:var(--gold);border:0;border-radius:10px;box-shadow:0 3px 0 var(--gold3);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform 140ms var(--ease),background-color 160ms ease,box-shadow 160ms ease}
+button.copy>span{grid-area:1/1;transition:opacity 160ms ease,transform 200ms var(--ease)}
+button.copy .l-done{opacity:0;transform:translateY(4px)}
+button.copy.done{background:var(--green);box-shadow:0 3px 0 #5f9a35}
+button.copy.done .l-copy{opacity:0;transform:translateY(-4px)}
+button.copy.done .l-done{opacity:1;transform:none}
+button.copy:active{transform:translateY(2px) scale(.97)}
+@media (hover:hover) and (pointer:fine){
+.chip:hover{border-color:var(--cyan)}
+.btn-play:hover,button.copy:hover{filter:brightness(1.06)}
+.btn-store:hover{background:#3a3170}
+a:hover{text-decoration-thickness:2px}
+}
+footer{max-width:900px;margin:0 auto;padding:1rem 16px 48px;font-size:.85rem;color:var(--muted)}
+footer .line{border-top:2px solid var(--edge);padding-top:1rem}
 footer a{color:var(--muted)}
-</style></head><body><main>
-<h1>Chui Series</h1>
-<p class="muted">Cute pixel games starring <b>Chui</b>, a black-and-white parti Pomeranian</p>
-<nav><a href="#games">Games</a><a href="#news">News</a><a href="updates/">Update history</a><a href="#coupons">Coupons</a><a href="#collab">Collab codes</a><a href="../">한국어</a></nav>
+@media (max-width:480px){h1{font-size:2rem}header.top{padding-top:20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://chuifather.github.io/#org","name":"chuiFather","legalName":"흑백너구리","alternateName":["흑백너구리","Black and White Raccoon"],"url":"https://chuifather.github.io/","email":"polalis715@gmail.com"},{"@type":"WebSite","@id":"https://chuifather.github.io/#website","url":"https://chuifather.github.io/","name":"츄이 시리즈","alternateName":"Chui Series","inLanguage":["ko","en"],"publisher":{"@id":"https://chuifather.github.io/#org"}},{"@type":"VideoGame","name":"Chui's Space Station","alternateName":"츄이의 우주정거장","description":"A cute pixel idle game where Captain Chui the Pomeranian runs a space station with dog and cat crew.","applicationCategory":"GameApplication","operatingSystem":"Android","gamePlatform":"Android","author":{"@id":"https://chuifather.github.io/#org"},"publisher":{"@id":"https://chuifather.github.io/#org"},"url":"https://chuifather.github.io/station/","image":"https://chuifather.github.io/assets/games/station_en.webp","installUrl":"https://play.google.com/store/apps/details?id=com.chuifather.pomstation","sameAs":["https://play.google.com/store/apps/details?id=com.chuifather.pomstation","https://onesto.re/0001010710"]},{"@type":"VideoGame","name":"Chui Survivors","alternateName":"츄이 서바이버즈","description":"Chui the Pomeranian is out for a walk in the park. Survive 10 minutes against swarms of mosquitoes, pigeons and squirrels.","applicationCategory":"GameApplication","operatingSystem":"Android","gamePlatform":"Android","author":{"@id":"https://chuifather.github.io/#org"},"publisher":{"@id":"https://chuifather.github.io/#org"},"url":"https://chuifather.github.io/survivors/en/","image":"https://chuifather.github.io/assets/games/survivors.webp","installUrl":"https://play.google.com/store/apps/details?id=com.chuifather.pomsurvivors","sameAs":["https://play.google.com/store/apps/details?id=com.chuifather.pomsurvivors","https://onesto.re/0001010711"]},{"@type":"VideoGame","name":"Chui Defense","alternateName":"츄이 디펜스","description":"Merge two of the same crew to make them stronger! Stop pigeons and squirrels with your dog and cat crew in this cute merge defense.","applicationCategory":"GameApplication","operatingSystem":"Android","gamePlatform":"Android","author":{"@id":"https://chuifather.github.io/#org"},"publisher":{"@id":"https://chuifather.github.io/#org"},"url":"https://chuifather.github.io/defense/en/","image":"https://chuifather.github.io/assets/games/defense.webp","installUrl":"https://play.google.com/store/apps/details?id=com.chuifather.pomdefense","sameAs":["https://play.google.com/store/apps/details?id=com.chuifather.pomdefense","https://onesto.re/0001010712"]},{"@type":"VideoGame","name":"Chui's Puzzle Play","alternateName":"츄이의 퍼즐놀이","description":"Slide, match, sort, link and paint! Eight cozy puzzles and a Daily Challenge with Chui and pet friends.","applicationCategory":"GameApplication","operatingSystem":"Android","gamePlatform":"Android","author":{"@id":"https://chuifather.github.io/#org"},"publisher":{"@id":"https://chuifather.github.io/#org"},"url":"https://chuifather.github.io/puzzle/en/","image":"https://chuifather.github.io/assets/games/puzzle_en.webp","installUrl":"https://play.google.com/store/apps/details?id=com.chuifather.pommerge","sameAs":["https://play.google.com/store/apps/details?id=com.chuifather.pommerge","https://onesto.re/0001013820"]}]}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="titlebar"><h1>Chui Series</h1><a class="chip" href="../" hreflang="ko" lang="ko">한국어</a></div>
+<p class="lead">Mobile games starring <b>Chui</b>, a black-and-white parti Pomeranian, with dog and cat friends</p>
+<nav aria-label="Chui Series"><a class="chip" href="#games">Games</a><a class="chip" href="#news">News</a><a class="chip" href="#coupons">Coupons</a><a class="chip" href="#collab">Collab Codes</a><a class="chip" href="updates/">Update History</a></nav>
+</header>
+<main id="main">
 <h2 id="games">Games</h2>
-<div class="games"><div class="card game"><img src="../assets/icons/station.png" alt="" width="72" height="72"><div><span class="name">Chui&#x27;s Space Station</span><span class="badge released">Out now</span><div class="muted small">Idle space station with dogs and cats</div><div class="small">A cute pixel idle game where Captain Chui the Pomeranian runs a space station with dog and cat crew.</div><div class="links"><a href="https://play.google.com/store/apps/details?id=com.chuifather.pomstation">Google Play</a><a href="https://onesto.re/0001010710">ONE store</a><a href="../station/">More</a><a href="updates/#station">Update history</a></div></div></div><div class="card game"><img src="../assets/icons/survivors.png" alt="" width="72" height="72"><div><span class="name">Chui Survivors</span><span class="badge released">Out now</span><div class="muted small">Pixel survival with dogs and cats</div><div class="small">Chui the Pomeranian is out for a walk in the park. Survive 10 minutes against swarms of mosquitoes, pigeons and squirrels.</div><div class="links"><a href="https://play.google.com/store/apps/details?id=com.chuifather.pomsurvivors">Google Play</a><a href="https://onesto.re/0001010711">ONE store</a><a href="../survivors/en/">More</a><a href="updates/#survivors">Update history</a></div></div></div><div class="card game"><img src="../assets/icons/defense.png" alt="" width="72" height="72"><div><span class="name">Chui Defense</span><span class="badge released">Out now</span><div class="muted small">Merge defense with dogs and cats</div><div class="small">Merge two of the same crew to make them stronger! Stop pigeons and squirrels with your dog and cat crew in this cute pixel merge defense.</div><div class="links"><a href="https://play.google.com/store/apps/details?id=com.chuifather.pomdefense">Google Play</a><a href="https://onesto.re/0001010712">ONE store</a><a href="../defense/en/">More</a><a href="updates/#defense">Update history</a></div></div></div><div class="card game"><img src="../assets/icons/puzzle.png" alt="" width="72" height="72"><div><span class="name">Chui&#x27;s Puzzle Play</span><span class="badge released">Out now</span><div class="muted small">Puzzle collection with dogs and cats</div><div class="small">Slide, match, sort, link and paint! Eight cozy puzzles and a Daily Challenge with Chui and pet friends.</div><div class="links"><a href="https://play.google.com/store/apps/details?id=com.chuifather.pommerge">Google Play</a><a href="https://onesto.re/0001013820">ONE store</a><a href="../puzzle/en/">More</a><a href="updates/#puzzle">Update history</a></div></div></div><div class="card game"><img src="../assets/icons/town.png" alt="" width="72" height="72"><div><span class="name">Toasty Chui Cafe</span><span class="badge testing">Coming soon</span><div class="muted small">Dog cafe and farm sim</div><div class="small">Chui the Pomeranian runs a cozy dog cafe! Serve drinks and desserts, research recipes, hire friends as staff, decorate the shop and grow ingredients on the farm.</div><div class="links"><a href="../town/en/">More</a></div></div></div></div>
+<div class="games"><article class="card game"><img class="art" src="../assets/games/station_en.webp" alt="" width="1024" height="500" decoding="async"><div class="body"><div class="head"><img src="../assets/icons/station.png" alt="" width="52" height="52"><div><h3>Chui&#x27;s Space Station</h3><p class="tagline"><span class="badge released">Out now</span>Idle space station with dogs and cats</p></div></div><p class="desc">A cute pixel idle game where Captain Chui the Pomeranian runs a space station with dog and cat crew.</p><div class="foot"><div class="stores"><a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.chuifather.pomstation" aria-label="Get Chui&#x27;s Space Station on Google Play">Google Play</a><a class="btn btn-store" href="https://onesto.re/0001010710" aria-label="Get Chui&#x27;s Space Station on ONE store">ONE store</a></div><p class="more"><a href="../station/">About the Game</a><a href="updates/#station">Update History</a></p></div></div></article><article class="card game"><img class="art" src="../assets/games/survivors.webp" alt="" width="1024" height="500" decoding="async" loading="lazy"><div class="body"><div class="head"><img src="../assets/icons/survivors.png" alt="" width="52" height="52"><div><h3>Chui Survivors</h3><p class="tagline"><span class="badge released">Out now</span>Pixel survival with dogs and cats</p></div></div><p class="desc">Chui the Pomeranian is out for a walk in the park. Survive 10 minutes against swarms of mosquitoes, pigeons and squirrels.</p><div class="foot"><div class="stores"><a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.chuifather.pomsurvivors" aria-label="Get Chui Survivors on Google Play">Google Play</a><a class="btn btn-store" href="https://onesto.re/0001010711" aria-label="Get Chui Survivors on ONE store">ONE store</a></div><p class="more"><a href="../survivors/en/">About the Game</a><a href="updates/#survivors">Update History</a></p></div></div></article><article class="card game"><img class="art" src="../assets/games/defense.webp" alt="" width="1024" height="500" decoding="async" loading="lazy"><div class="body"><div class="head"><img src="../assets/icons/defense.png" alt="" width="52" height="52"><div><h3>Chui Defense</h3><p class="tagline"><span class="badge released">Out now</span>Merge defense with dogs and cats</p></div></div><p class="desc">Merge two of the same crew to make them stronger! Stop pigeons and squirrels with your dog and cat crew in this cute merge defense.</p><div class="foot"><div class="stores"><a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.chuifather.pomdefense" aria-label="Get Chui Defense on Google Play">Google Play</a><a class="btn btn-store" href="https://onesto.re/0001010712" aria-label="Get Chui Defense on ONE store">ONE store</a></div><p class="more"><a href="../defense/en/">About the Game</a><a href="updates/#defense">Update History</a></p></div></div></article><article class="card game"><img class="art" src="../assets/games/puzzle_en.webp" alt="" width="1024" height="500" decoding="async" loading="lazy"><div class="body"><div class="head"><img src="../assets/icons/puzzle.png" alt="" width="52" height="52"><div><h3>Chui&#x27;s Puzzle Play</h3><p class="tagline"><span class="badge released">Out now</span>Puzzle collection with dogs and cats</p></div></div><p class="desc">Slide, match, sort, link and paint! Eight cozy puzzles and a Daily Challenge with Chui and pet friends.</p><div class="foot"><div class="stores"><a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.chuifather.pommerge" aria-label="Get Chui&#x27;s Puzzle Play on Google Play">Google Play</a><a class="btn btn-store" href="https://onesto.re/0001013820" aria-label="Get Chui&#x27;s Puzzle Play on ONE store">ONE store</a></div><p class="more"><a href="../puzzle/en/">About the Game</a><a href="updates/#puzzle">Update History</a></p></div></div></article><article class="card game"><img class="art" src="../assets/games/town_en.webp" alt="" width="1024" height="500" decoding="async" loading="lazy"><div class="body"><div class="head"><img src="../assets/icons/town.png" alt="" width="52" height="52"><div><h3>Toasty Chui Cafe</h3><p class="tagline"><span class="badge testing">Coming soon</span>Dog cafe and farm sim</p></div></div><p class="desc">Chui the Pomeranian runs a cozy dog cafe! Serve drinks and desserts, research recipes, hire friends as staff, decorate the shop and grow ingredients on the farm.</p><div class="foot"><p class="more"><a href="../town/en/">About the Game</a></p></div></div></article></div>
 <h2 id="news">News</h2>
-<div class="card news"><span class="date">2026-10-19 · Chui Series</span><br><b>The Chui series homepage is open</b><br>News, coupons and collab codes for every Chui game, all in one place.</div>
+<div class="stack"><article class="card news"><p class="date"><time datetime="2026-10-19">2026-10-19</time> · Chui Series</p><h3>The Chui series homepage is open</h3><p>News, coupons and collab codes for every Chui game, all in one place.</p></article></div>
 <h2 id="coupons">Coupons</h2>
-<p class="small muted">Enter a code in the game under <b>Settings → Coupon</b>. Each coupon can be used once.</p><div class="card" data-start="2026-10-23" data-end="2027-01-21"><span class="muted small">Chui&#x27;s Space Station · 2026-10-23 ~ 2027-01-21</span><div class="code"><code>SPACE-OPEN</code><button data-copy="SPACE-OPEN" data-done="Copied">Copy</button></div><div class="small">20 Recruit Tickets (Grand Opening)</div></div><div class="card" data-start="2026-10-23" data-end=""><span class="muted small">Chui&#x27;s Space Station · No end date</span><div class="code"><code>CHUI-SPACE</code><button data-copy="CHUI-SPACE" data-done="Copied">Copy</button></div><div class="small">10 Recruit Tickets</div></div><div class="card" data-start="2026-10-27" data-end="2027-01-25"><span class="muted small">Chui Survivors · 2026-10-27 ~ 2027-01-25</span><div class="code"><code>CHUI-OPEN</code><button data-copy="CHUI-OPEN" data-done="Copied">Copy</button></div><div class="small">5,000 Allowance (Grand Opening)</div></div><div class="card" data-start="2026-10-27" data-end=""><span class="muted small">Chui Survivors · No end date</span><div class="code"><code>CHUI-WELCOME</code><button data-copy="CHUI-WELCOME" data-done="Copied">Copy</button></div><div class="small">3,000 Allowance</div></div><div class="card" data-start="2026-11-20" data-end=""><span class="muted small">Chui&#x27;s Puzzle Play · No end date</span><div class="code"><code>CHUI-SNACK</code><button data-copy="CHUI-SNACK" data-done="Copied">Copy</button></div><div class="small">300 Coins + 1 Moves +5 + 1 Bomb</div></div><div class="card" data-start="2026-11-28" data-end="2027-02-27"><span class="muted small">Chui&#x27;s Puzzle Play · 2026-11-28 ~ 2027-02-27</span><div class="code"><code>PUZZLE-OPEN</code><button data-copy="PUZZLE-OPEN" data-done="Copied">Copy</button></div><div class="small">500 Coins + 2 Moves +5 (Grand Opening)</div></div><div class="card" data-start="2026-11-07" data-end="2026-12-07"><span class="muted small">Chui Defense · 2026-11-07 ~ 2026-12-07</span><div class="code"><code>CHUI-DEFENSE-OPEN</code><button data-copy="CHUI-DEFENSE-OPEN" data-done="Copied">Copy</button></div><div class="small">12 Recruit Tickets (Grand Opening)</div></div><div class="card" data-start="2026-11-07" data-end=""><span class="muted small">Chui Defense · No end date</span><div class="code"><code>CHUI-WELCOME</code><button data-copy="CHUI-WELCOME" data-done="Copied">Copy</button></div><div class="small">5 Recruit Tickets + 3 Entry Tickets</div></div><p id="no-coupons" class="muted" hidden>No coupons available right now.</p>
-<h2 id="collab">Collab codes</h2>
-<p class="small muted">Enter a code in another Chui game under <b>Settings → Coupon</b> to get a gift in that game.</p><div class="card"><span class="muted small">Chui&#x27;s Space Station</span><div class="code"><code>CHUI-STATION</code><button data-copy="CHUI-STATION" data-done="Copied">Copy</button></div></div><div class="card"><span class="muted small">Chui Survivors</span><div class="code"><code>CHUI-SURVIVORS</code><button data-copy="CHUI-SURVIVORS" data-done="Copied">Copy</button></div></div><div class="card"><span class="muted small">Chui Defense</span><div class="code"><code>CHUI-DEFENSE</code><button data-copy="CHUI-DEFENSE" data-done="Copied">Copy</button></div></div><div class="card"><span class="muted small">Chui&#x27;s Puzzle Play</span><div class="code"><code>CHUI-PUZZLE</code><button data-copy="CHUI-PUZZLE" data-done="Copied">Copy</button></div></div>
-<footer>Developer chuiFather · Black and White Raccoon · Contact <a href="mailto:polalis715@gmail.com">polalis715@gmail.com</a><br>Privacy: <a href="../en/privacy/">Chui&#x27;s Space Station</a> · <a href="../survivors/en/privacy/">Chui Survivors</a> · <a href="../defense/en/privacy/">Chui Defense</a> · <a href="../puzzle/en/privacy/">Chui&#x27;s Puzzle Play</a> · <a href="../town/en/privacy/">Toasty Chui Cafe</a></footer>
-</main><script>
+<p class="how">Enter a code in the game under <b>Settings → Coupon</b>. Each coupon can be used once.</p><div class="codes"><div class="card" data-start="2026-10-23" data-end="2027-01-21"><p class="meta">Chui&#x27;s Space Station · 2026-10-23 ~ 2027-01-21</p><div class="code"><code translate="no">SPACE-OPEN</code><button type="button" class="copy" data-copy="SPACE-OPEN" aria-label="Copy code SPACE-OPEN"><span class="l-copy">Copy</span><span class="l-done" aria-hidden="true">Copied!</span></button></div><p class="reward">20 Recruit Tickets (Grand Opening)</p></div><div class="card" data-start="2026-10-23" data-end=""><p class="meta">Chui&#x27;s Space Station · No end date</p><div class="code"><code translate="no">CHUI-SPACE</code><button type="button" class="copy" data-copy="CHUI-SPACE" aria-label="Copy code CHUI-SPACE"><span class="l-copy">Copy</span><span class="l-done" aria-hidden="true">Copied!</span></button></div><p class="reward">10 Recruit Tickets</p></div><div class="card" data-start="2026-10-27" data-end="2027-01-25"><p class="meta">Chui Survivors · 2026-10-27 ~ 2027-01-25</p><div class="code"><code translate="no">CHUI-OPEN</code><button type="button" class="copy" data-copy="CHUI-OPEN" aria-label="Copy code CHUI-OPEN"><span class="l-copy">Copy</span><span class="l-done" aria-hidden="true">Copied!</span></button></div><p class="reward">5,000 Allowance (Grand Opening)</p></div><div class="card" data-start="2026-10-27" data-end=""><p class="meta">Chui Survivors · No end date</p><div class="code"><code translate="no">CHUI-WELCOME</code><button type="button" class="copy" data-copy="CHUI-WELCOME" aria-label="Copy code CHUI-WELCOME"><span class="l-copy">Copy</span><span class="l-done" aria-hidden="true">Copied!</span></button></div><p class="reward">3,000 Allowance</p></div><div class="card" data-start="2026-11-20" data-end=""><p class="meta">Chui&#x27;s Puzzle Play · No end date</p><div class="code"><code translate="no">CHUI-SNACK</code><button type="button" class="copy" data-copy="CHUI-SNACK" aria-label="Copy code CHUI-SNACK"><span class="l-copy">Copy</span><span class="l-done" aria-hidden="true">Copied!</span></button></div><p class="reward">300 Coins + 1 Moves +5 + 1 Bomb</p></div><div class="card" data-start="2026-11-28" data-end="2027-02-27"><p class="meta">Chui&#x27;s Puzzle Play · 2026-11-28 ~ 2027-02-27</p><div class="code"><code translate="no">PUZZLE-OPEN</code><button type="button" class="copy" data-copy="PUZZLE-OPEN" aria-label="Copy code PUZZLE-OPEN"><span class="l-copy">Copy</span><span class="l-done" aria-hidden="true">Copied!</span></button></div><p class="reward">500 Coins + 2 Moves +5 (Grand Opening)</p></div><div class="card" data-start="2026-11-07" data-end="2026-12-07"><p class="meta">Chui Defense · 2026-11-07 ~ 2026-12-07</p><div class="code"><code translate="no">CHUI-DEFENSE-OPEN</code><button type="button" class="copy" data-copy="CHUI-DEFENSE-OPEN" aria-label="Copy code CHUI-DEFENSE-OPEN"><span class="l-copy">Copy</span><span class="l-done" aria-hidden="true">Copied!</span></button></div><p class="reward">12 Recruit Tickets (Grand Opening)</p></div><div class="card" data-start="2026-11-07" data-end=""><p class="meta">Chui Defense · No end date</p><div class="code"><code translate="no">CHUI-WELCOME</code><button type="button" class="copy" data-copy="CHUI-WELCOME" aria-label="Copy code CHUI-WELCOME"><span class="l-copy">Copy</span><span class="l-done" aria-hidden="true">Copied!</span></button></div><p class="reward">5 Recruit Tickets + 3 Entry Tickets</p></div></div><p id="no-coupons" class="muted" hidden>No coupons available right now.</p>
+<h2 id="collab">Collab Codes</h2>
+<p class="how">Enter a code in another Chui game under <b>Settings → Coupon</b> to get a gift in that game.</p><div class="codes"><div class="card"><p class="meta">Chui&#x27;s Space Station</p><div class="code"><code translate="no">CHUI-STATION</code><button type="button" class="copy" data-copy="CHUI-STATION" aria-label="Copy code CHUI-STATION"><span class="l-copy">Copy</span><span class="l-done" aria-hidden="true">Copied!</span></button></div></div><div class="card"><p class="meta">Chui Survivors</p><div class="code"><code translate="no">CHUI-SURVIVORS</code><button type="button" class="copy" data-copy="CHUI-SURVIVORS" aria-label="Copy code CHUI-SURVIVORS"><span class="l-copy">Copy</span><span class="l-done" aria-hidden="true">Copied!</span></button></div></div><div class="card"><p class="meta">Chui Defense</p><div class="code"><code translate="no">CHUI-DEFENSE</code><button type="button" class="copy" data-copy="CHUI-DEFENSE" aria-label="Copy code CHUI-DEFENSE"><span class="l-copy">Copy</span><span class="l-done" aria-hidden="true">Copied!</span></button></div></div><div class="card"><p class="meta">Chui&#x27;s Puzzle Play</p><div class="code"><code translate="no">CHUI-PUZZLE</code><button type="button" class="copy" data-copy="CHUI-PUZZLE" aria-label="Copy code CHUI-PUZZLE"><span class="l-copy">Copy</span><span class="l-done" aria-hidden="true">Copied!</span></button></div></div></div>
+</main>
+<footer><div class="line">Developer chuiFather · Black and White Raccoon · Contact <a href="mailto:polalis715@gmail.com">polalis715@gmail.com</a><br>Privacy: <a href="../en/privacy/">Chui&#x27;s Space Station</a> · <a href="../survivors/en/privacy/">Chui Survivors</a> · <a href="../defense/en/privacy/">Chui Defense</a> · <a href="../puzzle/en/privacy/">Chui&#x27;s Puzzle Play</a> · <a href="../town/en/privacy/">Toasty Chui Cafe</a></div></footer>
+<p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+<script>var COPY={"done": "Copied!", "fail": "Copy it yourself", "sr": "Copied code {code}.", "fail_sr": "Selected code {code}. Copy it yourself."};
 (function(){
   // 쿠폰 기간: 한국 시간 날짜(YYYY-MM-DD)로 비교, 지난 것·아직인 것은 숨김
   var now=new Date(Date.now()+9*3600*1000).toISOString().slice(0,10);
@@ -55,12 +118,34 @@ footer a{color:var(--muted)}
   });
   var empty=document.getElementById('no-coupons');
   if(empty) empty.hidden=shown>0;
+  // 코드 복사: 성공하면 버튼이 잠깐 "복사했어요"로 바뀌고 화면 읽기에도 알림. 안 되면 코드를 선택해 둠
+  var status=document.getElementById('copy-status');
+  function say(msg){status.textContent='';setTimeout(function(){status.textContent=msg},60)}
+  function legacy(t){
+    var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');
+    a.style.position='fixed';a.style.top='0';a.style.opacity='0';document.body.appendChild(a);a.select();
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(a);return ok;
+  }
+  function copy(t){
+    if(navigator.clipboard&&window.isSecureContext)
+      return navigator.clipboard.writeText(t).catch(function(){if(!legacy(t))throw new Error('copy')});
+    return legacy(t)?Promise.resolve():Promise.reject(new Error('copy'));
+  }
   document.querySelectorAll('button[data-copy]').forEach(function(b){
+    var timer, done=b.querySelector('.l-done');
     b.addEventListener('click',function(){
-      var t=b.getAttribute('data-copy'), label=b.textContent;
-      (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){
-        b.textContent=b.getAttribute('data-done'); setTimeout(function(){b.textContent=label},1500);
-      },function(){});
+      var t=b.getAttribute('data-copy');
+      copy(t).then(function(){
+        done.textContent=COPY.done; say(COPY.sr.replace('{code}',t));
+      },function(){
+        var c=b.parentNode.querySelector('code'), r=document.createRange(), s=window.getSelection();
+        r.selectNodeContents(c); s.removeAllRanges(); s.addRange(r);
+        done.textContent=COPY.fail; say(COPY.fail_sr.replace('{code}',t));
+      }).then(function(){
+        b.classList.add('done'); clearTimeout(timer);
+        timer=setTimeout(function(){b.classList.remove('done')},1800);
+      });
     });
   });
 })();
