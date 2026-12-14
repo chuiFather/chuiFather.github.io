@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chui&#x27;s Space Station | Idle space station with dogs and cats</title>
-<meta name="description" content="A cute pixel idle game where Captain Chui the Pomeranian runs a space station with dog and cat crew.">
+<meta name="description" content="Collect 138 pixel pets in this idle game. Dogs mine ore, cats run the lab, and Captain Chui leads the crew into space!">
 <meta name="theme-color" content="#1a1630">
 <link rel="canonical" href="https://chuifather.github.io/station/en/">
 <link rel="alternate" hreflang="ko" href="https://chuifather.github.io/station/"><link rel="alternate" hreflang="en" href="https://chuifather.github.io/station/en/"><link rel="alternate" hreflang="x-default" href="https://chuifather.github.io/station/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Chui Series">
-<meta property="og:title" content="Chui&#x27;s Space Station | Idle space station with dogs and cats"><meta property="og:description" content="A cute pixel idle game where Captain Chui the Pomeranian runs a space station with dog and cat crew.">
+<meta property="og:title" content="Chui&#x27;s Space Station | Idle space station with dogs and cats"><meta property="og:description" content="Collect 138 pixel pets in this idle game. Dogs mine ore, cats run the lab, and Captain Chui leads the crew into space!">
 <meta property="og:url" content="https://chuifather.github.io/station/en/"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:image" content="https://chuifather.github.io/assets/games/station_en.webp"><meta property="og:image:width" content="1024"><meta property="og:image:height" content="500">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Chui&#x27;s Space Station | Idle space station with dogs and cats"><meta name="twitter:description" content="A cute pixel idle game where Captain Chui the Pomeranian runs a space station with dog and cat crew."><meta name="twitter:image" content="https://chuifather.github.io/assets/games/station_en.webp">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Chui&#x27;s Space Station | Idle space station with dogs and cats"><meta name="twitter:description" content="Collect 138 pixel pets in this idle game. Dogs mine ore, cats run the lab, and Captain Chui leads the crew into space!"><meta name="twitter:image" content="https://chuifather.github.io/assets/games/station_en.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
@@ -63,8 +63,20 @@ footer a{color:var(--muted)}
 <main id="main">
 <div class="hero"><img src="/assets/icons/station.png" alt="" width="72" height="72"><div><h1>Chui&#x27;s Space Station</h1><p class="tagline">Idle space station with dogs and cats</p></div></div>
 <img class="art" src="/assets/games/station_en.webp" alt="" width="1024" height="500">
-<div class="stores"><a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.chuifather.pomstation" aria-label="Get Chui&#x27;s Space Station on Google Play">Google Play</a><a class="btn btn-store" href="https://onesto.re/0001010710" aria-label="Get Chui&#x27;s Space Station on ONE store">ONE store</a></div>
-<div class="card"><p>A cute pixel idle game where Captain Chui the Pomeranian runs a space station with dog and cat crew.</p><ul><li>Dog crew mine ore in the Mine and cat crew gather data in the Lab. They keep working even while the game is closed.</li><li>Every breed looks different, and every coat color has its own rarity (Common, Rare, Epic, Legendary). Meet the same crew again to raise its stars.</li><li>Warp to a new galaxy to earn Stardust and grow even faster.</li><li>Earn more with 4 kinds of space exploration, mini-games and Boost Puzzles.</li><li>The more crew you collect, the higher Captain Chui ranks, and special-day events bring limited crew you can only meet then.</li></ul></div>
+<div class="stores"><a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.chuifather.pomstation&amp;referrer=utm_source%3Dstation_site%26utm_campaign%3Dstation_013" aria-label="Get Chui&#x27;s Space Station on Google Play">Google Play</a><a class="btn btn-store" href="https://onesto.re/0001010710" aria-label="Get Chui&#x27;s Space Station on ONE store">ONE store</a></div>
+<script>
+    (() => {
+      const source = new URLSearchParams(location.search).get("from");
+      if (source !== "friend" && source !== "collab") return;
+      const play = document.querySelector("a.btn-play");
+      if (!play) return;
+      const url = new URL(play.href);
+      url.searchParams.set("referrer", "utm_source=station_" + source + "&utm_campaign=station_013");
+      play.href = url.href;
+    })();
+    </script>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0"><a href="/assets/games/station-en-1.webp"><img style="width:100%;height:auto;border-radius:8px" width="540" height="960" src="/assets/games/station-en-1.webp" alt="Mine ore with dogs" loading="lazy"></a><a href="/assets/games/station-en-2.webp"><img style="width:100%;height:auto;border-radius:8px" width="540" height="960" src="/assets/games/station-en-2.webp" alt="Cats in the lab" loading="lazy"></a><a href="/assets/games/station-en-5.webp"><img style="width:100%;height:auto;border-radius:8px" width="540" height="960" src="/assets/games/station-en-5.webp" alt="Asteroid and nebula expeditions" loading="lazy"></a></div>
+<div class="card"><p>Collect 138 pixel pets in this idle game. Dogs mine ore, cats run the lab, and Captain Chui leads the crew into space!</p><ul><li>Dog crew mine ore in the Mine and cat crew gather data in the Lab. They keep working even while the game is closed.</li><li>Every breed looks different, and every coat color has its own rarity (Common, Rare, Epic, Legendary). Meet the same crew again to raise its stars.</li><li>Tap nine times in a row to earn 50% more per tap. Finish daily goals and warp to new galaxies.</li><li>Earn more with 4 kinds of space exploration, mini-games and Boost Puzzles.</li><li>The more crew you collect, the higher Captain Chui ranks, and special-day events bring limited crew you can only meet then.</li></ul></div>
 <ul class="links"><li><a href="/en/privacy/">Privacy Policy</a></li><li><a href="/en/odds/">Recruit Odds</a></li><li><a href="/en/updates/#station">Update History</a></li></ul>
 </main>
 <footer><div class="line">Developer chuiFather · Black and White Raccoon · Contact <a href="mailto:polalis715@gmail.com">polalis715@gmail.com</a></div></footer>

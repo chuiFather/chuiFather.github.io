@@ -3,8 +3,8 @@
     "id": "station", "show": true, "status": "released", "collab_live": true,
     "name": "츄이의 우주정거장", "name_en": "Chui's Space Station",
     "tagline": "댕냥 방치형 키우기", "tagline_en": "Idle space station with dogs and cats",
-    "desc": "포메라니안 함장 츄이와 강아지·고양이 크루가 함께하는 귀여운 도트 우주 방치형 게임입니다.",
-    "desc_en": "A cute pixel idle game where Captain Chui the Pomeranian runs a space station with dog and cat crew.",
+    "desc": "강아지는 광석을 캐고 고양이는 연구해요. 함장 츄이와 도트 크루 138종을 모아 우주정거장을 키워 보세요!",
+    "desc_en": "Collect 138 pixel pets in this idle game. Dogs mine ore, cats run the lab, and Captain Chui leads the crew into space!",
     "icon": "assets/icons/station.png", "page": "station/",
     "play": "https://play.google.com/store/apps/details?id=com.chuifather.pomstation", "onestore": "https://onesto.re/0001010710",
     "collab_code": "CHUI-STATION"

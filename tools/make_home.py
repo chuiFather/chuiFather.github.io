@@ -328,7 +328,10 @@ def build(lang):
             for key, cls in (("play", "btn-play"), ("onestore", "btn-store")):
                 if a.get(key):
                     label = t["store_label"].format(name=name, store=t[key])
-                    stores.append(f'<a class="btn {cls}" href="{esc(a[key])}" aria-label="{esc(label)}">{t[key]}</a>')
+                    href = a[key]
+                    if key == "play" and a["id"] == "station":
+                        href += "&referrer=utm_source%3Dseries_home%26utm_campaign%3Dstation_013"
+                    stores.append(f'<a class="btn {cls}" href="{esc(href)}" aria-label="{esc(label)}">{t[key]}</a>')
         more = []
         if game_page(a, lang):
             more.append(f'<a href="{up}{esc(game_page(a, lang))}">{t["more"]}</a>')

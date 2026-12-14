@@ -71,6 +71,26 @@
   },
   {
     "app": "station",
+    "id": 13,
+    "version": "0.1.13",
+    "date": "2026-12-14",
+    "title": "이펙트가 살아났어요",
+    "body": "• 이펙트를 다듬었어요: 선물상자가 흔들리다 쾅 열리고, 광석이 위 카운터로 날아가요\n• 업그레이드를 사면 쓴 비용·새 레벨·늘어난 초당 생산이 떠올라요\n• 모집 크루가 나타나기 전에 흔들려요 (등급이 높을수록 크게), 진행 막대는 찰 때 반짝여요\n• 궤도 미니게임에 완벽·좋아·놓침이 톡 뜨고, 츄이가 쉼표에서 쉬며 삑삑 말해요\n• 부스트를 켜면 츄이에게 빛이 모이고, 새 크루는 크루 탭으로 쏙, 도감 새 칸은 반짝, 업적 막대가 차오르고, 궤도 게임엔 타이밍 고리가 생겨요\n• 크루가 엎드리고 기지개 켜고 누워 자요 (츄이도 가만히 두면 졸아요), 운석은 도트 불꽃으로 터지고, 워프하면 정거장이 도트로 흩어졌다 다시 모여요\n• 더 매끄럽고 살아 있게: 못 사는 버튼은 얼마 뒤 살 수 있는지, 탭 점·막대·츄이 말풍선이 다음 할 일을 알려 줘요. 정거장엔 불빛·별·환경음이 생기고, 크루를 누르면 반응하고, 연타 콤보가 5번·9번 이어지면 탭 보상이 1.25배·1.5배가 돼요. 결과·출석 도장·미니게임마다 소리와 반짝임이 다르고, 팝업 창도 모두 도트 창틀이에요. 탭·설비·앱 아이콘과 츄이 표정도 새로 그렸어요\n• 튜토리얼이 8단계로 짧아지고, 작은 보상이 있는 오늘의 목표 3개와 보상 창 \"모두 받기\"가 생겼어요\n• 드릴·연구실 레벨이 오르면 채굴장·연구소 설비가 손수레부터 금빛 장비까지 5단계로 커져요\n• 탐사 카드 그림이 바뀌었어요. 설정에서 친구에게 정거장과 콜라보 코드를 공유할 수 있어요.",
+    "title_en": "Livelier effects",
+    "body_en": "• Effects polished: the gift box wobbles and pops open, and its ore flies up into your counter\n• Upgrades show the cost spent, the new level and the extra production per second\n• Recruits shake before they appear (bigger shakes for rarer crew), and progress bars flash as they fill\n• The orbit minigame shows Perfect/Good/Miss, results pop in, and Chui pauses and chirps while talking\n• Boosts charge up Chui, new crew fly into the Crew tab, new Codex entries sparkle, mission bars fill up, and the orbit game shows a timing ring\n• Crew now lie down, stretch and nap (Chui naps too if you leave him alone), asteroids burst into pixel fire, and warps break the station into pixels and rebuild it\n• Smoother, livelier play: buttons tell you how long to wait, and tab dots, bars and Chui's speech bubbles show what to do next. The station has lights, twinkling stars and ambient sounds, crew react when tapped, tap combos boost tap rewards (×1.25 at 5 taps, ×1.5 at 9), and results, stamps and minigames have their own sounds and shine, every popup uses a pixel frame, and the tab, upgrade and app icons are redrawn\n• A shorter 8-step tutorial, 3 daily goals with small rewards, and a Claim all button in Rewards\n• As the Drill and Lab level up, the Mine and Lab machines grow in 5 stages, from a handcart to golden gear\n• New expedition artwork! Share the game and its collab code from Settings."
+  },
+  {
+    "app": "station",
+    "id": 12,
+    "version": "0.1.12",
+    "date": "2026-12-07",
+    "title": "받는 맛이 살아났어요",
+    "body": "• 보상을 받을 때 숫자가 올라가고, 전설 크루를 만나면 반짝여요\n• 주요 버튼을 누르면 쏙 들어가며 가볍게 진동해요\n• 클라우드 저장·코드 복사·상점 결제 때 진행 중인지 보여 줘요\n• 화면을 더 보기 좋게 정리했어요: 고른 탭이 또렷하고, 받기 버튼이 커지고, 크루 이름이 잘리지 않아요\n• 손맛을 키웠어요: 새 크루는 그림자에서 나타나고, 별이 오를 땐 쾅, 운석은 조각나고, 채굴 탭엔 불똥이 튀어요\n• 진급 축하가 금빛 별가루로 반짝이고, 창이 부드럽게 열려요. 긴 글자에서도 부스트 버튼이 보여요",
+    "title_en": "Rewards that feel rewarding",
+    "body_en": "• Reward numbers now count up when you claim them, and Legendary crew arrive with a sparkle\n• Main buttons press down with a light vibration\n• Cloud save, code copy and Shop purchases now show when they are working\n• Cleaner screens: the selected tab stands out, Claim buttons are bigger, and crew names no longer get cut off\n• More punch: new crew appear from a silhouette, star-ups land with a slam, asteroids shatter into pieces, and mining taps throw sparks\n• Promotions sparkle with gold stardust, windows slide open softly, and the boost button stays visible with long text"
+  },
+  {
+    "app": "station",
     "id": 11,
     "version": "0.1.11",
     "date": "2026-12-07",
@@ -115,9 +135,9 @@
     "version": "0.1.7",
     "date": "2026-10-23",
     "title": "츄이의 우주정거장 오픈!",
-    "body": "함장 츄이와 함께 우주정거장을 키워 주세요!\n\n• 오픈 기념 이벤트: 7일 출석하면 한정 크루 \"별이\"가 와요 (11월 21일까지)\n• 크루 117종: 모집권은 80분마다 1장, 같은 크루를 또 만나면 별이 올라가요\n• 탐사 4종: 미니게임을 잘하면 보상 최대 +50%\n• 부스트 퍼즐 15스테이지: 풀면 생산 2배 (탐사 탭 맨 아래)\n• 꺼 두어도 생산! 돌아오면 위쪽 선물상자를 받아요\n\n모르는 게 있으면 위쪽 노란 ? 버튼을 눌러 보세요.",
+    "body": "함장 츄이와 함께 우주정거장을 키워 주세요!\n\n• 크루 모집권은 80분마다 1장, 같은 크루를 또 만나면 별이 올라가요\n• 탐사 4종: 미니게임을 잘하면 보상 최대 +50%\n• 부스트 퍼즐 15스테이지: 풀면 생산 2배 (탐사 탭 맨 아래)\n• 꺼 두어도 생산! 돌아오면 위쪽 선물상자를 받아요\n\n모르는 게 있으면 위쪽 노란 ? 버튼을 눌러 보세요.",
     "title_en": "Chui's Space Station is open!",
-    "body_en": "Help Captain Chui grow the space station!\n\n• Grand Opening event: check in for 7 days to get the limited crew \"Starry\" (until Nov 21)\n• 117 crew: you get 1 Recruit Ticket every 80 minutes, and meeting the same crew again raises its stars\n• 4 kinds of exploration: do well in the mini-games for up to +50% rewards\n• 15 Boost Puzzle stages: solve them for 2× production (bottom of the Explore tab)\n• Production keeps going while the app is closed! Claim the Gift Box at the top when you come back\n\nIf anything is unclear, tap the yellow ? button at the top."
+    "body_en": "Help Captain Chui grow the space station!\n\n• You get 1 Recruit Ticket every 80 minutes, and meeting the same crew again raises its stars\n• 4 kinds of exploration: do well in the mini-games for up to +50% rewards\n• 15 Boost Puzzle stages: solve them for 2× production (bottom of the Explore tab)\n• Production keeps going while the app is closed! Claim the Gift Box at the top when you come back\n\nIf anything is unclear, tap the yellow ? button at the top."
   },
   {
     "app": "puzzle",

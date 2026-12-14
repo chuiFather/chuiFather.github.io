@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>츄이의 우주정거장 | 댕냥 방치형 키우기</title>
-<meta name="description" content="포메라니안 함장 츄이와 강아지·고양이 크루가 함께하는 귀여운 도트 우주 방치형 게임입니다.">
+<meta name="description" content="강아지는 광석을 캐고 고양이는 연구해요. 함장 츄이와 도트 크루 138종을 모아 우주정거장을 키워 보세요!">
 <meta name="theme-color" content="#1a1630">
 <link rel="canonical" href="https://chuifather.github.io/station/">
 <link rel="alternate" hreflang="ko" href="https://chuifather.github.io/station/"><link rel="alternate" hreflang="en" href="https://chuifather.github.io/station/en/"><link rel="alternate" hreflang="x-default" href="https://chuifather.github.io/station/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="츄이 시리즈">
-<meta property="og:title" content="츄이의 우주정거장 | 댕냥 방치형 키우기"><meta property="og:description" content="포메라니안 함장 츄이와 강아지·고양이 크루가 함께하는 귀여운 도트 우주 방치형 게임입니다.">
+<meta property="og:title" content="츄이의 우주정거장 | 댕냥 방치형 키우기"><meta property="og:description" content="강아지는 광석을 캐고 고양이는 연구해요. 함장 츄이와 도트 크루 138종을 모아 우주정거장을 키워 보세요!">
 <meta property="og:url" content="https://chuifather.github.io/station/"><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US">
 <meta property="og:image" content="https://chuifather.github.io/assets/games/station.webp"><meta property="og:image:width" content="1024"><meta property="og:image:height" content="500">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="츄이의 우주정거장 | 댕냥 방치형 키우기"><meta name="twitter:description" content="포메라니안 함장 츄이와 강아지·고양이 크루가 함께하는 귀여운 도트 우주 방치형 게임입니다."><meta name="twitter:image" content="https://chuifather.github.io/assets/games/station.webp">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="츄이의 우주정거장 | 댕냥 방치형 키우기"><meta name="twitter:description" content="강아지는 광석을 캐고 고양이는 연구해요. 함장 츄이와 도트 크루 138종을 모아 우주정거장을 키워 보세요!"><meta name="twitter:image" content="https://chuifather.github.io/assets/games/station.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
@@ -63,8 +63,20 @@ footer a{color:var(--muted)}
 <main id="main">
 <div class="hero"><img src="/assets/icons/station.png" alt="" width="72" height="72"><div><h1>츄이의 우주정거장</h1><p class="tagline">댕냥 방치형 키우기</p></div></div>
 <img class="art" src="/assets/games/station.webp" alt="" width="1024" height="500">
-<div class="stores"><a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.chuifather.pomstation" aria-label="츄이의 우주정거장 Google Play에서 받기">Google Play</a><a class="btn btn-store" href="https://onesto.re/0001010710" aria-label="츄이의 우주정거장 원스토어에서 받기">원스토어</a></div>
-<div class="card"><p>포메라니안 함장 츄이와 강아지·고양이 크루가 함께하는 귀여운 도트 우주 방치형 게임입니다.</p><ul><li>강아지 크루는 채굴장에서 광석을 캐고, 고양이 크루는 연구소에서 데이터를 모아요. 꺼 두어도 크루들이 일해요.</li><li>품종마다 생김새가 다르고, 털색마다 등급(일반·희귀·영웅·전설)이 달라요. 같은 크루를 또 만나면 별이 올라가요.</li><li>워프로 새 은하에 가면 별가루를 얻어 더 빠르게 성장해요.</li><li>우주 탐사 4종과 미니게임, 부스트 퍼즐로 보상을 더 받아요.</li><li>크루를 모을수록 함장 츄이가 진급하고, 기념일 이벤트에는 그때만 만나는 한정 크루가 와요.</li></ul></div>
+<div class="stores"><a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.chuifather.pomstation&amp;referrer=utm_source%3Dstation_site%26utm_campaign%3Dstation_013" aria-label="츄이의 우주정거장 Google Play에서 받기">Google Play</a><a class="btn btn-store" href="https://onesto.re/0001010710" aria-label="츄이의 우주정거장 원스토어에서 받기">원스토어</a></div>
+<script>
+    (() => {
+      const source = new URLSearchParams(location.search).get("from");
+      if (source !== "friend" && source !== "collab") return;
+      const play = document.querySelector("a.btn-play");
+      if (!play) return;
+      const url = new URL(play.href);
+      url.searchParams.set("referrer", "utm_source=station_" + source + "&utm_campaign=station_013");
+      play.href = url.href;
+    })();
+    </script>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0"><a href="/assets/games/station-ko-1.webp"><img style="width:100%;height:auto;border-radius:8px" width="540" height="960" src="/assets/games/station-ko-1.webp" alt="강아지와 광석 채굴" loading="lazy"></a><a href="/assets/games/station-ko-2.webp"><img style="width:100%;height:auto;border-radius:8px" width="540" height="960" src="/assets/games/station-ko-2.webp" alt="고양이 크루 연구소" loading="lazy"></a><a href="/assets/games/station-ko-5.webp"><img style="width:100%;height:auto;border-radius:8px" width="540" height="960" src="/assets/games/station-ko-5.webp" alt="소행성대와 성운 탐사" loading="lazy"></a></div>
+<div class="card"><p>강아지는 광석을 캐고 고양이는 연구해요. 함장 츄이와 도트 크루 138종을 모아 우주정거장을 키워 보세요!</p><ul><li>강아지 크루는 채굴장에서 광석을 캐고, 고양이 크루는 연구소에서 데이터를 모아요. 꺼 두어도 크루들이 일해요.</li><li>품종마다 생김새가 다르고, 털색마다 등급(일반·희귀·영웅·전설)이 달라요. 같은 크루를 또 만나면 별이 올라가요.</li><li>탭을 이어 9콤보에 도달하면 한 번에 50% 더 캐요. 오늘의 목표를 채우고 새 은하로 워프해 보세요.</li><li>우주 탐사 4종과 미니게임, 부스트 퍼즐로 보상을 더 받아요.</li><li>크루를 모을수록 함장 츄이가 진급하고, 기념일 이벤트에는 그때만 만나는 한정 크루가 와요.</li></ul></div>
 <ul class="links"><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/odds/">모집 확률</a></li><li><a href="/updates/#station">업데이트 기록</a></li></ul>
 </main>
 <footer><div class="line">개발자 chuiFather · 흑백너구리 · 문의 <a href="mailto:polalis715@gmail.com">polalis715@gmail.com</a></div></footer>
