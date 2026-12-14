@@ -331,6 +331,8 @@ def build(lang):
                     href = a[key]
                     if key == "play" and a["id"] == "station":
                         href += "&referrer=utm_source%3Dseries_home%26utm_campaign%3Dstation_013"
+                    elif key == "play" and a["id"] == "survivors":
+                        href += "&referrer=utm_source%3Dseries_home%26utm_campaign%3Dsurvivors_011"
                     stores.append(f'<a class="btn {cls}" href="{esc(href)}" aria-label="{esc(label)}">{t[key]}</a>')
         more = []
         if game_page(a, lang):

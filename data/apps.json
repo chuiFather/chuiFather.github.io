@@ -13,8 +13,8 @@
     "id": "survivors", "show": true, "status": "released", "collab_live": true,
     "name": "츄이 서바이버즈", "name_en": "Chui Survivors",
     "tagline": "댕냥이 도트 서바이벌", "tagline_en": "Pixel survival with dogs and cats",
-    "desc": "산책 나온 포메라니안 츄이가 공원에서 몰려드는 모기·비둘기·다람쥐를 상대로 10분을 버티는 도트 서바이벌 게임입니다.",
-    "desc_en": "Chui the Pomeranian is out for a walk in the park. Survive 10 minutes against swarms of mosquitoes, pigeons and squirrels.",
+    "desc": "한 손으로 피하고 짖기로 반격하세요. 츄이와 공원에서 10분을 버티고, 무기를 진화시키며 매일 새 산책 도전에 나서요.",
+    "desc_en": "Dodge with one hand and bark back! Survive a 10-minute walk with Chui, evolve your weapons and try a new challenge each day.",
     "icon": "assets/icons/survivors.png", "page": "survivors/",
     "play": "https://play.google.com/store/apps/details?id=com.chuifather.pomsurvivors", "onestore": "https://onesto.re/0001010711",
     "collab_code": "CHUI-SURVIVORS"

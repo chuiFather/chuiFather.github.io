@@ -1,6 +1,16 @@
 [
   {
     "app": "survivors",
+    "id": 9,
+    "version": "0.1.11",
+    "date": "2026-12-14",
+    "title": "오늘의 산책 도전과 금 상자",
+    "body": "• 매일 새로운 산책 도전이 열려요. 일반 산책에서 목표를 달성하면 하루 한 번 용돈 300을 받아요.\n• 첫 산책에서 시작 무기와 짝 패시브를 더 쉽게 고를 수 있어요. 진화할 수 있는 상자는 금색으로 빛나요.\n• 보스 등장과 전투 효과를 다시 그렸어요. 결과 화면에서 산책 경로, 메달, 맵별 새 기록을 확인해 보세요.\n• 설정에서 게임을, 콜라보 화면에서 코드를 공유할 수 있어요.\n• 오래 자리를 비웠다가 돌아오면 결과 버튼이 보이지 않던 문제를 고쳤어요.",
+    "title_en": "Daily walks and golden chests",
+    "body_en": "• Complete a daily challenge on a regular walk to earn 300 pocket money once a day.\n• Find your starting weapon and its partner passive more easily on your first walk. Look for golden chests when an evolution is ready.\n• Meet bosses with new effects. See your route, medal and map records after each walk.\n• Share the game from Settings or send a code from the collab screen.\n• Fixed missing result buttons after returning to the game."
+  },
+  {
+    "app": "survivors",
     "id": 8,
     "version": "0.1.10",
     "date": "2026-12-07",
