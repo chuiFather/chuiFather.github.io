@@ -181,6 +181,26 @@
   },
   {
     "app": "defense",
+    "id": 5,
+    "version": "0.3.4",
+    "date": "2026-12-19",
+    "title": "모집 보장과 바로 다시 도전",
+    "body": "• 영웅 이상은 늦어도 10번째, 전설은 50번째 모집에서 만나요. 남은 횟수도 확인할 수 있어요.\n• 전투가 끝나면 바로 다시 도전하거나 다음 판으로 넘어가요.\n• 소환 버튼을 꾹 눌러 연속 소환하고, 다음 웨이브도 자동으로 시작해 보세요.\n• 첫 전투를 10웨이브로 줄이고 강화 카드와 보스 예고를 더 잘 보이게 다듬었어요.\n• 크루 탭에서 업적과 도감 완성 보상을 확인해 보세요.\n• 상점에서 하루 두 번 광고를 보고 선물을 받아요.\n• 전투 효과와 음악 전환을 다듬었어요. 설정에서 배경음과 효과음 크기를 따로 조절해 보세요.",
+    "title_en": "Guaranteed recruits and quick retries",
+    "body_en": "• Get an Epic or better within 10 recruits and a Legendary within 50. See how many draws remain.\n• Retry or move to the next stage right from the results screen.\n• Hold to summon and start the next wave automatically.\n• Learn the basics in 10 waves with clearer cards and boss warnings.\n• Check achievements and collection rewards in the Crew tab.\n• Watch an ad for a free shop gift twice a day.\n• Enjoy smoother music transitions and new battle effects. Adjust music and sound effects separately in Settings."
+  },
+  {
+    "app": "defense",
+    "id": 4,
+    "version": "0.3.3",
+    "date": "2026-12-07",
+    "title": "누르는 맛이 좋아졌어요",
+    "body": "• 버튼을 누르면 살짝 눌리고 가볍게 진동해요 (폰의 터치 진동 설정을 따라요)\n• 판 결과·별 상자·위 현황에서 골드와 모집권 숫자가 올라가요\n• 새 신화·새 난이도·무한 모드 최고 기록, 전설 크루 모집 때 빛이 퍼져요\n• 크루 레벨과 성급이 오르면 숫자가 톡 튀어요\n• 클라우드 저장·불러오기 중에는 진행 막대가 보여요\n• 스테이지 시작 버튼이 더 눈에 띄어요\n• 화면을 더 보기 좋게 정리했어요: 판 결과는 큰 카드로, 아래 탭에 그림, 고른 탭이 또렷하게, 상점 상품 그림, 창마다 닫기 버튼\n• 전투 손맛: 보스가 쿵 하고 이름표와 함께 등장하고, 머지·신화 조합·모집은 실루엣에서 번쩍 하고 드러나요. 치명·약점 숫자, 웨이브 자, 카드에 받는 크루 표시도 생겼어요\n• 창이 열릴 때와 보상 숫자가 올라갈 때 움직임을 다듬었어요",
+    "title_en": "Snappier taps and rewards",
+    "body_en": "• Buttons press in a little and give a light vibration (follows your phone's touch vibration setting)\n• Gold and Ticket numbers count up on battle results, star chests and the top bar\n• A burst of light for a new Mythic, a new difficulty, a new Endless best and Legendary recruits\n• Crew levels and stars pop when they go up\n• A progress bar shows while a cloud save or load is working\n• The stage Start button stands out more\n• Cleaner screens: a bigger battle result card, icons on the bottom tabs, clearer selected tabs, item pictures in the Shop and a close button on pop-ups\n• Battle feel: bosses land with a thud and a name plate, and merges, Mythic combines and recruits appear from a silhouette with a flash. Crit and weak-spot numbers, a wave ruler, and cards that show which crew get the boost\n• Smoother window opening and reward count-ups"
+  },
+  {
+    "app": "defense",
     "id": 3,
     "version": "0.3.2",
     "date": "2026-12-07",
