@@ -161,6 +161,26 @@
   },
   {
     "app": "puzzle",
+    "id": 4,
+    "version": "0.1.3",
+    "date": "2026-12-19",
+    "title": "친구를 모으고, 퍼즐을 하나씩 열어요!",
+    "body": "처음엔 친구 모으기로 시작해요. 새 놀이의 튜토리얼을 마치거나 한 판을 끝내면 다음 놀이가 열려요. 이미 즐기던 분은 여덟 가지를 그대로 이용할 수 있어요.\n친구 29마리를 모두 만나면 도감에서 동전 1,000개를 한 번 받을 수 있어요. 오늘의 도전을 7일 연속 마칠 때마다 동전 100개를 더 받아요.\n퍼즐 공원에서는 연쇄 점수가 보스 쪽으로 날아가요. 친구 블록에서 가로와 세로를 한 번에 지우면 교차한 칸에 X가 떠요.\n홈에서 놀이 방법을 그림으로 볼 수 있어요. 튜토리얼에서는 할 일을 금색으로 표시하고, 스테이지를 깨면 다음 칸에 핀이 꽂혀요.\n효과음과 결과 화면을 다듬고, 좁은 화면에서 제목이 잘리지 않도록 고쳤어요. 설정에서 언어를 바꿀 때와 긴 소식을 닫을 때도 더 편해졌어요.",
+    "title_en": "Meet friends and unlock new puzzles!",
+    "body_en": "Start with Friend Merge. Finish a new tutorial or a round to unlock the next game. Returning players keep all eight games.\nMeet all 29 friends to claim a one-time reward of 1,000 coins in your collection. Finish the Daily Challenge seven days in a row for 100 extra coins each week of your streak.\nWatch chain scores fly toward the boss in Puzzle Park. Clear a row and a column together in Friend Blocks to see an X where they meet.\nPreview each game on the home screen, follow gold tutorial hints and look for the pin on your next stage.\nEnjoy new sounds, clearer results and titles that fit smaller screens. Language selection and the news window now work better too."
+  },
+  {
+    "app": "puzzle",
+    "id": 3,
+    "version": "0.1.2",
+    "date": "2026-12-07",
+    "title": "보상 받는 손맛이 좋아졌어요",
+    "body": "보상을 받으면 동전과 점수 숫자가 올라가고, 별은 하나씩 톡톡 나와요. 별 셋이나 별 상자를 받으면 반짝여요.\n주요 버튼을 누르면 살짝 눌리며 가볍게 진동해요 (설정 → 진동에서 끌 수 있어요).\n클라우드 저장·불러오기 중에는 진행 상태를, 광고 버튼은 광고를 불러오는 중인지 보여 줘요.\n화면을 더 보기 좋게 정리했어요: 홈 맨 위에 오늘의 도전, 모드 카드에 모은 별·최고 점수, 결과 창은 점수를 크게, 스테이지 목록은 다음 별 상자까지 막대로 보여 줘요.\n움직임이 더 살아났어요: 장난감은 솟았다가 조각으로 깨지고, 블록은 금이 간 뒤 깨지고, 친구는 내려앉을 때 말랑하게 눌리고, 결과 창 별은 빛기둥으로 모여요. 떨어질 자리·못 받는 집·실패 뒤 바꿀 수 있던 곳도 보여 줘요.\n• 창이 부드럽게 열리고 보상 숫자가 더 자연스럽게 올라가요. 블록이 깨질 때와 결과 앞에 소리 타이밍을 맞췄어요",
+    "title_en": "Rewards you can feel",
+    "body_en": "Coins and scores count up when you earn them, stars pop in one by one, and three stars or a star chest sparkle.\nMain buttons press down with a light vibration (turn it off with Vibration in Settings).\nCloud save and load show that they are working, and ad buttons say when the ad is still loading.\nScreens are cleaner and easier to read: the Daily Challenge sits at the top of Home, mode cards show your stars and best scores, results show your score big, and stage lists show a bar to the next star chest.\nMoves feel more alive: toys pop up before they shatter, blocks crack before they shatter, friends squash when they land, and stars gather into a beam of light on the result screen. You also see where a piece will land, which houses can't take your pick, and what you could change after a miss.\n• Windows open softly, reward numbers count up more naturally, and sounds line up with block breaks and results"
+  },
+  {
+    "app": "puzzle",
     "id": 2,
     "version": "0.1.1",
     "date": "2026-12-07",
