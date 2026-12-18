@@ -64,9 +64,14 @@ footer a{color:var(--muted)}
 <h1>Recruit Odds — Chui Defense</h1>
 <p>One recruit ticket gives one random crew shard (10 tickets = 10 shards). You get recruit tickets by clearing a stage for the first time, and you can also buy them with gold or in the shop.</p>
 <ul>
-<li>The grade is decided first (Common 50% · Rare 30% · Epic 15% · Legendary 5%), and every crew within a grade has the same chance.</li>
+<li>For a base recruit, the grade is decided first (Common 50% · Rare 30% · Epic 15% · Legendary 5%), and every crew within a grade has the same chance.</li>
+<li>Version 0.3.3 (10): the base odds below apply to every recruit. There are no pity guarantees.</li>
+<li>Starting with version 0.3.4 (11): pity guarantees apply. The base odds below apply to one recruit when neither guarantee is triggered.</li>
+<li>Epic or better guarantee: after 9 consecutive recruits without an Epic or better, recruit #10 gives an Epic with 75.0000% probability (12.5000% per crew) or a Legendary with 25.0000% probability (4.1667% per crew). Common and Rare have a 0% chance.</li>
+<li>Legendary guarantee: after 49 consecutive recruits without a Legendary, recruit #50 gives a Legendary with 100% probability (16.6667% per crew). All other grades have a 0% chance. If both guarantees are triggered, the Legendary guarantee takes priority.</li>
+<li>Pity counts are updated for each ticket in order, including within a 10-ticket recruit. Obtaining an Epic or better resets the Epic guarantee count. Obtaining a Legendary resets both counts. Counts are saved and start at zero when upgrading from 0.3.3 (10). The Recruit screen displays how many recruits remain until each guarantee. Chest and reward shards are excluded from pity guarantees.</li>
 <li>Mythic crews are not in the recruit pool (combine them during a run with their recipe).</li>
-<li>These are the same values as Recruit → Odds per Crew in the game. This page is updated when crews are added.</li>
+<li>The base odds table matches Recruit → Odds per Crew in the game. This page is updated when crews are added.</li>
 <li>Korean: <a href="https://chuifather.github.io/defense/odds/">https://chuifather.github.io/defense/odds/</a></li>
 </ul>
 <table>
