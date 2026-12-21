@@ -1,6 +1,16 @@
 [
   {
     "app": "survivors",
+    "id": 10,
+    "version": "0.1.12",
+    "date": "2026-12-22",
+    "title": "목걸이 장식과 밤 조명",
+    "body": "• 목걸이 장식이 생겼어요. 산책 목표를 채우면 장식 칸이 열리고, 장식 두 개 중 하나를 고를 수 있어요. 번개·갈래·눈꽃·구름 방울이 공격 5번, 처치 5번, 맞을 때마다 발동해요.\n• 밤 맵에서 등불과 폭발 주변이 밝아져요. 설정 → 조명 효과에서 끌 수 있어요.\n• 자폭하는 적이 멈춰서 깜박인 뒤 터지고, 터질 범위가 바닥에 보여요. 범위 밖으로 피하면 맞지 않아요.\n• 여러 적이 한꺼번에 공격을 준비하지 않도록 줄였어요.\n• 같은 적에게 준 피해 숫자는 합쳐서 보여 주고, 화면을 덮는 숫자를 줄였어요.\n• 화면 밖 정예와 주인은 빨간 겹화살표로 알려 줘요. 부술 수 있는 물건은 조각나고, 사라지는 적 탄환에는 작은 연기가 나요.",
+    "title_en": "Collar charms and night lights",
+    "body_en": "• Collar charms: reach a walk goal to open a charm slot, then pick one of two charms. Lightning, fork, snowflake and cloud charms trigger every 5 attacks, every 5 kills or when you are hit.\n• Night maps now glow around lamps and explosions. Turn it off in Settings → Lighting effects.\n• Exploding enemies stop and blink before they burst, and the blast range shows on the ground. Step out to avoid it.\n• Fewer enemies wind up attacks at the same time.\n• Damage numbers on the same enemy add up, and fewer numbers cover the screen.\n• Off-screen elites and the owner get red double arrows. Breakable objects shatter, and enemy shots puff out when they fade."
+  },
+  {
+    "app": "survivors",
     "id": 9,
     "version": "0.1.11",
     "date": "2026-12-14",
@@ -91,6 +101,16 @@
   },
   {
     "app": "station",
+    "id": 14,
+    "version": "0.1.14",
+    "date": "2026-12-21",
+    "title": "정거장에 빛이 들어요",
+    "body": "• 크루와 츄이에 빛과 그림자가 생겼어요: 불빛 쪽 털이 밝게 빛나고, 안전모 랜턴·연구 고글이 은은하게 켜져요\n• 채굴장·연구소 조명에서 빛줄기가 내려오고 바닥엔 안개가 깔려요. 밤엔 하늘에 별가루가 흘러요 (설정 → 화면에서 끌 수 있어요)\n• 크루가 눈을 깜빡이고, 저마다 다른 박자로 숨 쉬며, 걷는 빠르기에 맞춰 발을 옮겨요. 기지개 뒷다리와 꼬리도 다듬었어요\n• 탭하면 츄이가 꾹 눌렸다 폴짝 뛰어요\n• 워프할 때 정거장이 한 번 움츠렸다 흩어지고, 도착하면 크루 뒤로 잔상이 남아요\n• 개척을 시작하면 셔틀이 정거장을 떠나 탐사지까지 날아가고 (눌러서 건너뛰기), 결과 창에선 셔틀이 돌아와 정박해요. 미니게임마다 표지 아이콘이 생겼어요\n• 운석은 맞은 자리일수록 잘게 부서지고, 도감은 수첩처럼 고리로 묶여 필터를 바꾸면 한 장 넘어가요\n• 불러오는 동안 별가루가 츄이에게 모여요",
+    "title_en": "Light comes to the station",
+    "body_en": "• Crew and Chui now have light and shade: fur facing a lamp glows, and helmet lamps and lab goggles softly light up\n• Light beams fall from the Mine and Lab lamps and a haze drifts along the floor. At night, stardust drifts across the sky (turn it off in Settings → Display)\n• Crew blink, breathe at their own pace and step in time with their walking speed. The stretch pose's hind legs and tails are tidied up\n• Tap and Chui squishes down, then hops\n• Warps make the station shrink in before it breaks apart, and crew leave a trail when they arrive\n• Starting an expedition sends the shuttle from the station to the site (tap to skip), and it flies home and docks on the result screen. Each minigame has its own badge icon\n• Asteroids break into smaller pieces near where you hit them, and the Codex is now a ring-bound notebook whose page turns when you change the filter\n• Stardust gathers around Chui while the game loads"
+  },
+  {
+    "app": "station",
     "id": 13,
     "version": "0.1.13",
     "date": "2026-12-14",
@@ -161,6 +181,16 @@
   },
   {
     "app": "puzzle",
+    "id": 5,
+    "version": "0.1.4",
+    "date": "2026-12-22",
+    "title": "판을 꾸미고 이번 주 기록에 도전해요!",
+    "body": "벚꽃길과 첫눈을 비롯한 판 배경 여덟 가지가 상점에 들어왔어요. 동전으로 한 번 사면 그림 컨베이어를 뺀 일곱 가지 놀이에서 계속 써요.\n친구 모으기, 친구 블록, 친구 떨어뜨리기에 이번 주 최고 기록이 생겼어요. 기록은 놀이마다 따로 모이고 월요일에 새로 시작해요.\n보스 체력이 4분의 1 이하로 줄면 음악이 조금 빨라져요.\n오늘의 도전 이번 주 기록을 별로 보여 줘요. 별 셋으로 깨면 츄이가 신나서 들썩여요.\n연쇄와 콤보에서 바뀐 숫자만 크게 보여 주고, 효과음이 한꺼번에 몰려도 덜 시끄럽게 다듬었어요.",
+    "title_en": "Style your board and chase this week's best!",
+    "body_en": "Choose from eight board backgrounds, including Cherry Blossoms and First Snow. Buy one with coins and keep it for all seven games except Picture Belt.\nFriend Merge, Friend Blocks and Friend Drop now track your best score this week. Each game keeps its own record, and a new week starts on Monday.\nThe music speeds up a little when a boss has a quarter of its health or less.\nThe Daily Challenge week now shows a star for each day you play. Clear a stage with three stars to see Chui bounce with joy.\nChain and combo counters now highlight only the number that changed, and busy moments sound cleaner."
+  },
+  {
+    "app": "puzzle",
     "id": 4,
     "version": "0.1.3",
     "date": "2026-12-19",
@@ -198,6 +228,16 @@
     "body": "퍼즐 여덟 가지와 오늘의 도전이 기다려요. 매일 들어와 출석 선물과 미션을 받고, 친구 29마리를 모두 만나 보세요!",
     "title_en": "Chui's Puzzle Play is open!",
     "body_en": "Eight puzzle modes and a Daily Challenge are waiting. Check in every day for gifts and missions, and collect all 29 friends!"
+  },
+  {
+    "app": "defense",
+    "id": 6,
+    "version": "0.3.5",
+    "date": "2026-12-22",
+    "title": "오늘의 도전과 30일 출석",
+    "body": "• 무한 모드에 오늘의 도전이 생겼어요. 하루 동안 모두 같은 판으로 내 기록을 세워 보세요.\n• 출석이 쌓이면 7·14·30일째에 크루 조각 상자를 더 받아요.\n• 신화 조합 칸을 누르면 빠진 재료를 얻는 방법(소환·머지와 확률)을 알려 줘요.\n• 보스가 나오면 음악이 빨라지고, 보호막·단단함에 막힌 공격은 고리로 보여요.\n• 승리 점프·모집 상자·적이 나오는 굴과 효과 그림을 새로 그렸어요.\n• 보스 포효·폭죽·번개 구름에 동시에 기절하는 크루는 2마리까지예요.",
+    "title_en": "Daily Challenge and 30-day check-ins",
+    "body_en": "• Endless mode now has a Daily Challenge. Everyone gets the same run for the day, so set your best record.\n• Keep checking in to get extra crew shard boxes on days 7, 14 and 30.\n• Tap a mythic recipe slot to see how to get missing ingredients (summon or merge, with odds).\n• Music speeds up when a boss appears, and attacks blocked by shields or armor show a ring.\n• New art for the victory jump, recruit chest, enemy burrows and effects.\n• Boss roars, firecrackers and storm clouds can stun at most 2 crew at once."
   },
   {
     "app": "defense",
