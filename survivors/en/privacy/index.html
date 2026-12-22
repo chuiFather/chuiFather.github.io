@@ -24,23 +24,31 @@
 <main id="main">
 <p class="wrap back"><a href="/survivors/en/">Chui Survivors</a></p>
 <article class="doc"><h1>Privacy Policy — Chui Survivors</h1>
-<p>Effective: October 9, 2026 · Last updated: October 28, 2026 · Posted at: <a href="https://chuifather.github.io/survivors/en/privacy/">https://chuifather.github.io/survivors/en/privacy/</a></p>
+<p>Effective: October 9, 2026 · Last updated: December 22, 2026 (optional play stats) · server push notifications, from 0.1.13 · Posted at: <a href="https://chuifather.github.io/survivors/en/privacy/">https://chuifather.github.io/survivors/en/privacy/</a></p>
 <p>The developer (the "Developer") of "Chui Survivors" (the "Game") values your privacy and follows applicable laws, including the Korean Personal Information Protection Act. This policy explains what information the Game handles and how. (The Korean version is the original; if the two differ, the Korean version applies.)</p>
 <h2>1. Personal information the Developer collects directly</h2>
 <p><strong>None.</strong> The Developer does not directly collect or store on any server information that identifies you, such as your name, email or phone number.<br>
-Game progress (allowance, permanent upgrades, achievements, settings, etc.) is stored <strong>on your device</strong> and is never sent to the Developer's servers. If Android backup (Google account backup) is turned on for your device, this data is also kept in your own Google backup and may be restored when you reinstall the app or move to a new device. Google keeps this backup in your account; the Developer cannot see it.<br>
+Game save data (allowance, permanent upgrades, achievements, settings, etc.) is stored <strong>on your device</strong> and is never sent to the Developer's servers. If Android backup (Google account backup) is turned on for your device, this data is also kept in your own Google backup and may be restored when you reinstall the app or move to a new device. Google keeps this backup in your account; the Developer cannot see it.<br>
 Coupon and Chui Series collab codes are strings you type in yourself and are not sent to the Developer (the record of redeemed codes stays in the game data on your device).<br>
-Weekly ranked walk alerts (new week, 4 hours before closing) are <strong>scheduled on your device only</strong>; no information is sent or collected for them. You can turn them off in Settings → Game → "Ranked walk alerts" or in your device's app notification settings.</p>
+Push notifications:</p>
+<ul>
+<li><strong>Weekly ranked walk alerts</strong> (new week, 4 hours before closing) are <strong>scheduled on your device only</strong>; no information is sent or collected for them.</li>
+<li><strong>Update and notice alerts</strong> are delivered through Firebase Cloud Messaging (table below).</li>
+<li><strong>Event &amp; offer alerts (promotional)</strong> are sent <strong>only if you agree</strong>. They are off by default; the game shows you the date and sender each time you agree or opt out, and asks again every 2 years. They are never sent between 9 PM and 8 AM, their title starts with "(Ad)", and you can opt out anytime in Settings → Game → "Event &amp; offer alerts".</li>
+<li>You can turn off all notifications in Settings → Game → "Push notifications" or in your device's app notification settings.</li>
+</ul>
 <h2>2. Information handled by third-party services</h2>
 <table>
 <thead><tr><th>Service</th><th>Purpose</th><th>Information that may be processed</th><th>Policy</th></tr></thead>
 <tbody>
 <tr><td>Google AdMob (rewarded ads)</td><td>Ads you choose to watch and their rewards</td><td>Advertising ID, device info (model, OS, language), IP address, ad interactions</td><td><a href="https://policies.google.com/technologies/ads">https://policies.google.com/technologies/ads</a></td></tr>
 <tr><td>Google Play Games Services (optional)</td><td>Sign-in, achievements, leaderboards</td><td>Play Games profile ID and nickname, achievements and scores</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
+<tr><td>Google Analytics for Firebase (optional)</td><td>Improving the game</td><td>App instance ID, device and approximate location, sessions, first success and eligible purchase events</td><td><a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td></tr>
 <tr><td>Firebase Remote Config</td><td>Notices and minimum required version</td><td>Firebase installation ID, app version, device info</td><td><a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td></tr>
+<tr><td>Firebase Cloud Messaging</td><td>Update and notice alerts and, only with your consent, event &amp; offer alerts</td><td>Firebase installation ID, notification token, subscribed topics (language, consent)</td><td><a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td></tr>
 <tr><td>Google Play in-app updates and in-app reviews</td><td>Getting new versions, review prompt</td><td>Handled by Google Play; the Developer receives nothing</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
-<tr><td>Google Play Billing</td><td>Remove Ads and Expansion Pack purchases</td><td>Payment details are handled by Google; the Developer only sees the purchase record (order number, product)</td><td><a href="https://payments.google.com/legaldocument?family=0.privacynotice">https://payments.google.com/legaldocument?family=0.privacynotice</a></td></tr>
-<tr><td>ONE store payments (if installed from ONE store)</td><td>Remove Ads and Expansion Pack purchases</td><td>Payment details are handled by ONE store Co., Ltd.; the Developer only sees the purchase record (order number, product)</td><td><a href="https://www.onestore.net">https://www.onestore.net</a> ("Privacy Policy" at the bottom)</td></tr>
+<tr><td>Google Play Billing</td><td>Remove Ads and Expansion Pack purchases</td><td>Payment details are handled by Google; the Developer sees the purchase record (order number, product)</td><td><a href="https://payments.google.com/legaldocument?family=0.privacynotice">https://payments.google.com/legaldocument?family=0.privacynotice</a></td></tr>
+<tr><td>ONE store payments (if installed from ONE store)</td><td>Remove Ads and Expansion Pack purchases</td><td>Payment details are handled by ONE store Co., Ltd.; the Developer sees the purchase record (order number, product)</td><td><a href="https://www.onestore.net">https://www.onestore.net</a> ("Privacy Policy" at the bottom)</td></tr>
 </tbody>
 </table>
 <ul>
@@ -48,13 +56,18 @@ Weekly ranked walk alerts (new week, 4 hours before closing) are <strong>schedul
 <li>In regions that require consent, such as the EEA and the UK, an ad consent form is shown on first launch.</li>
 <li>Play Games sign-in is optional. You can play without signing in (only leaderboards are unavailable).</li>
 </ul>
+<h2>2-1. Sharing play stats (optional)</h2>
+<p>This section applies only to versions with “Share play stats” in Settings. It does not apply to earlier versions without this feature. Sharing is off by default. You can play without it and decide separately from your ad and notification preferences.</p>
+<p>If you enable sharing, we use Google Analytics for Firebase to improve the game. Google may automatically process an app instance ID, device model and operating system, approximate location derived from your IP address, and app activity such as session starts. In-app purchases made through Google Play may automatically generate purchase events with details such as product ID, price, currency and quantity.</p>
+<p>The game records a single first success event (first_game_success) only if sharing is on when you first succeed after installation. If sharing is off at that point, enabling it later does not send that success. The app keeps a local marker of the first success to prevent duplicates. This event does not include your game save file.</p>
+<p>You can turn sharing off in the same setting at any time. This stops analytics collection and resets this app’s analytics data and app instance ID on the device. It does not automatically delete data already sent. Google’s policies and the Analytics settings govern retention and deletion of that data. For deletion inquiries, contact us below.</p>
 <h2>3. Retention and deletion</h2>
 <ul>
 <li>Game data stored on your device: deleted from the device when you uninstall the app. Any copy in your Google backup can be removed in device settings (Google → Backup).</li>
 <li>Information kept by third-party services follows each service's policy.</li>
 </ul>
 <h3>How to delete your data</h3>
-<p>The Developer's servers hold no user data, so you can delete it yourself as below. If you need help, email us (section 6).</p>
+<p>You can manage or delete individual types of data as described below. See section 2 for play stats already sent. If you need help, email us (section 6).</p>
 <ul>
 <li>Game progress: device Settings → Apps → Chui Survivors → Storage → Clear data (or uninstall the app)</li>
 <li>Google backup copy: device Settings → Google → Backup</li>
@@ -64,7 +77,7 @@ Weekly ranked walk alerts (new week, 4 hours before closing) are <strong>schedul
 <h2>4. Children's privacy</h2>
 <p>The Game is not directed at children under 14 and does not knowingly collect personal information from children under 14.</p>
 <h2>5. Your rights</h2>
-<p>You can stop any processing at any time by uninstalling the app, resetting your advertising ID or turning off ad personalization, or disconnecting Play Games.</p>
+<p>You can manage the corresponding data at any time by uninstalling the app, resetting your advertising ID or turning off ad personalization, or disconnecting Play Games.</p>
 <h2>6. Contact</h2>
 <ul>
 <li>Developer: chuiFather</li>

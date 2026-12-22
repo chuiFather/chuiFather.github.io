@@ -24,11 +24,11 @@
 <main id="main">
 <p class="wrap back"><a href="/station/en/">Chui&#x27;s Space Station</a></p>
 <article class="doc"><h1>Privacy Policy — Chui's Space Station</h1>
-<p>Effective: October 23, 2026 · Last updated: October 28, 2026 (push notifications added, from version 0.1.10)</p>
+<p>Effective: October 23, 2026 · Last updated: December 22, 2026 (optional play stats) · Previous update: October 28, 2026 (push notifications added, from version 0.1.10)</p>
 <p>The developer ("Developer") of "Chui's Space Station" (the "Game") values your privacy and follows the applicable laws, including the Personal Information Protection Act of Korea. This policy explains what information the Game handles and how. (Korean version: <a href="https://chuifather.github.io/privacy/">https://chuifather.github.io/privacy/</a>)</p>
 <h2>1. Personal information the Developer collects directly</h2>
 <p><strong>None.</strong> The Developer does not directly collect or store on a server any information that identifies you, such as your name, email address or phone number.</p>
-<p>Game progress (resources, crew, settings, etc.) is stored <strong>on your device</strong> and is not sent to the Developer.</p>
+<p>Game save data (resources, crew, settings, etc.) is stored <strong>on your device</strong> and is not sent to the Developer.</p>
 <ul>
 <li>If Android backup is on, game data may be included in your own Google account backup (handled by Google; the Developer cannot see it).</li>
 <li>If you sign in to Play Games, your cloud save is stored in your Play Games account (see section 2).</li>
@@ -59,6 +59,12 @@
 <td>https://policies.google.com/privacy</td>
 </tr>
 <tr>
+<td>Google Analytics for Firebase (optional)</td>
+<td>Improving the game</td>
+<td>App instance ID, device and approximate location, sessions, first success and eligible purchase events</td>
+<td><a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td>
+</tr>
+<tr>
 <td>Firebase Remote Config</td>
 <td>Receiving notices and event schedules</td>
 <td>Firebase installation ID, app version, device info</td>
@@ -73,13 +79,13 @@
 <tr>
 <td>Google Play Billing (if installed from the Play Store)</td>
 <td>In-app purchases</td>
-<td>Payment details are handled by Google; the Developer only sees purchase records (order number, item)</td>
+<td>Payment details are handled by Google; the Developer sees purchase records (order number, item)</td>
 <td>https://payments.google.com/legaldocument?family=0.privacynotice</td>
 </tr>
 <tr>
 <td>ONE store in-app payments (if installed from ONE store)</td>
 <td>In-app purchases</td>
-<td>Payment details are handled by ONE store Co., Ltd.; the Developer only sees purchase records (order number, item)</td>
+<td>Payment details are handled by ONE store Co., Ltd.; the Developer sees purchase records (order number, item)</td>
 <td>https://www.onestore.net ("Privacy Policy" at the bottom)</td>
 </tr>
 </tbody>
@@ -96,8 +102,13 @@
 <li><strong>Event &amp; offer notifications (promotional)</strong> are sent <strong>only if you agree</strong>. They are off by default, we show you the result (date and sender) when you agree or opt out, and we ask again every 2 years. They are never sent between 9 PM and 8 AM, the title starts with "(Ad)", and you can opt out anytime in Settings → General.</li>
 <li>You can turn off all notifications with Settings → General → "Push notifications" or in your phone settings.</li>
 </ul>
+<h2>2-2. Sharing play stats (optional)</h2>
+<p>This section applies only to versions with “Share play stats” in Settings. It does not apply to earlier versions without this feature. Sharing is off by default. You can play without it and decide separately from your ad and notification preferences.</p>
+<p>If you enable sharing, we use Google Analytics for Firebase to improve the game. Google may automatically process an app instance ID, device model and operating system, approximate location derived from your IP address, and app activity such as session starts. In-app purchases made through Google Play may automatically generate purchase events with details such as product ID, price, currency and quantity.</p>
+<p>The game records a single first success event (first_game_success) only if sharing is on when you first succeed after installation. If sharing is off at that point, enabling it later does not send that success. The app keeps a local marker of the first success to prevent duplicates. This event does not include your game save file.</p>
+<p>You can turn sharing off in the same setting at any time. This stops analytics collection and resets this app’s analytics data and app instance ID on the device. It does not automatically delete data already sent. Google’s policies and the Analytics settings govern retention and deletion of that data. For deletion inquiries, contact us below.</p>
 <h2>3. Retention and deletion (how to delete your data)</h2>
-<p>The Developer keeps no user data on a server, so you can delete it yourself, right away, as follows. If you need help, email us (section 6).</p>
+<p>You can manage or delete individual types of data as described below. See section 2 for play stats already sent. If you need help, email us (section 6).</p>
 <ul>
 <li>Game data on your device: deleted immediately when you uninstall the app or tap "Start a new game" in Settings.</li>
 <li>Play Games cloud save: delete this game's data in the Play Games app (or Google Account → Data &amp; privacy → Play Games).</li>
@@ -108,7 +119,7 @@
 <h2>4. Children's privacy</h2>
 <p>The Game is not directed at children under 14. We do not knowingly collect personal information from children under 14.</p>
 <h2>5. Your rights</h2>
-<p>You can stop any processing at any time by uninstalling the app, resetting your advertising ID or turning off personalized ads, or disconnecting Play Games. For questions, contact us below.</p>
+<p>You can manage the corresponding data at any time by uninstalling the app, resetting your advertising ID or turning off personalized ads, or disconnecting Play Games. For questions, contact us below.</p>
 <h2>6. Privacy officer and contact</h2>
 <ul>
 <li>Developer: chuiFather</li>

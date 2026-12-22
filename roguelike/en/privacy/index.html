@@ -24,11 +24,11 @@
 <main id="main">
 <p class="wrap back"><a href="/roguelike/en/">Chui Expedition</a></p>
 <article class="doc"><h1>Privacy Policy — Chui Expedition</h1>
-<p>Effective: October 18, 2026 · Last updated: November 12, 2026 (push notifications added) · Posted at: <a href="https://chuifather.github.io/roguelike/en/privacy/">https://chuifather.github.io/roguelike/en/privacy/</a></p>
+<p>Effective: October 18, 2026 · Last updated: December 22, 2026 (optional play stats) · Previous update: November 12, 2026 (push notifications added) · Posted at: <a href="https://chuifather.github.io/roguelike/en/privacy/">https://chuifather.github.io/roguelike/en/privacy/</a></p>
 <p>The developer (the "Developer") of "Chui Expedition" (the "Game") values your privacy and follows applicable laws, including the Korean Personal Information Protection Act. This policy explains what information the Game handles and how. (The Korean version is the original; if the two differ, the Korean version applies.)</p>
 <h2>1. Personal information the Developer collects directly</h2>
 <p><strong>None.</strong> The Developer does not directly collect or store on any server information that identifies you, such as your name, email or phone number.<br>
-Game progress (bones, hired and trained friends, achievements, lifetime records, the run in progress, settings, etc.) is stored <strong>on your device</strong> and is never sent to the Developer's servers. If Android backup (Google account backup) is turned on for your device, this data is also kept in your own Google backup and may be restored when you reinstall the app or move to a new device. Google keeps this backup in your account; the Developer cannot see it.<br>
+Game save data (bones, hired and trained friends, achievements, lifetime records, the run in progress, settings, etc.) is stored <strong>on your device</strong> and is never sent to the Developer's servers. If Android backup (Google account backup) is turned on for your device, this data is also kept in your own Google backup and may be restored when you reinstall the app or move to a new device. Google keeps this backup in your account; the Developer cannot see it.<br>
 If you sign in to Play Games, a copy of your game progress may be kept in Play Games cloud save (Saved Games) under your own Google account. Google keeps this copy as well; the Developer cannot see it.</p>
 <h2>2. Information handled by third-party services</h2>
 <table>
@@ -36,10 +36,11 @@ If you sign in to Play Games, a copy of your game progress may be kept in Play G
 <tbody>
 <tr><td>Google AdMob (rewarded ads) · User Messaging Platform (ad consent)</td><td>Ads you choose to watch (revive, double bones) and their rewards, asking for ad consent</td><td>Advertising ID, device info (model, OS, language), IP address, ad interactions, consent choices</td><td><a href="https://policies.google.com/technologies/ads">https://policies.google.com/technologies/ads</a></td></tr>
 <tr><td>Google Play Games Services (optional)</td><td>Sign-in, achievements, leaderboards, cloud save (Saved Games)</td><td>Play Games profile ID and nickname, achievements and scores, a copy of game progress</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
+<tr><td>Google Analytics for Firebase (optional)</td><td>Improving the game</td><td>App instance ID, device and approximate location, sessions, first success and eligible purchase events</td><td><a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td></tr>
 <tr><td>Firebase Remote Config</td><td>Notices, minimum required version and coupons</td><td>Firebase installation ID, app version, device info</td><td><a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td></tr>
 <tr><td>Firebase Cloud Messaging</td><td>Sending update and notice notifications and, only if you opt in, event and offer notifications</td><td>Firebase installation ID, notification token, subscribed topics (language, opt-in status)</td><td><a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td></tr>
-<tr><td>Google Play Billing (if installed from Google Play)</td><td>Remove Ads and bone pack purchases</td><td>Payment details are handled by Google; the Developer only sees the purchase record (order number, product)</td><td><a href="https://payments.google.com/legaldocument?family=0.privacynotice">https://payments.google.com/legaldocument?family=0.privacynotice</a></td></tr>
-<tr><td>ONE store payments (if installed from ONE store)</td><td>Remove Ads and bone pack purchases</td><td>Payment details are handled by ONE store Co., Ltd.; the Developer only sees the purchase record (order number, product)</td><td><a href="https://www.onestore.net">https://www.onestore.net</a> ("Privacy Policy" at the bottom)</td></tr>
+<tr><td>Google Play Billing (if installed from Google Play)</td><td>Remove Ads and bone pack purchases</td><td>Payment details are handled by Google; the Developer sees the purchase record (order number, product)</td><td><a href="https://payments.google.com/legaldocument?family=0.privacynotice">https://payments.google.com/legaldocument?family=0.privacynotice</a></td></tr>
+<tr><td>ONE store payments (if installed from ONE store)</td><td>Remove Ads and bone pack purchases</td><td>Payment details are handled by ONE store Co., Ltd.; the Developer sees the purchase record (order number, product)</td><td><a href="https://www.onestore.net">https://www.onestore.net</a> ("Privacy Policy" at the bottom)</td></tr>
 </tbody>
 </table>
 <ul>
@@ -55,6 +56,11 @@ If you sign in to Play Games, a copy of your game progress may be kept in Play G
 <li><strong>Event and offer notifications (promotional)</strong>: sent <strong>only if you opt in</strong>. They are off by default; the game shows you the result of opting in or out (date and sender) and asks again every two years. They are not sent between 9 PM and 8 AM, their title starts with "(Ad)", and you can opt out anytime in Settings → "Event &amp; offer alerts".</li>
 <li>All notifications can be turned off in Settings → "Push notifications" or in your device settings.</li>
 </ul>
+<h2>2-2. Sharing play stats (optional)</h2>
+<p>This section applies only to versions with “Share play stats” in Settings. It does not apply to earlier versions without this feature. Sharing is off by default. You can play without it and decide separately from your ad and notification preferences.</p>
+<p>If you enable sharing, we use Google Analytics for Firebase to improve the game. Google may automatically process an app instance ID, device model and operating system, approximate location derived from your IP address, and app activity such as session starts. In-app purchases made through Google Play may automatically generate purchase events with details such as product ID, price, currency and quantity.</p>
+<p>The game records a single first success event (first_game_success) only if sharing is on when you first succeed after installation. If sharing is off at that point, enabling it later does not send that success. The app keeps a local marker of the first success to prevent duplicates. This event does not include your game save file.</p>
+<p>You can turn sharing off in the same setting at any time. This stops analytics collection and resets this app’s analytics data and app instance ID on the device. It does not automatically delete data already sent. Google’s policies and the Analytics settings govern retention and deletion of that data. For deletion inquiries, contact us below.</p>
 <h2>3. Retention and deletion</h2>
 <ul>
 <li>Game data stored on your device: deleted from the device when you uninstall the app or clear its data. Any copy in your Google backup can be removed in device settings (Google → Backup).</li>
@@ -62,7 +68,7 @@ If you sign in to Play Games, a copy of your game progress may be kept in Play G
 <li>Information kept by third-party services follows each service's policy.</li>
 </ul>
 <h3>How to delete your data</h3>
-<p>The Developer's servers hold no user data, so you can delete it yourself as below. If you need help, email us (section 6).</p>
+<p>You can manage or delete individual types of data as described below. See section 2 for play stats already sent. If you need help, email us (section 6).</p>
 <ul>
 <li>Game progress: device Settings → Apps → Chui Expedition → Storage → Clear data (or uninstall the app)</li>
 <li>Google backup copy: device Settings → Google → Backup</li>
@@ -72,7 +78,7 @@ If you sign in to Play Games, a copy of your game progress may be kept in Play G
 <h2>4. Children's privacy</h2>
 <p>The Game is not directed at children under 14 and does not knowingly collect personal information from children under 14.</p>
 <h2>5. Your rights</h2>
-<p>You can stop any processing at any time by uninstalling the app or clearing its data, resetting your advertising ID or turning off ad personalization, changing your ad consent, or disconnecting Play Games.</p>
+<p>You can manage the corresponding data at any time by uninstalling the app or clearing its data, resetting your advertising ID or turning off ad personalization, changing your ad consent, or disconnecting Play Games.</p>
 <h2>6. Contact</h2>
 <ul>
 <li>Developer: Black and White Raccoon (chuiFather)</li>
