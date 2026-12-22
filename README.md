@@ -2,25 +2,31 @@
 
 츄이 시리즈 공식 홈페이지 (GitHub Pages). 규칙은 chui-series `SERIES.md` §5·§13.
 
-## 시리즈 홈 (`/`, `/en/`) — 이 저장소가 직접 만든다
-- https://chuifather.github.io/ — 게임 목록·공지·쿠폰·콜라보 코드 (영어 `/en/`)
-- 원본 = `data/` 세 파일. 고친 뒤 `python3 tools/make_home.py` → `index.html`·`en/index.html` 커밋
+## 이 저장소가 만드는 것 (2026-12-22 전면 재구성)
+홈(`/`, `/en/`) · 게임 소개 7종(`/<앱>/`, `/<앱>/en/`) · 업데이트 기록(`/updates/`) · 모든 페이지의 틀. 처리방침·확률의 **본문**만 앱 저장소가 만든다.
+
+- 콘셉트: "츄이는 게임마다 직업이 달라요". 첫 화면 = 게임마다 문 하나(`DOORS`), 그 아래 = 게임마다 한 화면 가득 그 게임 세계(`SCENES`). 사이트 바탕은 흰색, 색은 게임 그림이 낸다
+- 고치는 순서: `data/` 또는 `tools/` 수정 → `python3 tools/make_home.py` → `python3 tools/check_site.py`(링크·그림·앵커, 문서 본문이 바뀌었는지) → 커밋
   - `data/apps.json`: 앱 목록. `show`(홈에 보일지) · `status`(`released`/`testing`/`dev`) · `collab_live`(콜라보 코드 공개, 출시 뒤 그 앱에 새 콜라보가 들어간 버전이 나가면 true)
+  - `data/pages.json`: 게임 소개 글(츄이의 직업, 한 줄, 숫자, 하는 일, 친구들 그림, 문서 링크). 하는 일 n번째 = `assets/art/<id>/screen_<언어>_<n>.webp`. **크루 수 같은 숫자가 바뀌면 여기도**
   - `data/notices.json`: 공지. `app` = `series`(사이트에만) 또는 앱 id (그 앱 Firebase `notices`에도)
   - `data/coupons.json`: 쿠폰. `builtin: true` = 앱 core에 든 영구 쿠폰(사이트에만), 아니면 Firebase `coupons`에도. 기간 지난 쿠폰은 페이지가 알아서 숨김
-- Firebase에 넣을 값: `python3 tools/firebase_values.py [앱 id]` → PC 세션이 그 앱 Remote Config에 게시 (`collab_partners`·`notices`·`coupons`)
-- 앱 아이콘 `assets/icons/<id>.png` = 각 앱 `docs/store/icon_512.png` 사본 (확정된 것만)
-- 게임 카드 그림 `assets/games/<id>.webp`(영어 그림이 따로 있으면 `<id>_en.webp`) = 각 앱 `docs/store` 대표 이미지(1024×500) 사본: `python3 tools/make_images.py feature <id> <png> [en]` (Pillow). 스토어 대표 이미지를 바꾸면 같이 바꾼다
-- 공유 그림 `assets/og/series.png`(1200×630, 홈에 보이는 앱 아이콘 한 줄) = `python3 tools/make_images.py og`. 아이콘·`show`가 바뀌면 다시
-- `make_home.py`가 `sitemap.xml`(사이트 전체 페이지, 한/영 짝은 hreflang)·`robots.txt`도 만든다. 앱 저장소가 새 페이지(예: `/<앱>/odds/`)를 복사해 넣으면 `make_home.py`를 다시 돌려 커밋한다. 홈에 안 보이는 앱(`show: false`) 폴더는 sitemap에서 뺀다
-- 홈 `<head>`: 제목·설명·canonical·hreflang(ko/en/x-default=ko)·Open Graph·Twitter 카드·구조화 데이터(Organization·WebSite·출시 게임 VideoGame — 가격·평점처럼 확인 안 된 값은 넣지 않음)
-- **앱 저장소의 사이트 스크립트는 루트 `index.html`·`en/index.html`·`sitemap.xml`·`robots.txt`·`data/`·`tools/`·`assets/`를 덮어쓰지 않는다.**
+  - `data/updates.json`: 앱 업데이트 소식 (앱 저장소 스크립트가 채움)
+- Firebase에 넣을 값: `python3 tools/firebase_values.py [앱 id]` → 그 앱 Remote Config에 게시 (`collab_partners`·`notices`·`coupons`)
+- 모양 `assets/site.css`, 동작 `assets/site.js`(쿠폰 기간·복사·누르면 뛰는 츄이·움직임 끄기·앱 공유 링크 `?from=friend|collab` → Play 유입 이름)
+- 그림
+  - `assets/art/<id>/` = `python3 tools/make_art.py [앱 id]` (Pillow). 옆 폴더의 앱 저장소에서 뽑는다. 크루가 늘거나 스토어 화면을 새로 찍으면 다시
+  - `assets/icons/<id>.png` = 각 앱 `docs/store/icon_512.png` 사본 (확정된 것만)
+  - `assets/games/<id>.webp`(영어 `<id>_en.webp`) = 게임 페이지 공유 그림: `python3 tools/make_images.py feature <id> <png> [en]`. 스토어 대표 이미지를 바꾸면 같이
+  - `assets/og/series.png` = 홈 공유 그림: `node tools/make_og.mjs`
+- `sitemap.xml`·`robots.txt`도 `make_home.py`가 만든다. 홈에 안 보이는 앱(`show: false`) 폴더는 sitemap에서 뺀다
+- 새 게임을 홈에 보이려면: `apps.json` `show: true` + `pages.json` + `make_art.py` 함수 + `make_home.py`의 `DOORS`·`SCENES` + `site.css`의 `.g-<id>` 색
+- 접근성: 글자 대비 4.5 이상, 누르는 곳 44px 이상, 키보드 포커스 표시, "동작 줄이기" 설정이면 움직임 없음. 확인 폭 1440·1024·820·768·390·320
 
-## 게임 페이지 공통 (각 앱 저장소 `tools/store/make_site.py`가 만든다)
-- 홈과 같은 색·주아 글꼴, 위 메뉴(츄이 시리즈 홈 · 게임 소개 · 다른 언어), 키보드 포커스 표시, 아래 개발자·문의
-- `<head>`: 제목·설명·canonical·hreflang(한·영 짝, x-default=한국어)·Open Graph·Twitter 카드. 공유 그림 = `assets/games/<id>.webp`(퍼즐은 자기 폴더 `feature.png`), 사이트에 그림이 없는 앱(원정대·길냥이)은 `assets/og/series.png`. 소개 페이지 아이콘 = `assets/icons/<id>.png` → **이 파일 이름을 바꾸면 앱 스크립트도 같이**
-- 스토어 버튼: Play `https://play.google.com/store/apps/details?id=<패키지>`, 원스토어 `https://onesto.re/<PID>` (앱 StoreLink·`data/apps.json`과 같은 형식). 출시 전 앱(카페·원정대·길냥이)은 버튼 없음
-- 7개 스크립트가 같은 공통 코드(`사이트 공통 모양` 절)를 쓴다. 고치면 형제 앱 스크립트도
+## 처리방침·확률 페이지 (본문 = 각 앱 저장소 `tools/store/make_site.py`)
+- 앱 저장소에서 `make_site.py` → `docs/site/`의 `privacy/`·`odds/`(와 영어)를 여기 같은 경로에 복사 → **반드시 `make_home.py`를 다시 돌린다** (본문은 그대로 두고 사이트 틀을 씌움)
+- 앱 스크립트가 만드는 소개 `index.html`은 이제 안 쓴다. 복사해도 `make_home.py`가 다시 쓴다
+- 앱 저장소 스크립트는 `index.html`·`sitemap.xml`·`robots.txt`·`data/`·`tools/`·`assets/`를 덮어쓰지 않는다
 
 ## 츄이의 우주정거장 (`/station/`, 처리방침·확률은 루트 경로 유지)
 - https://chuifather.github.io/station/ — 게임 소개 (영어 `/station/en/`)

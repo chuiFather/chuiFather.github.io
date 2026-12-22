@@ -2,68 +2,41 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>츄이와 길냥이 | 방치형 RPG</title>
 <meta name="description" content="앞장서는 츄이와 별빛 마법을 쏘는 길냥이! 여덟 동네를 누비는 듀오 방치형 RPG">
-<meta name="theme-color" content="#1a1630">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/art/series/face.png">
 <link rel="canonical" href="https://chuifather.github.io/idle/">
 <link rel="alternate" hreflang="ko" href="https://chuifather.github.io/idle/"><link rel="alternate" hreflang="en" href="https://chuifather.github.io/idle/en/"><link rel="alternate" hreflang="x-default" href="https://chuifather.github.io/idle/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="츄이 시리즈">
 <meta property="og:title" content="츄이와 길냥이 | 방치형 RPG"><meta property="og:description" content="앞장서는 츄이와 별빛 마법을 쏘는 길냥이! 여덟 동네를 누비는 듀오 방치형 RPG">
 <meta property="og:url" content="https://chuifather.github.io/idle/"><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US">
-<meta property="og:image" content="https://chuifather.github.io/assets/og/series.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="츄이와 길냥이 | 방치형 RPG"><meta name="twitter:description" content="앞장서는 츄이와 별빛 마법을 쏘는 길냥이! 여덟 동네를 누비는 듀오 방치형 RPG"><meta name="twitter:image" content="https://chuifather.github.io/assets/og/series.png">
+<meta property="og:image" content="https://chuifather.github.io/assets/og/series.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="게임마다 다른 직업을 가진 포메라니안 츄이">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="츄이와 길냥이 | 방치형 RPG"><meta name="twitter:description" content="앞장서는 츄이와 별빛 마법을 쏘는 길냥이! 여덟 동네를 누비는 듀오 방치형 RPG">
+<meta name="twitter:image" content="https://chuifather.github.io/assets/og/series.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#1a1630;--panel:#26204a;--panel2:#2f2858;--edge:#4a3f8a;--text:#ecebf7;--muted:#b9b4d6;--gold:#ffcd75;--gold2:#ffe3a6;--gold3:#c9963f;--cyan:#73eff7;--shadow:#0d0b1c;--ease:cubic-bezier(.23,1,.32,1);color-scheme:dark}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);word-break:keep-all;overflow-wrap:break-word;
-font:16px/1.7 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
-.skip{position:absolute;left:12px;top:-80px;z-index:9;background:var(--gold);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
-.skip:focus{top:12px}
-:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-header.top,main,footer{max-width:760px;margin:0 auto;padding:0 16px}
-header.top{padding-top:20px}
-header nav{display:flex;gap:8px;flex-wrap:wrap}
-main{padding-bottom:48px}
-h1,h2,h3,.chip,.btn{font-family:"Jua",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:400}
-h1{color:var(--gold);font-size:2rem;line-height:1.25;margin:1.4rem 0 .8rem;text-shadow:0 3px 0 var(--shadow);text-wrap:balance}
-h2{color:var(--gold);font-size:1.35rem;line-height:1.3;margin:2.2rem 0 .6rem;text-shadow:0 2px 0 var(--shadow)}
-h3{color:var(--gold);font-size:1.1rem;line-height:1.3;margin:1.6rem 0 .4rem}
-a{color:var(--cyan);text-underline-offset:3px}
-.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--edge);border-radius:999px;background:var(--panel);color:var(--text);text-decoration:none;font-size:1rem;transition:border-color 150ms ease,transform 150ms var(--ease)}
-.chip:active{transform:scale(.97)}
-.chip.lang{margin-left:auto}
-.hero{display:flex;gap:14px;align-items:center;margin-top:1.4rem}
-.hero img{width:72px;height:72px;border-radius:16px;flex:none}
-.hero h1{margin:0}
-.tagline{color:var(--muted);margin:2px 0 0}
-.art{display:block;width:100%;height:auto;aspect-ratio:1024/500;margin:1.2rem 0 0;border:2px solid var(--edge);border-radius:14px;background:var(--panel2);box-shadow:0 4px 0 var(--shadow)}
-.card{background:var(--panel);border:2px solid var(--edge);border-radius:14px;padding:16px 18px;margin:16px 0;box-shadow:0 4px 0 var(--shadow)}
-.card p{margin:0}.card p+p,.card ul{margin-top:.6rem}
-.card ul{margin-bottom:0;padding-left:1.2rem}
-.stores{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-.btn{flex:1 1 160px;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 14px;border-radius:12px;font-size:1.1rem;line-height:1.2;text-align:center;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform 140ms var(--ease),filter 140ms ease,background-color 140ms ease}
-.btn-play{color:var(--bg);background:linear-gradient(var(--gold2),var(--gold) 60%);box-shadow:0 3px 0 var(--gold3)}
-.btn-store{color:var(--text);background:var(--panel2);border:2px solid var(--cyan)}
-.btn:active{transform:translateY(2px) scale(.98)}
-.links{display:flex;gap:4px 18px;flex-wrap:wrap;padding:0;margin:16px 0;list-style:none}
-.links a{display:inline-flex;align-items:center;min-height:40px}
-table{width:100%;border-collapse:collapse;font-size:.9rem;display:block;overflow-x:auto}
-th,td{border:1px solid var(--edge);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--panel)}
-hr{border:0;border-top:2px solid var(--edge);margin:2.5rem 0}.muted{color:var(--muted)}
-code{background:var(--panel);padding:0 4px;border-radius:4px}
-footer{padding-bottom:48px;font-size:.85rem;color:var(--muted)}
-footer .line{border-top:2px solid var(--edge);padding-top:1rem}
-footer a{color:var(--muted)}
-@media (hover:hover) and (pointer:fine){.chip:hover{border-color:var(--cyan)}.btn-play:hover{filter:brightness(1.06)}.btn-store:hover{background:#3a3170}a:hover{text-decoration-thickness:2px}}
-@media (max-width:480px){h1{font-size:1.7rem}.hero img{width:60px;height:60px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
-</style></head><body>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&amp;family=Jua&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head><body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<header class="top"><nav aria-label="사이트 메뉴"><a class="chip" href="/">츄이 시리즈</a><a class="chip lang" href="/idle/en/" hreflang="en" lang="en">English</a></nav></header>
+<header class="top"><div class="wrap">
+<a class="brand" href="/" aria-label="츄이 시리즈 홈"><img src="/assets/art/series/face.png" alt="" width="128" height="128"><span>츄이 시리즈</span></a>
+<nav class="nav" aria-label="사이트 메뉴"><a href="/#games" aria-current="page">게임</a><a href="/#coupons">쿠폰</a><a href="/#news">소식</a><a class="lang" href="/idle/en/" hreflang="en" lang="en">EN</a></nav>
+</div></header>
 <main id="main">
-<div class="hero"><div><h1>츄이와 길냥이</h1><p class="tagline">방치형 RPG</p></div></div>
-<div class="card"><p>집을 나선 포메라니안 츄이가 길냥이를 만났어요. 츄이가 적에게 달려들면 길냥이가 뒤에서 마법을 쏴요. 둘이 알아서 사냥하는 모습을 보거나, 바닥을 눌러 둘을 직접 이끌어 보세요.</p><ul><li>스테이지마다 적을 물리치고 보스를 이기면 다음 스테이지로. 공원에서 우주정거장까지 다 돌면 더 센 다음 바퀴가 이어져요.</li><li>게임을 꺼 둔 동안에도 츄이가 사냥해요. 돌아오면 골드를 받아요.</li><li>골드로 츄이 공격력·길냥이 마법력·팀 체력을 훈련해요.</li><li>무기·모자·망토·장신구를 뽑고, 같은 장비 4개를 합치면 다음 장비가 돼요.</li><li>펫을 데려가고 츄이와 길냥이의 듀오 스킬을 골라 장착해요.</li><li>환생하면 황금 뼈다귀로 영원히 남는 특성을 사서 더 멀리 가요.</li></ul></div>
-<ul class="links"><li><a href="/idle/privacy/">개인정보처리방침</a></li><li><a href="/idle/odds/">장비·스킬 뽑기 확률</a></li></ul>
+<section class="world g-idle" id="idle">
+<div class="scene s-idle" aria-hidden="true"><img class="bg" src="/assets/art/idle/cut_8.webp" alt="" width="720" height="533" decoding="async"></div>
+<div class="wrap"><div class="panel"><p class="job">길 잃은 모험가</p><h1>츄이와 길냥이</h1><p class="say">집을 나선 츄이가 길냥이를 만났어요. 츄이가 적에게 달려들면 길냥이가 뒤에서 마법을 쏴요.</p>
+<ul class="facts"><li>동네 8곳</li><li>둘이 함께 싸움</li><li>꺼 두어도 사냥</li></ul><p class="soon">출시 준비 중이에요</p></div></div>
+</section>
+<section class="sec g-idle"><div class="wrap"><div class="sec-head"><h2>둘이서 집을 찾아가요</h2></div><ul class="steps"><li><h3>동네마다 보스가 있어요</h3><p>공원에서 우주정거장까지 다 돌면 더 센 다음 바퀴가 이어져요.</p></li><li><h3>꺼 두어도 사냥해요</h3><p>돌아오면 그동안 모은 골드를 받아 공격력, 마법력, 체력을 훈련해요.</p></li><li><h3>장비를 뽑고 합쳐요</h3><p>무기, 모자, 망토, 장신구를 뽑고 같은 장비 4개를 합치면 다음 장비가 돼요.</p></li><li><h3>환생하고 더 멀리 가요</h3><p>황금 뼈다귀로 영원히 남는 특성을 사요.</p></li></ul></div></section>
+<section class="sec soft"><div class="wrap"><div class="sec-head"><h2>츄이가 길냥이를 만난 날</h2></div><div class="comic"><img src="/assets/art/idle/cut_1.webp" alt="" width="720" height="533" loading="lazy"><img src="/assets/art/idle/cut_3.webp" alt="" width="720" height="533" loading="lazy"><img src="/assets/art/idle/cut_5.webp" alt="" width="720" height="533" loading="lazy"><img src="/assets/art/idle/cut_8.webp" alt="" width="720" height="533" loading="lazy"></div></div></section>
+<section class="sec soft"><div class="wrap"><div class="sec-head"><h2>츄이의 다른 직업</h2></div><ul class="others"><li><a class="g-station" href="/station/"><img src="/assets/icons/station.png" alt="" width="60" height="60" loading="lazy"><span>우주정거장 함장<small>츄이의 우주정거장</small></span></a></li><li><a class="g-survivors" href="/survivors/"><img src="/assets/icons/survivors.png" alt="" width="60" height="60" loading="lazy"><span>공원 산책 생존자<small>츄이 서바이버즈</small></span></a></li><li><a class="g-defense" href="/defense/"><img src="/assets/icons/defense.png" alt="" width="60" height="60" loading="lazy"><span>동네 수비대장<small>츄이 디펜스</small></span></a></li><li><a class="g-puzzle" href="/puzzle/"><img src="/assets/icons/puzzle.png" alt="" width="60" height="60" loading="lazy"><span>퍼즐 친구<small>츄이의 퍼즐놀이</small></span></a></li><li><a class="g-town" href="/town/"><img src="/assets/icons/town.png" alt="" width="60" height="60" loading="lazy"><span>동네 카페 사장<small>따끈따끈 츄이카페</small></span></a></li></ul><p class="mute" style="margin-top:32px;display:flex;flex-wrap:wrap;gap:4px 24px">츄이와 길냥이: <a href="/idle/privacy/">개인정보처리방침</a> <a href="/idle/odds/">장비·스킬 뽑기 확률</a></p></div></section>
 </main>
-<footer><div class="line">개발자 chuiFather · 흑백너구리 · 문의 <a href="mailto:polalis715@gmail.com">polalis715@gmail.com</a></div></footer>
+<footer class="foot"><div class="wrap">
+<div><span class="px sleep run" style="--w:32;--h:32;--n:2;--s:4;--m:2;--i:0;background-image:url(/assets/art/station/sleep.png);--t:2.4s;"></span><h2>츄이 시리즈</h2><p>츄이는 흰색과 검은색 털이 섞인 포메라니안이에요. 게임은 츄이를 키우는 사람이 만들어요.</p><p>개발자 chuiFather · 흑백너구리<br>문의 <a href="mailto:polalis715@gmail.com">polalis715@gmail.com</a></p><button type="button" data-motion>움직임 끄기</button></div>
+<div><h3>게임</h3><ul><li><a href="/station/">츄이의 우주정거장</a></li><li><a href="/survivors/">츄이 서바이버즈</a></li><li><a href="/defense/">츄이 디펜스</a></li><li><a href="/puzzle/">츄이의 퍼즐놀이</a></li><li><a href="/town/">따끈따끈 츄이카페</a></li><li><a href="/updates/">업데이트 기록</a></li></ul></div>
+<div><h3>개인정보처리방침</h3><ul><li><a href="/privacy/">츄이의 우주정거장</a></li><li><a href="/survivors/privacy/">츄이 서바이버즈</a></li><li><a href="/defense/privacy/">츄이 디펜스</a></li><li><a href="/puzzle/privacy/">츄이의 퍼즐놀이</a></li><li><a href="/town/privacy/">따끈따끈 츄이카페</a></li></ul></div>
+<div><h3>확률 공개</h3><ul><li><a href="/odds/">츄이의 우주정거장</a></li><li><a href="/defense/odds/">츄이 디펜스</a></li></ul></div>
+</div></footer>
+<p id="status" class="sr-only" role="status"></p>
+<script>window.SITE_TEXT={"copied": "복사했어요", "fail": "직접 복사", "copiedSr": "{code} 코드를 복사했어요.", "failSr": "{code} 코드를 선택했어요. 직접 복사해 주세요.", "woof": "멍!", "motionOff": "움직임 끄기", "motionOn": "움직임 켜기"}</script><script src="/assets/site.js" defer></script>
 </body></html>

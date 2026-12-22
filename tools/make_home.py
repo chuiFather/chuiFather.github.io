@@ -1,6 +1,7 @@
-"""츄이 시리즈 홈 (chuifather.github.io 루트) 생성 — chui-series SERIES.md §13
+"""츄이 시리즈 사이트 생성 (chuifather.github.io) — chui-series SERIES.md §13
 
-  data/apps.json     앱 목록 (show = 홈에 보일지, status = released/testing/dev, collab_live = 콜라보 코드 공개)
+  data/apps.json     앱 목록 (show = 홈에 보일지, status = released/testing/dev, collab_live = 콜라보 코드 공개, 스토어 주소)
+  data/pages.json    게임 소개 글 (츄이의 직업, 한 줄, 하는 일 + 화면 번호, 친구들 그림, 문서 링크)
   data/notices.json  공지 [{"app","id","date","title","body","title_en","body_en"}]  app = "series" 또는 앱 id
   data/updates.json  게임별 업데이트 기록 [{"app","id","version","date","title","body","title_en","body_en"}] (SERIES.md §15)
                      앱 저장소 스크립트가 채운다 (우주정거장: tools/store/export_updates.py). 앱 안 업데이트 소식과 같은 글
@@ -8,25 +9,28 @@
                      reward·amount = 앱 core 보상 key·수량 (Firebase용), label = 사이트에 보일 보상 글
                      builtin = true면 앱 core에 들어 있는 영구 쿠폰 (Firebase에 안 넣음, 사이트에만 보임)
                      end 없으면 영구. 기간은 한국 시간 기준, 페이지가 열릴 때 지난 쿠폰은 숨김
-  assets/icons/<id>.png   앱 아이콘 (각 앱 docs/store/icon_512.png 사본)
-  assets/games/<id>.webp  게임 카드 그림 (각 앱 docs/store 대표 이미지 사본, 영어 그림이 있으면 <id>_en.webp) — tools/make_images.py
-  assets/og/series.png    공유 그림 (아이콘 한 줄) — tools/make_images.py og
+  assets/site.css·site.js  모든 페이지 공통 모양·동작 (앱 저장소의 처리방침·확률 페이지도 이 파일을 쓴다)
+  assets/art/<id>/         게임 그림 (tools/make_art.py가 앱 저장소에서 뽑음)
+  assets/icons/<id>.png    앱 아이콘 (각 앱 docs/store/icon_512.png 사본)
+  assets/games/<id>.webp   공유 그림 (각 앱 docs/store 대표 이미지 사본, 영어 그림이 있으면 <id>_en.webp) — tools/make_images.py
+  assets/og/series.png     홈 공유 그림 — tools/make_og.mjs
 
-  → index.html (한국어), en/index.html (영어), updates/index.html·en/updates/index.html (업데이트 기록),
-    sitemap.xml (사이트 전체 페이지 + 한/영 짝 hreflang), robots.txt.
-    앱별 페이지(station/ survivors/ defense/ …)와 privacy/·odds/는 각 앱 저장소가 만든다.
-    앱 저장소가 새 페이지를 복사해 넣으면 이 스크립트를 다시 돌려 sitemap.xml에 넣는다.
+  → 홈(/, /en/), 업데이트 기록(/updates/, /en/updates/), 게임 소개(/<앱>/, /<앱>/en/), sitemap.xml, robots.txt.
+    처리방침·확률 페이지(privacy/·odds/)는 본문을 각 앱 저장소의 tools/store/make_site.py가 만들고, 여기서 사이트 틀만 다시 씌운다.
 
 python3 tools/make_home.py   (표준 라이브러리만)
 """
 import html
 import json
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://chuifather.github.io/"
 CONTACT = "polalis715@gmail.com"
 OG_IMAGE = "assets/og/series.png"  # 1200×630
+DIRS = {"expedition": "roguelike/"}  # 앱 id와 폴더 이름이 다른 것
+CAMPAIGN = {"station": "station_013", "survivors": "survivors_011"}  # Play 유입 이름 (없으면 앱 id)
 
 
 def load(name):
@@ -37,172 +41,65 @@ def load(name):
 T = {
     "ko": {
         "title": "츄이 시리즈", "page_title": "츄이 시리즈 | 포메라니안 츄이의 강아지·고양이 모바일 게임",
-        "lead": "흰색·검은색 파티 포메라니안 <b>츄이</b>와 강아지·고양이 친구들이 나오는 모바일 게임",
-        "desc": "흰색·검은색 파티 포메라니안 츄이가 나오는 모바일 게임 시리즈. 출시 게임: {names}. 공지·쿠폰·콜라보 코드도 한곳에서 볼 수 있어요.",
-        "news": "공지", "games": "게임", "coupons": "쿠폰", "collab": "콜라보 코드",
-        "no_news": "아직 공지가 없어요.", "no_coupons": "지금 받을 수 있는 쿠폰이 없어요.",
-        "no_collab": "콜라보 코드는 게임이 출시되면 여기에 올라와요.",
-        "coupon_how": "게임 <b>설정 → 쿠폰 입력</b>에 넣으면 받을 수 있어요. 쿠폰 하나는 한 번만 받을 수 있어요.",
-        "collab_how": "다른 츄이 게임의 <b>설정 → 쿠폰 입력</b>에 넣으면 그 게임에서 선물을 받아요.",
-        "status": {"released": "출시", "testing": "출시 준비 중", "dev": "개발 중"},
-        "play": "Google Play", "onestore": "원스토어", "store_label": "{name} {store}에서 받기",
-        "more": "게임 소개",
-        "forever": "기간 없음", "copy": "복사", "copied": "복사했어요", "copy_fail": "직접 복사해 주세요",
-        "copy_label": "{code} 코드 복사", "copied_sr": "{code} 코드를 복사했어요.",
-        "copy_fail_sr": "{code} 코드를 선택했어요. 직접 복사해 주세요.",
-        "privacy": "개인정보처리방침", "contact": "문의", "other": "English", "other_href": "en/", "other_lang": "en",
-        "series_tag": "츄이 시리즈", "dev": "개발자 chuiFather · 흑백너구리",
-        "updates": "업데이트 기록", "no_updates": "아직 업데이트 기록이 없어요.", "home": "츄이 시리즈 홈",
+        "h1": "츄이는 게임마다 직업이 달라요",
+        "lead": "흑백 포메라니안 츄이가 나오는 안드로이드 게임 모음이에요. 지금 {n}개를 무료로 받을 수 있어요.",
+        "desc": "흑백 포메라니안 츄이가 나오는 모바일 게임 시리즈. 출시 게임: {names}. 쿠폰과 콜라보 코드, 업데이트 소식도 볼 수 있어요.",
+        "games": "게임", "coupons": "쿠폰", "news": "소식", "home": "츄이 시리즈 홈", "menu": "사이트 메뉴",
+        "other": "EN", "other_full": "English", "other_lang": "en", "skip": "본문으로 건너뛰기",
+        "play": "Google Play", "onestore": "원스토어", "store_label": "{name} {store}에서 받기", "soon": "출시 준비 중이에요",
+        "more": "게임 더 보기", "more_label": "{name} 더 보기",
+        "coupon_title": "지금 쓸 수 있는 쿠폰",
+        "coupon_how": "게임을 열고 <b>설정 → 쿠폰</b> 칸에 넣으세요. 쿠폰마다 한 번씩 받을 수 있어요.",
+        "until": "{d}까지", "forever": "기한 없음", "copy": "복사", "copy_label": "{code} 코드 복사",
+        "collab_title": "다른 츄이 게임에 넣는 콜라보 코드",
+        "collab_how": "이 코드는 <b>다른</b> 츄이 게임의 쿠폰 칸에 넣어요. 우주정거장 코드를 서바이버즈에 넣으면 서바이버즈에서 선물을 받아요.",
+        "no_coupons": "지금 받을 수 있는 쿠폰이 없어요.",
+        "news_title": "새로 바뀐 것", "updates": "업데이트 기록", "all_updates": "업데이트 기록 모두 보기", "notice": "공지",
         "updates_desc": "츄이 시리즈 게임({names})의 업데이트 내용을 버전별로 모았어요. 게임 안 업데이트 소식과 같은 글이에요.",
-        "skip": "본문으로 건너뛰기", "og_alt": "츄이 시리즈 게임 아이콘", "locale": "ko_KR", "other_locale": "en_US",
-        "sep": "·",
+        "older": "지난 업데이트 {n}개 보기", "game_coupons": "{name} 쿠폰", "game_news": "최근 업데이트",
+        "others": "츄이의 다른 직업", "wall_alt": "{title} 그림", "shot_alt": "{t} 화면", "comic_title": "츄이가 길냥이를 만난 날",
+        "privacy": "개인정보처리방침", "odds": "확률 공개", "contact": "문의",
+        "about": "츄이는 흰색과 검은색 털이 섞인 포메라니안이에요. 게임은 츄이를 키우는 사람이 만들어요.",
+        "dev": "개발자 chuiFather · 흑백너구리",
+        "js": {"copied": "복사했어요", "fail": "직접 복사", "copiedSr": "{code} 코드를 복사했어요.", "failSr": "{code} 코드를 선택했어요. 직접 복사해 주세요.",
+               "woof": "멍!", "motionOff": "움직임 끄기", "motionOn": "움직임 켜기"},
+        "og_alt": "게임마다 다른 직업을 가진 포메라니안 츄이", "locale": "ko_KR", "other_locale": "en_US", "sep": "·",
     },
     "en": {
         "title": "Chui Series", "page_title": "Chui Series | Mobile Games Starring Chui the Pomeranian",
-        "lead": "Mobile games starring <b>Chui</b>, a black-and-white parti Pomeranian, with dog and cat friends",
-        "desc": "Mobile games starring Chui, a black-and-white parti Pomeranian. Out now: {names}. News, coupons and collab codes in one place.",
-        "news": "News", "games": "Games", "coupons": "Coupons", "collab": "Collab Codes",
-        "no_news": "No news yet.", "no_coupons": "No coupons available right now.",
-        "no_collab": "Collab codes will appear here once each game is released.",
-        "coupon_how": "Enter a code in the game under <b>Settings → Coupon</b>. Each coupon can be used once.",
-        "collab_how": "Enter a code in another Chui game under <b>Settings → Coupon</b> to get a gift in that game.",
-        "status": {"released": "Out now", "testing": "Coming soon", "dev": "In development"},
-        "play": "Google Play", "onestore": "ONE store", "store_label": "Get {name} on {store}",
-        "more": "About the Game",
-        "forever": "No end date", "copy": "Copy", "copied": "Copied!", "copy_fail": "Copy it yourself",
-        "copy_label": "Copy code {code}", "copied_sr": "Copied code {code}.",
-        "copy_fail_sr": "Selected code {code}. Copy it yourself.",
-        "privacy": "Privacy", "contact": "Contact", "other": "한국어", "other_href": "../", "other_lang": "ko",
-        "series_tag": "Chui Series", "dev": "Developer chuiFather · Black and White Raccoon",
-        "updates": "Update History", "no_updates": "No updates yet.", "home": "Chui Series home",
+        "h1": "Chui has a new job in every game",
+        "lead": "Android games starring Chui, a black-and-white Pomeranian. {n} of them are free to download today.",
+        "desc": "Mobile games starring Chui, a black-and-white Pomeranian. Out now: {names}. Find coupons, collab codes and update notes here too.",
+        "games": "Games", "coupons": "Coupons", "news": "News", "home": "Chui Series home", "menu": "Site menu",
+        "other": "한국어", "other_full": "한국어", "other_lang": "ko", "skip": "Skip to content",
+        "play": "Google Play", "onestore": "ONE store", "store_label": "Get {name} on {store}", "soon": "Coming soon",
+        "more": "See the game", "more_label": "See {name}",
+        "coupon_title": "Coupons you can use now",
+        "coupon_how": "Open the game and enter a code under <b>Settings → Coupon</b>. Each coupon works once.",
+        "until": "Until {d}", "forever": "No end date", "copy": "Copy", "copy_label": "Copy code {code}",
+        "collab_title": "Collab codes for your other Chui games",
+        "collab_how": "Enter these in a <b>different</b> Chui game. Put the Space Station code into Chui Survivors and the gift arrives in Survivors.",
+        "no_coupons": "No coupons available right now.",
+        "news_title": "What changed lately", "updates": "Update history", "all_updates": "See the full update history", "notice": "Notice",
         "updates_desc": "Version-by-version update notes for every Chui game ({names}), the same notes you see in each game.",
-        "skip": "Skip to content", "og_alt": "Chui series game icons", "locale": "en_US", "other_locale": "ko_KR",
-        "sep": ",",
+        "older": "Show {n} older updates", "game_coupons": "{name} coupons", "game_news": "Latest updates",
+        "others": "Chui's other jobs", "wall_alt": "Picture: {title}", "shot_alt": "Game screen: {t}", "comic_title": "The day Chui met the calico",
+        "privacy": "Privacy", "odds": "Odds", "contact": "Contact",
+        "about": "Chui is a Pomeranian with a black-and-white coat. The games are made by Chui's human.",
+        "dev": "Developer chuiFather · Black and White Raccoon",
+        "js": {"copied": "Copied", "fail": "Select it", "copiedSr": "Copied code {code}.", "failSr": "Selected code {code}. Copy it yourself.",
+               "woof": "Woof!", "motionOff": "Stop motion", "motionOn": "Play motion"},
+        "og_alt": "Chui the Pomeranian with a different job in every game", "locale": "en_US", "other_locale": "ko_KR", "sep": ",",
     },
 }
 
-CSS = """
-:root{--bg:#1a1630;--panel:#26204a;--panel2:#2f2858;--edge:#4a3f8a;--text:#ecebf7;--muted:#b9b4d6;--gold:#ffcd75;--gold2:#ffe3a6;--gold3:#c9963f;--cyan:#73eff7;--green:#a7f070;--shadow:#0d0b1c;--ease:cubic-bezier(.23,1,.32,1);color-scheme:dark}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--bg);color:var(--text);word-break:keep-all;overflow-wrap:break-word;
-font:16px/1.7 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
-[hidden]{display:none!important}
-.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.skip{position:absolute;left:12px;top:-80px;z-index:9;background:var(--gold);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
-.skip:focus{top:12px}
-:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-main,header.top{max-width:900px;margin:0 auto;padding:0 16px}
-header.top{padding-top:28px}
-main{padding-bottom:64px}
-h1,h2,h3,.btn,.chip{font-family:"Jua",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:400}
-h1{color:var(--gold);font-size:2.4rem;line-height:1.2;margin:0;text-shadow:0 3px 0 var(--shadow);text-wrap:balance}
-h2{color:var(--gold);font-size:1.45rem;line-height:1.3;margin:2.6rem 0 .8rem;scroll-margin-top:16px;text-shadow:0 2px 0 var(--shadow)}
-h3{margin:0;font-size:1.2rem;line-height:1.3;color:var(--text)}
-p{margin:0}
-a{color:var(--cyan);text-underline-offset:3px}
-.muted{color:var(--muted)}.small{font-size:.85rem}
-.titlebar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.lead{color:var(--muted);margin-top:6px;font-size:1.05rem}.lead b{color:var(--text)}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--edge);border-radius:999px;background:var(--panel);color:var(--text);text-decoration:none;font-size:1rem;transition:border-color 150ms ease,transform 150ms var(--ease)}
-.chip:active{transform:scale(.97)}
-.card{background:var(--panel);border:2px solid var(--edge);border-radius:14px;padding:16px;box-shadow:0 4px 0 var(--shadow)}
-.stack>.card+.card{margin-top:12px}
-.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.game{display:flex;flex-direction:column;padding:0;overflow:hidden}
-.game .art{display:block;width:100%;height:auto;aspect-ratio:1024/500;background:var(--panel2);border-bottom:2px solid var(--edge)}
-.game .body{display:flex;flex-direction:column;gap:10px;flex:1;padding:14px 16px 16px}
-.head{display:flex;gap:12px;align-items:center;min-width:0}
-.head img{width:52px;height:52px;border-radius:12px;flex:none}
-.tagline{color:var(--muted);font-size:.85rem;margin-top:2px}
-.badge{display:inline-block;font-size:.75rem;line-height:1.6;padding:0 8px;border-radius:99px;border:1px solid var(--muted);color:var(--muted);margin-right:6px;vertical-align:1px}
-.badge.released{border-color:var(--green);color:var(--green)}
-.desc{font-size:.92rem}
-.foot{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:2px}
-.stores{display:flex;gap:8px}
-.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 12px;border-radius:12px;font-size:1.05rem;line-height:1.2;text-align:center;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform 140ms var(--ease),filter 140ms ease,background-color 140ms ease}
-.btn-play{color:var(--bg);background:linear-gradient(var(--gold2),var(--gold) 60%);box-shadow:0 3px 0 var(--gold3)}
-.btn-store{color:var(--text);background:var(--panel2);border:2px solid var(--cyan)}
-.btn:active{transform:translateY(2px) scale(.98)}
-.more{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:.88rem}
-.more a{display:inline-flex;align-items:center;min-height:40px}
-.news .date,.meta{color:var(--muted);font-size:.85rem}
-.news h3{color:var(--gold);font-size:1.1rem;margin:2px 0 4px}
-.ver{color:var(--cyan);font-weight:700}
-.how{color:var(--muted);font-size:.92rem;margin:-.2rem 0 .9rem}.how b{color:var(--text)}
-.codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
-.code{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 6px}
-.code code{display:inline-flex;align-items:center;min-height:44px;font:700 1.08rem/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--cyan);background:var(--panel2);padding:0 12px;border-radius:10px;letter-spacing:.04em;overflow-wrap:anywhere;user-select:all}
-.reward{font-size:.92rem}
-button.copy{display:inline-grid;align-items:center;justify-items:center;min-height:44px;padding:0 16px;font:700 .95rem/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--bg);background:var(--gold);border:0;border-radius:10px;box-shadow:0 3px 0 var(--gold3);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform 140ms var(--ease),background-color 160ms ease,box-shadow 160ms ease}
-button.copy>span{grid-area:1/1;transition:opacity 160ms ease,transform 200ms var(--ease)}
-button.copy .l-done{opacity:0;transform:translateY(4px)}
-button.copy.done{background:var(--green);box-shadow:0 3px 0 #5f9a35}
-button.copy.done .l-copy{opacity:0;transform:translateY(-4px)}
-button.copy.done .l-done{opacity:1;transform:none}
-button.copy:active{transform:translateY(2px) scale(.97)}
-@media (hover:hover) and (pointer:fine){
-.chip:hover{border-color:var(--cyan)}
-.btn-play:hover,button.copy:hover{filter:brightness(1.06)}
-.btn-store:hover{background:#3a3170}
-a:hover{text-decoration-thickness:2px}
-}
-footer{max-width:900px;margin:0 auto;padding:1rem 16px 48px;font-size:.85rem;color:var(--muted)}
-footer .line{border-top:2px solid var(--edge);padding-top:1rem}
-footer a{color:var(--muted)}
-@media (max-width:480px){h1{font-size:2rem}header.top{padding-top:20px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
-"""
-
-JS = """
-(function(){
-  // 쿠폰 기간: 한국 시간 날짜(YYYY-MM-DD)로 비교, 지난 것·아직인 것은 숨김
-  var now=new Date(Date.now()+9*3600*1000).toISOString().slice(0,10);
-  var shown=0;
-  document.querySelectorAll('[data-start]').forEach(function(el){
-    var s=el.getAttribute('data-start')||'', e=el.getAttribute('data-end')||'';
-    var ok=(!s||s<=now)&&(!e||now<=e);
-    el.hidden=!ok; if(ok) shown++;
-  });
-  var empty=document.getElementById('no-coupons');
-  if(empty) empty.hidden=shown>0;
-  // 코드 복사: 성공하면 버튼이 잠깐 "복사했어요"로 바뀌고 화면 읽기에도 알림. 안 되면 코드를 선택해 둠
-  var status=document.getElementById('copy-status');
-  function say(msg){status.textContent='';setTimeout(function(){status.textContent=msg},60)}
-  function legacy(t){
-    var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');
-    a.style.position='fixed';a.style.top='0';a.style.opacity='0';document.body.appendChild(a);a.select();
-    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
-    document.body.removeChild(a);return ok;
-  }
-  function copy(t){
-    if(navigator.clipboard&&window.isSecureContext)
-      return navigator.clipboard.writeText(t).catch(function(){if(!legacy(t))throw new Error('copy')});
-    return legacy(t)?Promise.resolve():Promise.reject(new Error('copy'));
-  }
-  document.querySelectorAll('button[data-copy]').forEach(function(b){
-    var timer, done=b.querySelector('.l-done');
-    b.addEventListener('click',function(){
-      var t=b.getAttribute('data-copy');
-      copy(t).then(function(){
-        done.textContent=COPY.done; say(COPY.sr.replace('{code}',t));
-      },function(){
-        var c=b.parentNode.querySelector('code'), r=document.createRange(), s=window.getSelection();
-        r.selectNodeContents(c); s.removeAllRanges(); s.addRange(r);
-        done.textContent=COPY.fail; say(COPY.fail_sr.replace('{code}',t));
-      }).then(function(){
-        b.classList.add('done'); clearTimeout(timer);
-        timer=setTimeout(function(){b.classList.remove('done')},1800);
-      });
-    });
-  });
-})();
-"""
+PLAY_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d2ff" d="M4 2.6v18.8c0 .3.1.5.3.7L13.9 12 4.3 1.9c-.2.2-.3.4-.3.7z"/>'
+             '<path fill="#00e676" d="M17.2 8.7 6 2.2c-.6-.4-1.2-.5-1.7-.3L13.9 12z"/><path fill="#ff3d47" d="M4.3 22.1c.5.2 1.1.1 1.7-.3l11.2-6.5L13.9 12z"/>'
+             '<path fill="#ffd500" d="m21 10.9-3.8-2.2-3.3 3.3 3.3 3.3L21 13.1c.9-.6.9-1.6 0-2.2z"/></svg>')
 
 
 def esc(s):
-    return html.escape(s or "", quote=True)
+    return html.escape(str(s or ""), quote=True)
 
 
 def pick(d, key, lang):
@@ -214,49 +111,270 @@ def exists(rel):
 
 
 def art_for(app_id, lang):
-    """게임 카드·구조화 데이터 그림: 영어 그림이 있으면 영어 홈에서 그것을, 없으면 한국어 그림."""
+    """공유 그림: 영어 그림이 있으면 영어 페이지에서 그것을, 없으면 한국어 그림."""
     if lang == "en" and exists(f"assets/games/{app_id}_en.webp"):
         return f"assets/games/{app_id}_en.webp"
     return f"assets/games/{app_id}.webp" if exists(f"assets/games/{app_id}.webp") else ""
 
 
+def folder(a):
+    return a.get("page") or DIRS.get(a["id"], a["id"] + "/")
+
+
 def game_page(a, lang):
-    """앱 소개 페이지 경로 (사이트 루트 기준). 영어 홈에서는 영어 소개(<앱>/en/)가 있으면 그것을."""
-    if not a.get("page"):
-        return ""
-    if lang == "en" and exists(a["page"] + "en/index.html"):
-        return a["page"] + "en/"
-    return a["page"]
+    return folder(a) + ("en/" if lang == "en" else "")
 
 
-def head(lang, title, desc, path, alt_path):
-    """title·description·canonical·hreflang·Open Graph·Twitter 카드 (path = 사이트 루트 기준 경로)."""
+def day(d, lang):
+    y, m, dd = (int(x) for x in d.split("-"))
+    if lang == "ko":
+        return f"{y}년 {m}월 {dd}일"
+    return f"{'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()[m - 1]} {dd}, {y}"
+
+
+def games():
+    """apps.json + pages.json 합친 목록 (pages.json의 이름·소개는 apps.json이 비어 있을 때만)."""
+    pages = load("pages.json")
+    out = []
+    for a in load("apps.json"):
+        p = pages.get(a["id"], {})
+        out.append({**p, **{k: v for k, v in a.items() if v != "" or k not in p}, "g": a["id"]})
+    return out
+
+
+# ── 그림 조각 ──
+def px(app, name, w, h, n, s, i=0, cls="", style="", say=""):
+    """도트 시트의 한 칸 (또는 run이면 이어서 재생)."""
+    extra = f' data-say="{esc(say)}"' if say else ""
+    return (f'<span class="px {cls}"{extra} style="--w:{w};--h:{h};--n:{n};--s:{s};--m:{max(2, round(s * .58))};--i:{i};'
+            f'background-image:url(/assets/art/{app}/{name}.png);{style}"></span>')
+
+
+def sheet(app, name, w, h, n, dw, cls="", style=""):
+    return (f'<span class="sheet {cls}" style="--w:{w};--h:{h};--n:{n};--dw:{dw};'
+            f'background-image:url(/assets/art/{app}/{name}.webp);{style}"></span>')
+
+
+def bg(app, name="bg", w=0, h=0, lazy=True):
+    return f'<img class="bg" src="/assets/art/{app}/{name}.webp" alt="" width="{w}" height="{h}" decoding="async"{" loading=" + chr(34) + "lazy" + chr(34) if lazy else ""}>'
+
+
+def at(x, y, more=""):
+    return f"--x:{x};--y:{y};{more}"
+
+
+def scene_station(lang, lazy):
+    ore = "+1"
+    spots = [(1, 13, 4), (14, 5, 4), (29, 15, 3), (62, 14, 3), (74, 4, 4), (88, 13, 3)]
+    crew = "".join(px("station", "crew", 32, 32, 14, s, i, "act bob", at(f"{x}%", f"{y}%", f"--t:{1 + i * .13:.2f}s;"), ore)
+                   for i, (x, y, s) in enumerate(spots))
+    return bg("station", w=1734, h=907, lazy=lazy) + f'<div class="cast">{crew}{px("station", "chui", 32, 32, 2, 7, 0, "act run", at("37%", "6%", "--t:1.1s;"))}</div>'
+
+
+def scene_survivors(lang, lazy):
+    field = "".join(f'<img src="/assets/art/survivors/{n}.png" alt="" width="{w * 4}" height="{h * 4}" style="left:{x + k * 768}px;top:{y}%">'
+                    for k in range(4) for n, w, h, x, y in (("tree", 34, 41, 60, 4), ("tree2", 34, 41, 520, 62), ("bush", 48, 28, 330, 82)))
+    mobs = [("crow", 16, 12, 4, 78, 3.2), ("pigeon", 14, 11, 12, 30, 4.1), ("crow", 16, 12, 22, 88, 3.7), ("squirrel", 17, 15, 6, 54, 4.4),
+            ("king_pigeon", 28, 29, 74, 66, 5), ("pigeon", 14, 11, 84, 34, 3.4), ("crow", 16, 12, 66, 12, 3.9), ("raccoon", 17, 11, 88, 82, 4.2),
+            ("pigeon", 14, 11, 40, 90, 3.6), ("crow", 16, 12, 24, 12, 4.6), ("squirrel", 17, 15, 90, 14, 3.8)]
+    cast = "".join(px("survivors", n, w, h, 2, 4, 0, "mob act run", at(f"{x}%", f"{y}%", f"animation:close {t}s ease-in-out infinite alternate,px-run .45s steps(2) infinite;--cx:{(46 - x) * .9:.0f}px;--cy:{(y - 48) * .8:.0f}px;")) for n, w, h, x, y, t in mobs)
+    return (f'<div class="field">{field}</div><div class="cast">{cast}'
+            f'{px("survivors", "chui", 21, 18, 4, 8, 0, "act run", at("40%", "42%", "--t:.5s;"))}</div>')
+
+
+def scene_defense(lang, lazy):
+    def unit(name, cushion, x, y, dw, d):
+        img = (sheet("defense", "chui", 390, 365, 4, "100%", "run", "--t:2.4s;") if name == "chui" else
+               f'<img src="/assets/art/defense/{name}.webp" alt="" width="256" height="256" loading="lazy">')
+        return (f'<div class="unit act idle" style="{at(x, y)}--dw:{dw};--d:{d}s;">{img}'
+                f'<img class="pad" src="/assets/art/defense/cushion_{cushion}.webp" alt="" width="256" height="112" loading="lazy"></div>')
+    crew = "".join(unit(*u) for u in [("tori", "rare", "3%", "60%", "17%", .2), ("saja", "legend", "27%", "66%", "18%", .9), ("samsaek", "hero", "70%", "63%", "17%", .5),
+                                      ("coco", "rare", "4%", "33%", "18%", 1.2), ("golden", "legend", "72%", "33%", "19%", .7), ("chui", "mythic", "34%", "32%", "29%", 0)])
+    line = [("pigeon", 64, 63, 72), ("squirrel", 94, 87, 96), ("pigeon", 64, 63, 72), ("crow", 80, 69, 86), ("raccoon", 78, 65, 96), ("king_pigeon", 156, 133, 160), ("pigeon", 64, 63, 72), ("squirrel", 94, 87, 96)]
+    march = "".join(f'<div class="march act" style="--d:-{i * 3}s">{sheet("defense", n, w, h, 4, f"{dw}px", "run", "--t:.6s;")}</div>' for i, (n, w, h, dw) in enumerate(line))
+    return f'<div class="lane">{march}</div><div class="cast">{crew}</div>'
+
+
+def scene_puzzle(lang, lazy):
+    fr = [("coco", 0, 22, 17, .1), ("mandu", 13, 7, 17, .8), ("momo", 27, 24, 15, .4), ("bori", 62, 23, 15, 1.1), ("leo", 70, 6, 18, .6), ("happy", 83, 19, 17, .2)]
+    sizes = {"coco": (409, 345), "mandu": (337, 351), "momo": (371, 337), "bori": (366, 342), "leo": (390, 339), "happy": (398, 340), "chui_1": (363, 295)}
+
+    def one(n, x, y, w, d):
+        return (f'<img class="act idle" src="/assets/art/puzzle/{n}.webp" alt="" width="{sizes[n][0]}" height="{sizes[n][1]}" loading="lazy" '
+                f'style="{at(f"{x}%", f"{y}%")}width:{w}%;height:auto;--d:{d}s">')
+    return bg("puzzle", w=1920, h=957, lazy=lazy) + '<div class="cast">' + "".join(one(*f) for f in fr) + one("chui_1", 34, 10, 31, 0) + "</div>"
+
+
+SCENES = {
+    "station": scene_station, "survivors": scene_survivors, "defense": scene_defense, "puzzle": scene_puzzle,
+    "town": lambda lang, lazy: bg("town", "cut_4", 941, 1672, lazy),
+    "expedition": lambda lang, lazy: bg("expedition", "key", 1024, 500, lazy),
+    "idle": lambda lang, lazy: bg("idle", "cut_8", 720, 533, lazy),
+}
+FLIP = {"survivors", "puzzle", "expedition"}  # 글 상자가 오른쪽
+
+DOORS = {
+    "station": bg("station", w=1734, h=907, lazy=False) + px("station", "chui", 32, 32, 2, 5, 0, "who act run", "--t:1.1s;"),
+    "survivors": '<span class="bg" style="background:url(/assets/art/survivors/ground.png) 0 0/768px;image-rendering:pixelated"></span>'
+                 + px("survivors", "chui", 21, 18, 4, 6, 0, "who act run", "--t:.5s;"),
+    "defense": '<span class="bg" style="background:#ff9f3a"></span>'
+               '<div class="unit who act" style="--dw:min(62%,190px)">' + sheet("defense", "chui", 390, 365, 4, "100%", "run", "--t:2.4s;")
+               + '<img class="pad" src="/assets/art/defense/cushion_mythic.webp" alt="" width="256" height="115"></div>',
+    "puzzle": bg("puzzle", w=1920, h=957, lazy=False)
+              + '<img class="who act" src="/assets/art/puzzle/chui_1.webp" alt="" width="363" height="295" style="width:min(66%,200px);height:auto">',
+    "town": '<img class="bg" src="/assets/art/town/bg.webp" alt="" width="720" height="1280" style="object-position:52% 84%">',
+}
+
+
+# ── 페이지 틀 ──
+def head(lang, title, desc, ko_path, en_path, image=None, icon="assets/art/series/face.png"):
     t = T[lang]
-    ko_path, en_path = (path, alt_path) if lang == "ko" else (alt_path, path)
+    path = ko_path if lang == "ko" else en_path
+    img, w, h = (image, 1024, 500) if image else (OG_IMAGE, 1200, 630)
     return f"""<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="theme-color" content="#1a1630">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/{icon}">
 <link rel="canonical" href="{SITE}{path}">
 <link rel="alternate" hreflang="ko" href="{SITE}{ko_path}"><link rel="alternate" hreflang="en" href="{SITE}{en_path}"><link rel="alternate" hreflang="x-default" href="{SITE}{ko_path}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{esc(t["title"])}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{SITE}{path}"><meta property="og:locale" content="{t["locale"]}"><meta property="og:locale:alternate" content="{t["other_locale"]}">
-<meta property="og:image" content="{SITE}{OG_IMAGE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{esc(t["og_alt"])}">
+<meta property="og:image" content="{SITE}{img}"><meta property="og:image:width" content="{w}"><meta property="og:image:height" content="{h}"><meta property="og:image:alt" content="{esc(t["og_alt"] if not image else title)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}{OG_IMAGE}"><meta name="twitter:image:alt" content="{esc(t["og_alt"])}">
+<meta name="twitter:image" content="{SITE}{img}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
-<style>{CSS}</style>"""
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&amp;family=Jua&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">"""
 
 
-def footer(lang, up, apps):
+def page(lang, title, desc, ko_path, en_path, body, image=None, icon="assets/art/series/face.png", extra="", now=""):
     t = T[lang]
-    privacy = " · ".join(
-        f'<a href="{up}{esc(a["page"] if a["id"] != "station" else "")}{"en/" if lang == "en" else ""}privacy/">{esc(pick(a, "name", lang))}</a>'
-        for a in apps if a.get("page"))
-    return (f'<footer><div class="line">{t["dev"]} · {t["contact"]} <a href="mailto:{CONTACT}">{CONTACT}</a><br>'
-            f'{t["privacy"]}: {privacy}</div></footer>')
+    home = "/en/" if lang == "en" else "/"
+    other = "/" + (ko_path if lang == "en" else en_path)
+    js = json.dumps(t["js"], ensure_ascii=False)
+    cur = lambda k: ' aria-current="page"' if now == k else ""  # noqa: E731
+    return f"""<!doctype html>
+<html lang="{lang}"><head>{head(lang, title, desc, ko_path, en_path, image, icon)}
+{extra}</head><body>
+<a class="skip" href="#main">{t["skip"]}</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="{home}"{' aria-label="' + t["home"] + '"'}><img src="/assets/art/series/face.png" alt="" width="128" height="128"><span>{t["title"]}</span></a>
+<nav class="nav" aria-label="{t["menu"]}"><a href="{home}#games"{cur("games")}>{t["games"]}</a><a href="{home}#coupons">{t["coupons"]}</a><a href="{home if now != "updates" else home + "updates/"}{"#news" if now != "updates" else ""}"{cur("updates")}>{t["news"]}</a><a class="lang" href="{other}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}">{t["other"]}</a></nav>
+</div></header>
+<main id="main">
+{body}
+</main>
+{footer(lang)}
+<p id="status" class="sr-only" role="status"></p>
+<script>window.SITE_TEXT={js}</script><script src="/assets/site.js" defer></script>
+</body></html>
+"""
+
+
+def footer(lang):
+    t = T[lang]
+    shown = [a for a in games() if a.get("show")]
+    en = lang == "en"
+
+    def li(items):
+        return "<ul>" + "".join(f'<li><a href="/{esc(h)}">{esc(n)}</a></li>' for n, h in items) + "</ul>"
+    names = [(pick(a, "name", lang), game_page(a, lang)) for a in shown]
+    priv = [(pick(a, "name", lang), pick(a, "links", lang)[0][1]) for a in shown]
+    odds = [(pick(a, "name", lang), x[1]) for a in shown for x in pick(a, "links", lang) if "odds/" in x[1]]
+    sleep = px("station", "sleep", 32, 32, 2, 4, 0, "sleep run", "--t:2.4s;")
+    return f"""<footer class="foot"><div class="wrap">
+<div>{sleep}<h2>{t["title"]}</h2><p>{t["about"]}</p><p>{t["dev"]}<br>{t["contact"]} <a href="mailto:{CONTACT}">{CONTACT}</a></p><button type="button" data-motion>{t["js"]["motionOff"]}</button></div>
+<div><h3>{t["games"]}</h3>{li(names + [(t["updates"], ("en/" if en else "") + "updates/")])}</div>
+<div><h3>{t["privacy"]}</h3>{li(priv)}</div>
+<div><h3>{t["odds"]}</h3>{li(odds)}</div>
+</div></footer>"""
+
+
+def stores(a, lang, source):
+    t = T[lang]
+    name = pick(a, "name", lang)
+    if a["status"] != "released":
+        return f'<p class="soon">{t["soon"]}</p>'
+    out = []
+    for key, cls, icon in (("play", "btn-main", PLAY_ICON), ("onestore", "", "")):
+        if a.get(key):
+            href = a[key]
+            if key == "play":
+                href += f'&referrer=utm_source%3D{source}%26utm_campaign%3D{CAMPAIGN.get(a["id"], a["id"])}'
+            out.append(f'<a class="btn {cls}" href="{esc(href)}" aria-label="{esc(t["store_label"].format(name=name, store=t[key]))}">{icon}{t[key]}</a>')
+    return f'<div class="stores">{"".join(out)}</div>'
+
+
+def world(a, lang, h, lazy=True):
+    """게임 세계 한 장면 + 글 상자. h = "h1"(게임 페이지) / "h2"(홈)."""
+    t = T[lang]
+    name = pick(a, "name", lang)
+    more = (f'<a class="more" href="/{game_page(a, lang)}" aria-label="{esc(t["more_label"].format(name=name))}">{t["more"]}</a>' if h == "h2" else "")
+    icon = f'<img src="/{esc(a["icon"])}" alt="" width="46" height="46">' if a.get("icon") else ""
+    facts = "".join(f"<li>{esc(f)}</li>" for f in pick(a, "facts", lang))
+    src = "series_home" if h == "h2" else f'{a["id"]}_site'
+    return f"""<section class="world g-{a["g"]}{" flip" if a["id"] in FLIP else ""}" id="{a["id"]}">
+<div class="scene s-{a["id"]}" aria-hidden="true">{SCENES[a["id"]](lang, lazy)}</div>
+<div class="wrap"><div class="panel"><p class="job">{icon}{esc(pick(a, "job", lang))}</p><{h}>{esc(name)}</{h}><p class="say">{esc(pick(a, "line", lang))}</p>
+<ul class="facts">{facts}</ul>{stores(a, lang, src)}{more}</div></div>
+</section>"""
+
+
+# ── 쿠폰·소식 ──
+def ticket(a, lang, title, meta, code, attrs=""):
+    t = T[lang]
+    return (f'<li class="ticket g-{a["g"]}"{attrs}><div class="stub"><img src="/{esc(a["icon"])}" alt="" width="54" height="54" loading="lazy"></div>'
+            f'<div class="in"><p>{meta}</p><h3>{esc(title)}</h3><div class="code"><code translate="no">{esc(code)}</code>'
+            f'<button type="button" class="btn btn-main" data-copy="{esc(code)}" aria-label="{esc(t["copy_label"].format(code=code))}">{t["copy"]}</button></div></div></li>')
+
+
+def coupons(lang, only=None):
+    t = T[lang]
+    by_id = {a["id"]: a for a in games()}
+    rows, seen = [], set()
+    for c in load("coupons.json"):
+        # 보상이 여러 개인 쿠폰은 같은 code 줄이 여러 개 (Firebase용) → 사이트에는 한 번만
+        if (c["app"], c["code"]) in seen or (only and c["app"] != only):
+            continue
+        seen.add((c["app"], c["code"]))
+        a = by_id[c["app"]]
+        meta = esc(pick(a, "name", lang)) + " · " + (t["until"].format(d=day(c["end"], lang)) if c.get("end") else t["forever"])
+        rows.append(ticket(a, lang, pick(c, "label", lang), meta, c["code"], f' data-start="{esc(c.get("start"))}" data-end="{esc(c.get("end"))}"'))
+    return "".join(rows)
+
+
+def collabs(lang, only=None):
+    """출시됐고 콜라보를 연 앱만 (SERIES.md §7)."""
+    t = T[lang]
+    return "".join(ticket(a, lang, pick(a, "name", lang), t["forever"], a["collab_code"])
+                   for a in games() if a["status"] == "released" and a.get("collab_live") and (not only or a["id"] == only))
+
+
+def load_updates():
+    path = os.path.join(ROOT, "data", "updates.json")
+    return load("updates.json") if os.path.exists(path) else []
+
+
+def updates_of(app_id):
+    return sorted((u for u in load_updates() if u["app"] == app_id), reverse=True,
+                  key=lambda u: (u.get("date", ""), tuple(int(x) if x.isdigit() else 0 for x in u["version"].split(".")), u.get("id", 0)))
+
+
+def news_rows(lang, items):
+    """items = [(app 또는 None, 날짜, 제목, 설명, 링크)]"""
+    out = []
+    for a, date, title, sub, href in items:
+        icon = f'/{a["icon"]}' if a else "/assets/art/series/face.png"
+        tag, attr = ("a", f' href="{esc(href)}"') if href else ("div", ' class="row"')
+        out.append(f'<li><{tag}{attr}><img src="{icon}" alt="" width="56" height="56" loading="lazy"><div><h3>{esc(title)}</h3><p>{esc(sub)}</p></div>'
+                   f'<time datetime="{esc(date)}">{day(date, lang)}</time></{tag}></li>')
+    return f'<ul class="news">{"".join(out)}</ul>'
+
+
+def upd_url(lang, app_id=""):
+    return ("/en" if lang == "en" else "") + "/updates/" + (f"#{app_id}" if app_id else "")
 
 
 def released_names(apps, lang):
@@ -278,7 +396,7 @@ def structured_data(lang, apps):
              "description": pick(a, "desc", lang), "applicationCategory": "GameApplication",
              "operatingSystem": "Android", "gamePlatform": "Android",
              "author": {"@id": SITE + "#org"}, "publisher": {"@id": SITE + "#org"}}
-        if game_page(a, lang):
+        if a.get("page"):
             g["url"] = SITE + game_page(a, lang)
         if art_for(a["id"], lang):
             g["image"] = SITE + art_for(a["id"], lang)
@@ -294,175 +412,123 @@ def structured_data(lang, apps):
 
 def build(lang):
     t = T[lang]
-    up = "../" if lang == "en" else ""
-    all_apps = load("apps.json")
-    apps = [a for a in all_apps if a.get("show")]
-    by_id = {a["id"]: a for a in all_apps}
+    apps = [a for a in games() if a.get("show")]
+    n = sum(a["status"] == "released" for a in apps)
+    word = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven"][n] if lang == "en" else str(n)
+    doors = "".join(f'<li><a class="door g-{a["g"]}" href="#{a["id"]}">{DOORS[a["id"]]}<span class="tag">{esc(pick(a, "job", lang))}<small>{esc(pick(a, "name", lang))}</small></span></a></li>'
+                    for a in apps)
+    items = []
+    for a in apps:
+        for u in updates_of(a["id"])[:1]:
+            items.append((a, u["date"], pick(u, "title", lang), f'{pick(a, "name", lang)} {u["version"]}', upd_url(lang, a["id"])))
+    # 공지 (그 언어 제목이 없으면 안 보임 — SERIES.md §6 notices와 같은 규칙)
+    by_id = {a["id"]: a for a in apps}
+    for x in load("notices.json"):
+        title = x.get("title_en") if lang == "en" else x.get("title")
+        if title:
+            items.append((by_id.get(x["app"]), x["date"], title, (x.get("body_en") if lang == "en" else x.get("body")) or t["notice"], ""))
+    items.sort(key=lambda i: i[1], reverse=True)
+    cl = collabs(lang)
+    body = f"""<section class="hero"><div class="wrap">
+<div class="hero-text"><h1>{t["h1"]}</h1><p>{t["lead"].format(n=word)}</p></div>
+<ul class="doors" id="games">{doors}</ul>
+</div></section>
+<div style="height:clamp(56px,8vh,88px)"></div>
+{"".join(world(a, lang, "h2") for a in apps)}
+<section class="sec soft" id="coupons"><div class="wrap">
+<div class="sec-head"><h2>{t["coupon_title"]}</h2><p>{t["coupon_how"]}</p></div>
+<ul class="tickets" id="coupon-list">{coupons(lang)}</ul><p class="mute" data-empty="coupon-list" hidden>{t["no_coupons"]}</p>
+{f'<div class="sub" id="collab"><h3>{t["collab_title"]}</h3><p>{t["collab_how"]}</p></div><ul class="tickets pair">{cl}</ul>' if cl else ""}
+</div></section>
+<section class="sec" id="news"><div class="wrap">
+<div class="sec-head"><h2>{t["news_title"]}</h2><a href="{upd_url(lang)}">{t["all_updates"]}</a></div>
+{news_rows(lang, items[:7])}
+</div></section>"""
+    return page(lang, t["page_title"], t["desc"].format(names=released_names(apps, lang)), "", "en/", body, extra=structured_data(lang, apps) + "\n")
 
-    def app_name(app_id):
-        if app_id == "series":
-            return t["series_tag"]
-        a = by_id.get(app_id)
-        return pick(a, "name", lang) if a else app_id
 
-    # 공지 (최신 순, 그 언어 제목이 없으면 안 보임 — SERIES.md §6 notices와 같은 규칙)
-    notices = sorted(load("notices.json"), key=lambda n: (n.get("date", ""), n.get("id", 0)), reverse=True)
-    rows = []
-    for n in notices:
-        title = n.get("title_en") if lang == "en" else n.get("title")
-        if not title:
+def wall(a, lang):
+    w = a.get("wall")
+    if not w:
+        return ""
+    title = pick(a, "wall_title", lang)
+    cells = "".join(f'<i style="--c:{i % w["cols"]};--r:{i // w["cols"]}"></i>' for i in range(w["count"]))
+    return (f'<section class="sec gang g-{a["g"]}"><div class="wrap"><div class="sec-head"><h2>{esc(title)}</h2></div>'
+            f'<div class="wall{" dots" if w.get("px") else ""}" role="img" aria-label="{esc(T[lang]["wall_alt"].format(title=title))}" '
+            f'style="--img:url(/assets/art/{a["id"]}/{w["file"]});--cols:{w["cols"]};--sw:{w["show"]};--mw:{w.get("small", 78)}">{cells}</div></div></section>')
+
+
+def points(a, lang):
+    t = T[lang]
+    title = f'<div class="sec-head"><h2>{esc(pick(a, "points_title", lang))}</h2></div>'
+    if a.get("modes"):
+        rows = "".join(f'<li><img src="/assets/art/puzzle/mode_{m["id"]}.webp" alt="" width="462" height="186" loading="lazy"><h3>{esc(pick(m, "t", lang))}</h3><p>{esc(pick(m, "d", lang))}</p></li>'
+                       for m in a["modes"])
+        return f'<section class="sec"><div class="wrap">{title}<ul class="modes">{rows}</ul></div></section>'
+    pts = pick(a, "points", lang)
+    if not exists(f'assets/art/{a["id"]}/screen_{lang}_{len(pts)}.webp'):
+        rows = "".join(f'<li><h3>{esc(p["t"])}</h3><p>{esc(p["d"])}</p></li>' for p in pts)
+        return f'<section class="sec g-{a["g"]}"><div class="wrap">{title}<ul class="steps">{rows}</ul></div></section>'
+    rows = "".join(f'<li><h3>{esc(p["t"])}</h3><p>{esc(p["d"])}</p><img src="/assets/art/{a["id"]}/screen_{lang}_{i}.webp" alt="{esc(t["shot_alt"].format(t=p["t"]))}" width="540" height="960" loading="lazy" decoding="async"></li>'
+                   for i, p in enumerate(pts, 1))
+    return f'<section class="sec g-{a["g"]}"><div class="wrap">{title}<ul class="shots" style="--cols:{len(pts)}" tabindex="0" aria-label="{esc(pick(a, "points_title", lang))}">{rows}</ul></div></section>'
+
+
+def build_game(a, lang):
+    t = T[lang]
+    name = pick(a, "name", lang)
+    parts = [world(a, lang, "h1", lazy=False), points(a, lang)]
+    if a["id"] == "idle":
+        pics = "".join(f'<img src="/assets/art/idle/cut_{i}.webp" alt="" width="720" height="533" loading="lazy">' for i in (1, 3, 5, 8))
+        parts.append(f'<section class="sec soft"><div class="wrap"><div class="sec-head"><h2>{t["comic_title"]}</h2></div><div class="comic">{pics}</div></div></section>')
+    parts.append(wall(a, lang))
+    tickets = coupons(lang, a["id"])
+    if tickets:
+        cl = collabs(lang, a["id"])
+        parts.append(f'<section class="sec soft" id="coupons"><div class="wrap"><div class="sec-head"><h2>{esc(t["game_coupons"].format(name=name))}</h2><p>{t["coupon_how"]}</p></div>'
+                     f'<ul class="tickets" id="coupon-list">{tickets}</ul>'
+                     + (f'<div class="sub"><h3>{t["collab_title"]}</h3><p>{t["collab_how"]}</p></div><ul class="tickets pair">{cl}</ul>' if cl else "") + "</div></section>")
+    ups = updates_of(a["id"])[:3]
+    if ups:
+        rows = [(a, u["date"], pick(u, "title", lang), u["version"], upd_url(lang, a["id"])) for u in ups]
+        parts.append(f'<section class="sec"><div class="wrap"><div class="sec-head"><h2>{t["game_news"]}</h2><a href="{upd_url(lang, a["id"])}">{t["all_updates"]}</a></div>{news_rows(lang, rows)}</div></section>')
+    rest = [b for b in games() if b.get("show") and b["id"] != a["id"]]
+    links = "".join(f'<li><a class="g-{b["g"]}" href="/{game_page(b, lang)}"><img src="/{b["icon"]}" alt="" width="60" height="60" loading="lazy"><span>{esc(pick(b, "job", lang))}<small>{esc(pick(b, "name", lang))}</small></span></a></li>' for b in rest)
+    docs = " ".join(f'<a href="/{esc(h)}">{esc(n)}</a>' for n, h in pick(a, "links", lang))
+    parts.append(f'<section class="sec soft"><div class="wrap"><div class="sec-head"><h2>{t["others"]}</h2></div><ul class="others">{links}</ul><p class="mute" style="margin-top:32px;display:flex;flex-wrap:wrap;gap:4px 24px">{esc(name)}: {docs}</p></div></section>')
+    return page(lang, f'{name} | {pick(a, "tagline", lang)}', pick(a, "desc", lang), folder(a), folder(a) + "en/", "\n".join(p for p in parts if p),
+                image=art_for(a["id"], lang) or None, icon=a.get("icon") or "assets/art/series/face.png", now="games")
+
+
+def notes(text):
+    """업데이트 글: "• "로 시작하는 줄은 목록, 나머지는 문단."""
+    out, items = [], []
+    for line in text.split("\n") + [""]:
+        s = line.strip()
+        if re.match(r"[•·-] ", s):
+            items.append(f"<li>{esc(s[2:])}</li>")
             continue
-        body = n.get("body_en") if lang == "en" else n.get("body")
-        rows.append(f'<article class="card news"><p class="date"><time datetime="{esc(n.get("date"))}">{esc(n.get("date"))}</time> · {esc(app_name(n.get("app")))}</p>'
-                    f'<h3>{esc(title)}</h3><p>{esc(body)}</p></article>')
-    news_html = f'<div class="stack">{"".join(rows[:10])}</div>' if rows else f'<p class="muted">{t["no_news"]}</p>'
-
-    update_apps = {u["app"] for u in load_updates()}
-
-    # 게임 (출시 게임은 스토어 버튼이 먼저 보이게)
-    cards = []
-    for i, a in enumerate(apps):
-        name = pick(a, "name", lang)
-        stores = []
-        if a["status"] == "released":
-            for key, cls in (("play", "btn-play"), ("onestore", "btn-store")):
-                if a.get(key):
-                    label = t["store_label"].format(name=name, store=t[key])
-                    href = a[key]
-                    if key == "play" and a["id"] == "station":
-                        href += "&referrer=utm_source%3Dseries_home%26utm_campaign%3Dstation_013"
-                    elif key == "play" and a["id"] == "survivors":
-                        href += "&referrer=utm_source%3Dseries_home%26utm_campaign%3Dsurvivors_011"
-                    stores.append(f'<a class="btn {cls}" href="{esc(href)}" aria-label="{esc(label)}">{t[key]}</a>')
-        more = []
-        if game_page(a, lang):
-            more.append(f'<a href="{up}{esc(game_page(a, lang))}">{t["more"]}</a>')
-        if a["id"] in update_apps:
-            more.append(f'<a href="updates/#{esc(a["id"])}">{t["updates"]}</a>')
-        art = art_for(a["id"], lang)
-        lazy = "" if i == 0 else ' loading="lazy"'
-        art_html = f'<img class="art" src="{up}{esc(art)}" alt="" width="1024" height="500" decoding="async"{lazy}>' if art else ""
-        icon = f'<img src="{up}{esc(a["icon"])}" alt="" width="52" height="52">' if a.get("icon") else ""
-        foot = (f'<div class="stores">{"".join(stores)}</div>' if stores else "") + \
-               (f'<p class="more">{"".join(more)}</p>' if more else "")
-        cards.append(
-            f'<article class="card game">{art_html}<div class="body">'
-            f'<div class="head">{icon}<div><h3>{esc(name)}</h3>'
-            f'<p class="tagline"><span class="badge {esc(a["status"])}">{t["status"][a["status"]]}</span>{esc(pick(a, "tagline", lang))}</p></div></div>'
-            f'<p class="desc">{esc(pick(a, "desc", lang))}</p>'
-            f'<div class="foot">{foot}</div></div></article>')
-    games_html = f'<div class="games">{"".join(cards)}</div>'
-
-    def code_box(code):
-        label = t["copy_label"].format(code=code)
-        return (f'<div class="code"><code translate="no">{esc(code)}</code>'
-                f'<button type="button" class="copy" data-copy="{esc(code)}" aria-label="{esc(label)}">'
-                f'<span class="l-copy">{t["copy"]}</span><span class="l-done" aria-hidden="true">{t["copied"]}</span></button></div>')
-
-    # 쿠폰 (기간은 페이지 JS가 판단)
-    rows = []
-    seen = set()
-    for c in load("coupons.json"):
-        # 보상이 여러 개인 쿠폰은 같은 code 줄이 여러 개 (Firebase용) → 사이트에는 한 번만
-        if (c["app"], c["code"]) in seen:
-            continue
-        seen.add((c["app"], c["code"]))
-        period = f'{esc(c.get("start", ""))} ~ {esc(c["end"])}' if c.get("end") else t["forever"]
-        rows.append(
-            f'<div class="card" data-start="{esc(c.get("start", ""))}" data-end="{esc(c.get("end", ""))}">'
-            f'<p class="meta">{esc(app_name(c["app"]))} · {period}</p>'
-            f'{code_box(c["code"])}'
-            f'<p class="reward">{esc(pick(c, "label", lang))}</p></div>')
-    coupons_html = (f'<p class="how">{t["coupon_how"]}</p><div class="codes">' + "".join(rows) + '</div>' +
-                    f'<p id="no-coupons" class="muted"{" hidden" if rows else ""}>{t["no_coupons"]}</p>')
-
-    # 콜라보 코드: 출시됐고 콜라보를 연 앱만 (SERIES.md §7, 출시 뒤에만 공개)
-    live = [a for a in all_apps if a["status"] == "released" and a.get("collab_live")]
-    rows = [f'<div class="card"><p class="meta">{esc(pick(a, "name", lang))}</p>{code_box(a["collab_code"])}</div>'
-            for a in live]
-    collab_html = (f'<p class="how">{t["collab_how"]}</p><div class="codes">' + "".join(rows) + '</div>') if rows \
-        else f'<p class="muted">{t["no_collab"]}</p>'
-
-    path = "en/" if lang == "en" else ""
-    alt = "" if lang == "en" else "en/"
-    desc = t["desc"].format(names=released_names(apps, lang))
-    copy_text = json.dumps({"done": t["copied"], "fail": t["copy_fail"], "sr": t["copied_sr"], "fail_sr": t["copy_fail_sr"]},
-                           ensure_ascii=False)
-
-    return f"""<!doctype html>
-<html lang="{lang}"><head>{head(lang, t["page_title"], desc, path, alt)}
-{structured_data(lang, apps)}
-</head><body>
-<a class="skip" href="#main">{t["skip"]}</a>
-<header class="top">
-<div class="titlebar"><h1>{t["title"]}</h1><a class="chip" href="{t["other_href"]}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}">{t["other"]}</a></div>
-<p class="lead">{t["lead"]}</p>
-<nav aria-label="{t["title"]}"><a class="chip" href="#games">{t["games"]}</a><a class="chip" href="#news">{t["news"]}</a><a class="chip" href="#coupons">{t["coupons"]}</a><a class="chip" href="#collab">{t["collab"]}</a><a class="chip" href="updates/">{t["updates"]}</a></nav>
-</header>
-<main id="main">
-<h2 id="games">{t["games"]}</h2>
-{games_html}
-<h2 id="news">{t["news"]}</h2>
-{news_html}
-<h2 id="coupons">{t["coupons"]}</h2>
-{coupons_html}
-<h2 id="collab">{t["collab"]}</h2>
-{collab_html}
-</main>
-{footer(lang, up, apps)}
-<p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
-<script>var COPY={copy_text};{JS}</script></body></html>
-"""
-
-
-def load_updates():
-    path = os.path.join(ROOT, "data", "updates.json")
-    return load("updates.json") if os.path.exists(path) else []
+        if items:
+            out.append(f'<ul>{"".join(items)}</ul>')
+            items = []
+        if s:
+            out.append(f"<p>{esc(s)}</p>")
+    return "".join(out)
 
 
 def build_updates(lang):
     """게임별 업데이트 기록 (최신 순). 앱 안 업데이트 소식과 같은 글 (SERIES.md §15)."""
     t = T[lang]
-    up = "../../" if lang == "en" else "../"
-    by_app = {}
-    for u in load_updates():
-        by_app.setdefault(u["app"], []).append(u)
-    apps = load("apps.json")
-    sections = []
-    names = []
+    apps = [a for a in games() if updates_of(a["id"])]
+    jump = "".join(f'<a href="#{a["id"]}"><img src="/{a["icon"]}" alt="" width="40" height="40">{esc(pick(a, "name", lang))}</a>' for a in apps)
+    secs = []
     for a in apps:
-        rows = sorted(by_app.get(a["id"], []), reverse=True,
-                      key=lambda u: (u.get("date", ""), tuple(int(x) if x.isdigit() else 0 for x in u["version"].split(".")), u.get("id", 0)))
-        cards = []
-        for u in rows:
-            title = pick(u, "title", lang)
-            body = esc(pick(u, "body", lang)).replace("\n", "<br>")
-            cards.append(f'<article class="card news"><p class="date"><span class="ver">v{esc(u["version"])}</span> '
-                         f'<time datetime="{esc(u.get("date"))}">{esc(u.get("date"))}</time></p>'
-                         f'<h3>{esc(title)}</h3><p>{body}</p></article>')
-        if cards:
-            names.append(pick(a, "name", lang))
-            sections.append(f'<h2 id="{esc(a["id"])}">{esc(pick(a, "name", lang))}</h2><div class="stack">' + "".join(cards) + "</div>")
-    content = "".join(sections) or f'<p class="muted">{t["no_updates"]}</p>'
-    sep = ", " if lang == "en" else "·"
-    path = "en/updates/" if lang == "en" else "updates/"
-    alt = "updates/" if lang == "en" else "en/updates/"
-    title = f'{t["updates"]} | {t["title"]}'
-    other_href = "../../updates/" if lang == "en" else "../en/updates/"
-    return f"""<!doctype html>
-<html lang="{lang}"><head>{head(lang, title, t["updates_desc"].format(names=sep.join(names)), path, alt)}
-</head><body>
-<a class="skip" href="#main">{t["skip"]}</a>
-<header class="top">
-<div class="titlebar"><h1>{t["updates"]}</h1><a class="chip" href="{other_href}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}">{t["other"]}</a></div>
-<nav aria-label="{t["title"]}"><a class="chip" href="../">{t["home"]}</a></nav>
-</header>
-<main id="main">
-{content}
-</main>
-{footer(lang, up, [a for a in apps if a.get("show")])}
-</body></html>
-"""
+        arts = [f'<article><p class="ver">{esc(u["version"])} · <time datetime="{esc(u["date"])}">{day(u["date"], lang)}</time></p><h3>{esc(pick(u, "title", lang))}</h3>{notes(pick(u, "body", lang))}</article>'
+                for u in updates_of(a["id"])]
+        old = f'<details><summary>{t["older"].format(n=len(arts) - 3)}</summary>{"".join(arts[3:])}</details>' if len(arts) > 3 else ""
+        secs.append(f'<section class="log" id="{a["id"]}"><header><img src="/{a["icon"]}" alt="" width="76" height="76" loading="lazy"><h2>{esc(pick(a, "name", lang))}</h2></header><div>{"".join(arts[:3])}{old}</div></section>')
+    body = f'<div class="wrap"><div class="hero" style="padding-bottom:56px"><h1>{t["updates"]}</h1><nav class="jump" aria-label="{t["games"]}">{jump}</nav></div>{"".join(secs)}</div>'
+    return page(lang, f'{t["updates"]} | {t["title"]}', t["updates_desc"].format(names=released_names(apps, lang)), "updates/", "en/updates/", body, now="updates")
 
 
 # ── sitemap.xml · robots.txt ──
@@ -527,6 +593,22 @@ Sitemap: {SITE}sitemap.xml
 """
 
 
+# ── 처리방침·확률: 본문은 앱 저장소가 만든 그대로, 틀만 사이트 모양으로 ──
+def wrap_docs():
+    """앱 저장소 make_site.py가 만든 문서 페이지에서 제목·설명·본문만 꺼내 공통 틀에 다시 담는다 (여러 번 돌려도 같음)."""
+    for a in games():
+        for (_, ko), (_, en) in zip(a["links"], a["links_en"]):
+            for lang, path in (("ko", ko), ("en", en)):
+                with open(os.path.join(ROOT, path, "index.html"), encoding="utf-8") as f:
+                    s = f.read()
+                m = re.search(r'<article class="doc">(.*)</article>', s, re.S) or re.search(r"<main[^>]*>(.*)</main>", s, re.S)
+                title = html.unescape(re.search(r"<title>(.*?)</title>", s, re.S)[1])
+                desc = html.unescape(re.search(r'<meta name="description" content="(.*?)"', s, re.S)[1])
+                back = f'<p class="wrap back"><a href="/{game_page(a, lang)}">{esc(pick(a, "name", lang))}</a></p>'
+                write(path + "index.html", page(lang, title, desc, ko, en, f'{back}\n<article class="doc">{m[1].strip()}</article>',
+                                                image=art_for(a["id"], lang) or None, icon=a.get("icon") or "assets/art/series/face.png", now="docs"))
+
+
 def write(path, text):
     out = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(out) or ROOT, exist_ok=True)
@@ -536,10 +618,12 @@ def write(path, text):
 
 
 def main():
-    write("updates/index.html", build_updates("ko"))
-    write("en/updates/index.html", build_updates("en"))
-    write("index.html", build("ko"))
-    write("en/index.html", build("en"))
+    for lang, up in (("ko", ""), ("en", "en/")):
+        write(up + "index.html", build(lang))
+        write(up + "updates/index.html", build_updates(lang))
+        for a in games():
+            write(game_page(a, lang) + "index.html", build_game(a, lang))
+    wrap_docs()
     write("sitemap.xml", build_sitemap())
     write("robots.txt", ROBOTS)
 

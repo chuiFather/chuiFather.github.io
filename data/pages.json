@@ -1,0 +1,161 @@
+{
+  "station": {
+    "job": "우주정거장 함장", "job_en": "Station captain",
+    "line": "강아지 크루는 광석을 캐고 고양이 크루는 연구해요. 꺼 두어도 크루들이 일하니까, 돌아오면 자원이 쌓여 있어요.",
+    "line_en": "Dogs mine ore while cats run the lab. The crew keeps working when the game is closed, so there is always something waiting for you.",
+    "facts": ["도트 크루 138종", "우주 탐사 4종", "꺼 두어도 성장"], "facts_en": ["138 pixel crew", "4 space trips", "Grows while closed"],
+    "points_title": "정거장에서 하는 일", "points_title_en": "What you do on the station",
+    "points": [
+      {"t": "강아지와 고양이에게 일을 맡겨요", "d": "강아지는 채굴장, 고양이는 연구소에서 일해요. 탭을 이어 9콤보가 되면 한 번에 50% 더 캐요."},
+      {"t": "품종과 털색을 모아요", "d": "품종마다 생김새가 다르고 털색마다 등급이 달라요. 같은 크루를 또 만나면 별이 올라가요."},
+      {"t": "오늘은 누가 올까요", "d": "모집권은 시간이 지나면 생겨요. 랜덤, 강아지, 고양이 가운데 골라서 모집해요."},
+      {"t": "우주로 탐사를 보내요", "d": "탐사 4종마다 미니게임이 있어요. 잘할수록 보상이 늘어요."},
+      {"t": "부스트 퍼즐로 속도를 올려요", "d": "회로를 잇고 판을 맞추면 생산이 빨라져요. 스테이지는 15개예요."}
+    ],
+    "points_en": [
+      {"t": "Put dogs and cats to work", "d": "Dogs work the mine and cats run the lab. Tap nine times in a row to dig 50% more per tap."},
+      {"t": "Collect breeds and coats", "d": "Every breed looks different and every coat has its own rarity. Meet a friend twice and its stars go up."},
+      {"t": "See who shows up today", "d": "Recruit Tickets arrive over time. Pick a random, dog or cat recruit."},
+      {"t": "Send ships into space", "d": "Each of the 4 trips has a mini-game. Play well and the reward grows."},
+      {"t": "Solve puzzles for a boost", "d": "Connect circuits and finish boards to speed up production. There are 15 stages."}
+    ],
+    "wall_title": "우주로 데려갈 크루 138종", "wall_title_en": "138 crew to take to space",
+    "wall": {"file": "wall.png", "cols": 23, "count": 138, "cell": 32, "show": 64, "small": 48, "px": true},
+    "links": [["개인정보처리방침", "privacy/"], ["모집 확률", "odds/"]], "links_en": [["Privacy Policy", "en/privacy/"], ["Recruit Odds", "en/odds/"]]
+  },
+  "survivors": {
+    "job": "공원 산책 생존자", "job_en": "Park walk survivor",
+    "line": "주인이 데리러 올 때까지 10분. 츄이를 움직이기만 하면 공격은 자동이에요. 포위되면 짖어서 길을 여세요.",
+    "line_en": "Ten minutes until your human comes back. Move Chui and the attacks fire on their own. Surrounded? Bark to clear a path.",
+    "facts": ["무기 16종", "진화 16종", "한 판 10분"], "facts_en": ["16 weapons", "16 evolutions", "10-minute walks"],
+    "points_title": "산책에서 살아남는 법", "points_title_en": "How to survive a walk",
+    "points": [
+      {"t": "움직이기만 하면 돼요", "d": "공격은 자동이에요. 몰려드는 모기와 까마귀 사이로 빠져나가세요."},
+      {"t": "레벨마다 하나씩 골라요", "d": "레벨이 오르면 무기와 패시브 중에서 골라 키워요."},
+      {"t": "금 상자에서 진화해요", "d": "끝까지 키운 무기에 맞는 짝이 있으면 금 상자에서 더 센 무기로 바뀌어요."},
+      {"t": "10분이면 주인이 와요", "d": "버티면 클리어예요. 걸어온 길과 메달을 보고 최고 기록에 도전해요."},
+      {"t": "같이 갈 친구를 골라요", "d": "친구마다 처음 드는 무기와 능력이 달라요."}
+    ],
+    "points_en": [
+      {"t": "Head out for a walk", "d": "Attacks are automatic. All you do is steer Chui through the crowd for 10 minutes."},
+      {"t": "Pick a friend to walk with", "d": "Each one starts with a different weapon and bonus."},
+      {"t": "Fill the collection", "d": "Every critter, weapon and evolution you meet goes into your collection."},
+      {"t": "Train with your allowance", "d": "Coins from each walk buy upgrades that last."}
+    ],
+    "wall_title": "함께 산책할 강아지와 고양이", "wall_title_en": "Dogs and cats to walk with",
+    "wall": {"file": "wall.png", "cols": 12, "count": 23, "cell": 30, "show": 90, "small": 60, "px": true},
+    "links": [["개인정보처리방침", "survivors/privacy/"]], "links_en": [["Privacy Policy", "survivors/en/privacy/"]]
+  },
+  "defense": {
+    "job": "동네 수비대장", "job_en": "Neighborhood guard",
+    "line": "같은 크루 둘을 겹치면 한 등급 위로 올라가요. 강아지와 고양이를 세워 몰려오는 비둘기와 다람쥐를 막아 보세요.",
+    "line_en": "Stack two of the same crew and they move up a grade. Line up dogs and cats and stop the pigeons and squirrels.",
+    "facts": ["크루 24마리", "신화 17마리", "10챕터"], "facts_en": ["24 crew", "17 mythics", "10 chapters"],
+    "points_title": "길목을 지키는 법", "points_title_en": "How to hold the path",
+    "points": [
+      {"t": "소환하고 합쳐요", "d": "같은 크루 둘을 겹치면 한 등급 위로 올라가요. 자리가 모자라기 전에 합치세요."},
+      {"t": "강아지와 고양이를 섞어요", "d": "강아지는 멀리서 뼈다귀를 던지고 고양이는 가까이서 할퀴어요."},
+      {"t": "챕터 끝에는 보스가 있어요", "d": "돌진하고, 포효하고, 얼려요. 보스마다 막는 방법이 달라요."},
+      {"t": "공원에서 하늘 요새까지", "d": "10챕터를 세 가지 난이도로 깨고, 별을 모아 상자를 열어요."},
+      {"t": "재료 셋으로 신화를 불러요", "d": "판 위에 정해진 세 마리를 모으면 신화 크루가 나와요."}
+    ],
+    "points_en": [
+      {"t": "From the park to a sky fortress", "d": "Clear 10 chapters on three difficulties and open chests with your stars."},
+      {"t": "Mix dogs and cats", "d": "Dogs throw bones from afar. Cats scratch up close."},
+      {"t": "Call a mythic with three friends", "d": "Bring the right three crew onto the board to combine them into a mythic."},
+      {"t": "Recruit and level up", "d": "Collect shards to raise stars and push each crew to level 30."},
+      {"t": "Come back every day", "d": "A Daily Challenge and 30-day check-ins hand out more tickets."}
+    ],
+    "wall_title": "크루 24마리와 신화 17마리", "wall_title_en": "24 crew and 17 mythics",
+    "wall": {"file": "wall.webp", "cols": 14, "count": 41, "cell": 116, "show": 104},
+    "links": [["개인정보처리방침", "defense/privacy/"], ["모집 확률", "defense/odds/"]], "links_en": [["Privacy Policy", "defense/en/privacy/"], ["Recruit Odds", "defense/en/odds/"]]
+  },
+  "puzzle": {
+    "job": "퍼즐 친구", "job_en": "Puzzle buddy",
+    "line": "밀고, 맞추고, 정리하고, 잇고, 칠해요. 퍼즐 여덟 가지를 골라 하고, 날마다 바뀌는 오늘의 도전도 풀어 보세요.",
+    "line_en": "Slide, match, sort, link and paint. Pick from eight puzzles and try the Daily Challenge, new every day.",
+    "facts": ["퍼즐 8가지", "오늘의 도전", "40스테이지 뒤로 끝없이"], "facts_en": ["8 puzzles", "Daily Challenge", "Endless after stage 40"],
+    "points_title": "골라 하는 퍼즐 여덟 가지", "points_title_en": "Eight puzzles to pick from",
+    "modes": [
+      {"id": "slide", "t": "친구 모으기", "d": "밀어서 같은 친구를 합쳐 츄이까지 가요.", "t_en": "Friend Merge", "d_en": "Slide and merge friends all the way up to Chui."},
+      {"id": "park", "t": "퍼즐 공원", "d": "장난감 3개를 맞춰 보스를 물리쳐요.", "t_en": "Puzzle Park", "d_en": "Match 3 toys to beat the boss."},
+      {"id": "sort", "t": "강아지 집 정리", "d": "집마다 같은 친구 4마리로 정리해요.", "t_en": "Puppy Houses", "d_en": "Sort friends so each house holds 4 of a kind."},
+      {"id": "line", "t": "친구 선 잇기", "d": "같은 친구끼리 이어서 판을 채워요.", "t_en": "Friend Lines", "d_en": "Connect matching friends and fill the board."},
+      {"id": "escape", "t": "츄이 산책 탈출", "d": "상자를 밀어 츄이를 문 밖으로 내보내요.", "t_en": "Chui's Walk Escape", "d_en": "Slide the boxes to get Chui out the door."},
+      {"id": "drop", "t": "친구 떨어뜨리기", "d": "항아리에 떨어뜨려 같은 친구끼리 합쳐요.", "t_en": "Friend Drop", "d_en": "Drop friends into a jar and merge matching ones."},
+      {"id": "block", "t": "친구 블록", "d": "블록을 놓아 줄을 지워요. 이어서 지우면 콤보예요.", "t_en": "Friend Blocks", "d_en": "Place blocks, clear lines and chain combos."},
+      {"id": "conveyor", "t": "친구 그림 컨베이어", "d": "물감 친구를 벨트에 태워 숨은 그림을 찾아요.", "t_en": "Friend Picture Belt", "d_en": "Send paint pals around the belt to reveal a friend."}
+    ],
+    "wall_title": "판 위에서 만나는 친구들", "wall_title_en": "Friends you meet on the board",
+    "wall": {"file": "wall.webp", "cols": 13, "count": 28, "cell": 142, "show": 124},
+    "links": [["개인정보처리방침", "puzzle/privacy/"]], "links_en": [["Privacy Policy", "puzzle/en/privacy/"]]
+  },
+  "town": {
+    "job": "동네 카페 사장", "job_en": "Cafe owner",
+    "line": "할아버지의 작은 카페를 물려받았어요. 주문을 받아 만들고, 강아지 직원을 뽑고, 뒤뜰 텃밭에서 재료를 길러요.",
+    "line_en": "Chui inherits Grandpa's little cafe. Make every order, hire a puppy crew and grow ingredients in the garden out back.",
+    "facts": ["직원 27마리", "가게 테마 5가지", "카페와 텃밭"], "facts_en": ["27 staff", "5 shop themes", "Cafe and garden"],
+    "points_title": "카페에서 보내는 하루", "points_title_en": "A day at the cafe",
+    "points": [
+      {"t": "주문을 받아 내줘요", "d": "손님이 고른 음료와 디저트를 만들어 자리로 가져다줘요."},
+      {"t": "텃밭에서 재료를 길러요", "d": "카페 레벨 10이 되면 할아버지의 텃밭이 열려요. 원두, 딸기, 사과를 길러 특별 메뉴를 만들어요."},
+      {"t": "레시피를 찾아요", "d": "재료를 섞어 새 메뉴를 알아내요."},
+      {"t": "강아지 직원을 뽑아요", "d": "27마리가 커피, 오븐, 홀에서 일해요."},
+      {"t": "가게를 꾸며요", "d": "가구를 놓고 다섯 가지 테마로 분위기를 바꿔요."}
+    ],
+    "points_en": [
+      {"t": "Take orders and serve", "d": "Make the drinks and desserts your guests pick and bring them to the table."},
+      {"t": "Grow your own ingredients", "d": "Grandpa's garden opens at cafe level 10. Grow coffee, strawberries and apples for special menus."},
+      {"t": "Find new recipes", "d": "Mix ingredients to discover the next item on the menu."},
+      {"t": "Hire a puppy crew", "d": "27 friends work the coffee bar, the oven and the hall."},
+      {"t": "Decorate the shop", "d": "Place furniture and switch between five themes."}
+    ],
+    "wall_title": "앞치마를 두른 직원 27마리", "wall_title_en": "27 staff in matching aprons",
+    "wall": {"file": "wall.webp", "cols": 9, "count": 27, "cell": 120, "show": 112},
+    "links": [["개인정보처리방침", "town/privacy/"]], "links_en": [["Privacy Policy", "town/en/privacy/"]]
+  },
+  "expedition": {
+    "name": "츄이 원정대", "name_en": "Chui Expedition", "tagline": "강아지 파티 턴제 카드 모험", "tagline_en": "A turn-based card adventure with a party of pups",
+    "desc": "츄이와 친구 3마리가 한 줄로 서서, 갈림길 지도를 고르며 3막을 내려가는 턴제 카드 로그라이크입니다.",
+    "desc_en": "Chui and three friends line up in a row and pick their way down a branching map through 3 acts in this turn-based card roguelike.",
+    "job": "원정대 음유시인", "job_en": "Expedition bard",
+    "line": "친구 셋과 한 줄로 서서 갈림길을 골라 내려가요. 자리마다 낼 수 있는 카드가 달라서 줄 순서가 중요해요.",
+    "line_en": "Line up with three friends and choose your way down. Each spot in the line can play different cards, so the order matters.",
+    "facts": ["친구 28마리", "세계 3곳", "턴제 카드"], "facts_en": ["28 friends", "3 worlds", "Turn-based cards"],
+    "points_title": "원정을 떠나는 법", "points_title_en": "How an expedition goes",
+    "points": [
+      {"t": "세 세계를 여행해요", "d": "바우헤임, 무림, 카니스 성운을 지나요."},
+      {"t": "카드와 유물을 모아요", "d": "전투, 사건, 상점, 쉼터에서 카드와 간식, 장난감 유물을 얻어요."},
+      {"t": "마을에서 친구를 키워요", "d": "판이 끝나면 뼈다귀로 친구를 고용하고 키워요."}
+    ],
+    "points_en": [
+      {"t": "Travel three worlds", "d": "Cross a fantasy dungeon, a martial arts land and deep space."},
+      {"t": "Collect cards and relics", "d": "Battles, events, shops and rest stops give you cards and snack-and-toy relics."},
+      {"t": "Train friends in the village", "d": "After each run, spend bones to hire and train friends."}
+    ],
+    "links": [["개인정보처리방침", "roguelike/privacy/"]], "links_en": [["Privacy Policy", "roguelike/en/privacy/"]]
+  },
+  "idle": {
+    "name": "츄이와 길냥이", "name_en": "Chui and the Calico", "tagline": "방치형 RPG", "tagline_en": "Idle RPG",
+    "desc": "앞장서는 츄이와 별빛 마법을 쏘는 길냥이! 여덟 동네를 누비는 듀오 방치형 RPG",
+    "desc_en": "Lead Chui and a spellcasting calico through eight neighborhoods in an idle RPG.",
+    "job": "길 잃은 모험가", "job_en": "Lost adventurer",
+    "line": "집을 나선 츄이가 길냥이를 만났어요. 츄이가 적에게 달려들면 길냥이가 뒤에서 마법을 쏴요.",
+    "line_en": "Chui has lost the way home and meets a streetwise calico. Chui rushes the pack while the cat casts from behind.",
+    "facts": ["동네 8곳", "둘이 함께 싸움", "꺼 두어도 사냥"], "facts_en": ["8 neighborhoods", "Two heroes", "Hunts while closed"],
+    "points_title": "둘이서 집을 찾아가요", "points_title_en": "Two friends, one way home",
+    "points": [
+      {"t": "동네마다 보스가 있어요", "d": "공원에서 우주정거장까지 다 돌면 더 센 다음 바퀴가 이어져요."},
+      {"t": "꺼 두어도 사냥해요", "d": "돌아오면 그동안 모은 골드를 받아 공격력, 마법력, 체력을 훈련해요."},
+      {"t": "장비를 뽑고 합쳐요", "d": "무기, 모자, 망토, 장신구를 뽑고 같은 장비 4개를 합치면 다음 장비가 돼요."},
+      {"t": "환생하고 더 멀리 가요", "d": "황금 뼈다귀로 영원히 남는 특성을 사요."}
+    ],
+    "points_en": [
+      {"t": "Beat a boss in every neighborhood", "d": "Go from the park to the space station, then take on a tougher lap."},
+      {"t": "They hunt while you are away", "d": "Come back to collect gold, then train attack, magic and health."},
+      {"t": "Draw and merge gear", "d": "Draw weapons, hats, capes and charms. Merge 4 of the same into the next one."},
+      {"t": "Rebirth and go further", "d": "Spend golden bones on talents that last forever."}
+    ],
+    "links": [["개인정보처리방침", "idle/privacy/"], ["장비·스킬 뽑기 확률", "idle/odds/"]], "links_en": [["Privacy Policy", "idle/en/privacy/"], ["Gear and Skill Draw Odds", "idle/en/odds/"]]
+  }
+}
