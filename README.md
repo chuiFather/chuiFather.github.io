@@ -2,12 +2,12 @@
 
 츄이 시리즈 공식 홈페이지 (GitHub Pages). 규칙은 chui-series `SERIES.md` §5·§13.
 
-## 이 저장소가 만드는 것 (2026-12-22 전면 재구성)
-홈(`/`, `/en/`) · 게임 소개 7종(`/<앱>/`, `/<앱>/en/`) · 업데이트 기록(`/updates/`) · 모든 페이지의 틀. 처리방침·확률의 **본문**만 앱 저장소가 만든다.
+## 이 저장소가 만드는 것 (2026-12-22 전면 재구성, 12-26 새 게임 화면으로 교체)
+홈(`/`, `/en/`) · 게임 소개(`/<앱>/`, `/<앱>/en/`. 홈에 보이는 시리즈는 6종, 카페는 개발을 멈춰 주소만 남김) · 업데이트 기록(`/updates/`) · 모든 페이지의 틀. 처리방침·확률의 **본문**만 앱 저장소가 만든다.
 
 - 콘셉트: "츄이는 게임마다 직업이 달라요". 첫 화면 = 게임마다 문 하나(`DOORS`), 그 아래 = 게임마다 한 화면 가득 그 게임 세계(`SCENES`). 사이트 바탕은 흰색, 색은 게임 그림이 낸다
 - 고치는 순서: `data/` 또는 `tools/` 수정 → `python3 tools/make_home.py` → `python3 tools/check_site.py`(링크·그림·앵커, 문서 본문이 바뀌었는지) → 커밋
-  - `data/apps.json`: 앱 목록. `show`(홈에 보일지) · `status`(`released`/`testing`/`dev`) · `collab_live`(콜라보 코드 공개, 출시 뒤 그 앱에 새 콜라보가 들어간 버전이 나가면 true)
+  - `data/apps.json`: 앱 목록. `show`(홈에 보일지) · `status`(`released`/`testing`/`dev`, `ended` = 개발을 멈춤) · `collab_live`(콜라보 코드 공개, 출시 뒤 그 앱에 새 콜라보가 들어간 버전이 나가면 true)
   - `data/pages.json`: 게임 소개 글(츄이의 직업, 한 줄, 숫자, 하는 일, 친구들 그림, 문서 링크). 하는 일 n번째 = `assets/art/<id>/screen_<언어>_<n>.webp`. **크루 수 같은 숫자가 바뀌면 여기도**
   - `data/notices.json`: 공지. `app` = `series`(사이트에만) 또는 앱 id (그 앱 Firebase `notices`에도)
   - `data/coupons.json`: 쿠폰. `builtin: true` = 앱 core에 든 영구 쿠폰(사이트에만), 아니면 Firebase `coupons`에도. 기간 지난 쿠폰은 페이지가 알아서 숨김
@@ -15,7 +15,7 @@
 - Firebase에 넣을 값: `python3 tools/firebase_values.py [앱 id]` → 그 앱 Remote Config에 게시 (`collab_partners`·`notices`·`coupons`)
 - 모양 `assets/site.css`, 동작 `assets/site.js`(쿠폰 기간·복사·누르면 뛰는 츄이·움직임 끄기·앱 공유 링크 `?from=friend|collab` → Play 유입 이름)
 - 그림
-  - `assets/art/<id>/` = `python3 tools/make_art.py [앱 id]` (Pillow). 옆 폴더의 앱 저장소에서 뽑는다. 크루가 늘거나 스토어 화면을 새로 찍으면 다시
+  - `assets/art/<id>/` = `python3 tools/make_art.py [앱 id]` (Pillow). 옆 폴더의 앱 저장소에서 뽑는다. 크루가 늘거나 스토어 화면을 새로 찍으면 다시 (화면 원본 폴더 = 스크립트의 `SHOTS`)
   - `assets/icons/<id>.png` = 각 앱 `docs/store/icon_512.png` 사본 (확정된 것만)
   - `assets/games/<id>.webp`(영어 `<id>_en.webp`) = 게임 페이지 공유 그림: `python3 tools/make_images.py feature <id> <png> [en]`. 스토어 대표 이미지를 바꾸면 같이
   - `assets/og/series.png` = 홈 공유 그림: `node tools/make_og.mjs`
@@ -48,7 +48,7 @@
 
 파일은 게임 저장소 `chuiFather/pom-survivors`의 `python3 tools/store/make_site.py` → `docs/site/survivors/`에서 만든다. 원본: `docs/privacy-policy.md`.
 
-## 따끈따끈 츄이카페 (`/town/`, 옛 이름 츄이 마을)
+## 따끈따끈 츄이카페 (`/town/`, 12-25 개발을 멈춤 — 홈·메뉴에서 뺌, 테스트판이 여는 처리방침은 그대로 둔다)
 - https://chuifather.github.io/town/ — 게임 소개 (영어 `/town/en/`)
 - https://chuifather.github.io/town/privacy/ — 개인정보처리방침 (영어 `/town/en/privacy/`, 게임 설정 화면 버튼이 이 주소를 엶)
 
@@ -59,12 +59,12 @@
 
 파일은 게임 저장소 `chuiFather/pom-merge`의 `python3 tools/store/make_site.py` → `docs/site/puzzle/` (아이콘·대표 그림 사본 포함).
 
-## 츄이 원정대 (`/roguelike/`, 홈에는 아직 안 보임)
+## 츄이 원정대 (`/roguelike/`, 홈에 "출시 준비 중")
 - https://chuifather.github.io/roguelike/ — 게임 소개 (영어 `/roguelike/en/`), 처리방침 `/roguelike/privacy/`·`/roguelike/en/privacy/`
 
 파일은 게임 저장소 `chuiFather/pom-Roguelike`의 `python3 tools/store/make_site.py` → `docs/site/roguelike/`.
 
-## 츄이와 길냥이 (`/idle/`, 홈에는 아직 안 보임)
+## 츄이와 길냥이 (`/idle/`, 홈에 "출시 준비 중")
 - https://chuifather.github.io/idle/ — 게임 소개 (영어 `/idle/en/`), 처리방침 `/idle/privacy/`·`/idle/en/privacy/`, 뽑기 확률 `/idle/odds/`·`/idle/en/odds/`
 
 파일은 게임 저장소 `chuiFather/pom-idle`의 `python3 tools/store/make_site.py` → `docs/site/idle/` (소개 `index.html`·`en/index.html`도 같이 복사 — 처리방침·확률 페이지가 링크한다).

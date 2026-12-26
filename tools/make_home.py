@@ -42,11 +42,11 @@ T = {
     "ko": {
         "title": "츄이 시리즈", "page_title": "츄이 시리즈 | 포메라니안 츄이의 강아지·고양이 모바일 게임",
         "h1": "츄이는 게임마다 직업이 달라요",
-        "lead": "흑백 포메라니안 츄이가 나오는 안드로이드 게임 모음이에요. 지금 {n}개를 무료로 받을 수 있어요.",
+        "lead": "흑백 포메라니안 츄이가 나오는 안드로이드 게임 모음이에요. 지금 {n}개를 무료로 받을 수 있고, {m}개를 더 준비하고 있어요.",
         "desc": "흑백 포메라니안 츄이가 나오는 모바일 게임 시리즈. 출시 게임: {names}. 쿠폰과 콜라보 코드, 업데이트 소식도 볼 수 있어요.",
         "games": "게임", "coupons": "쿠폰", "news": "소식", "home": "츄이 시리즈 홈", "menu": "사이트 메뉴",
         "other": "EN", "other_full": "English", "other_lang": "en", "skip": "본문으로 건너뛰기",
-        "play": "Google Play", "onestore": "원스토어", "store_label": "{name} {store}에서 받기", "soon": "출시 준비 중이에요",
+        "play": "Google Play", "onestore": "원스토어", "store_label": "{name} {store}에서 받기", "soon": "출시 준비 중이에요", "ended": "개발을 멈춘 게임이에요",
         "more": "게임 더 보기", "more_label": "{name} 더 보기",
         "coupon_title": "지금 쓸 수 있는 쿠폰",
         "coupon_how": "게임을 열고 <b>설정 → 쿠폰</b> 칸에 넣으세요. 쿠폰마다 한 번씩 받을 수 있어요.",
@@ -68,11 +68,11 @@ T = {
     "en": {
         "title": "Chui Series", "page_title": "Chui Series | Mobile Games Starring Chui the Pomeranian",
         "h1": "Chui has a new job in every game",
-        "lead": "Android games starring Chui, a black-and-white Pomeranian. {n} of them are free to download today.",
+        "lead": "Android games starring Chui, a black-and-white Pomeranian. {n} are free to download today and {m} more are on the way.",
         "desc": "Mobile games starring Chui, a black-and-white Pomeranian. Out now: {names}. Find coupons, collab codes and update notes here too.",
         "games": "Games", "coupons": "Coupons", "news": "News", "home": "Chui Series home", "menu": "Site menu",
         "other": "한국어", "other_full": "한국어", "other_lang": "ko", "skip": "Skip to content",
-        "play": "Google Play", "onestore": "ONE store", "store_label": "Get {name} on {store}", "soon": "Coming soon",
+        "play": "Google Play", "onestore": "ONE store", "store_label": "Get {name} on {store}", "soon": "Coming soon", "ended": "No longer in development",
         "more": "See the game", "more_label": "See {name}",
         "coupon_title": "Coupons you can use now",
         "coupon_how": "Open the game and enter a code under <b>Settings → Coupon</b>. Each coupon works once.",
@@ -164,16 +164,15 @@ def at(x, y, more=""):
 
 
 def scene_station(lang, lazy):
-    ore = "+1"
-    spots = [(1, 13, 4), (14, 5, 4), (29, 15, 3), (62, 14, 3), (74, 4, 4), (88, 13, 3)]
-    crew = "".join(px("station", "crew", 32, 32, 14, s, i, "act bob", at(f"{x}%", f"{y}%", f"--t:{1 + i * .13:.2f}s;"), ore)
+    spots = [(-4, 14, 5), (11, 4, 5), (22, 17, 5), (66, 15, 5), (76, 3, 5), (86, 16, 5)]
+    crew = "".join(px("station", "crew", 32, 32, 14, s, i, "act bob", at(f"{x}%", f"{y}%", f"--t:{1 + i * .13:.2f}s;"), "+1")
                    for i, (x, y, s) in enumerate(spots))
-    return bg("station", w=1734, h=907, lazy=lazy) + f'<div class="cast">{crew}{px("station", "chui", 32, 32, 2, 7, 0, "act run", at("37%", "6%", "--t:1.1s;"))}</div>'
+    return f'<span class="bg night"></span><div class="cast">{crew}{px("station", "chui", 32, 32, 2, 7, 0, "act run", at("38%", "3%", "--t:1.1s;"))}</div>'
 
 
 def scene_survivors(lang, lazy):
-    field = "".join(f'<img src="/assets/art/survivors/{n}.png" alt="" width="{w * 4}" height="{h * 4}" style="left:{x + k * 768}px;top:{y}%">'
-                    for k in range(4) for n, w, h, x, y in (("tree", 34, 41, 60, 4), ("tree2", 34, 41, 520, 62), ("bush", 48, 28, 330, 82)))
+    field = "".join(f'<img src="/assets/art/survivors/{n}.png" alt="" width="{w * 4}" height="{h * 4}" style="left:{x + k * 1536}px;top:{y}%">'
+                    for k in range(3) for n, w, h, x, y in (("tree", 34, 41, 60, 4), ("tree2", 34, 41, 1300, 58), ("bush", 48, 28, 420, 84), ("tree", 34, 41, 1080, 6)))
     mobs = [("crow", 16, 12, 4, 78, 3.2), ("pigeon", 14, 11, 12, 30, 4.1), ("crow", 16, 12, 22, 88, 3.7), ("squirrel", 17, 15, 6, 54, 4.4),
             ("king_pigeon", 28, 29, 74, 66, 5), ("pigeon", 14, 11, 84, 34, 3.4), ("crow", 16, 12, 66, 12, 3.9), ("raccoon", 17, 11, 88, 82, 4.2),
             ("pigeon", 14, 11, 40, 90, 3.6), ("crow", 16, 12, 24, 12, 4.6), ("squirrel", 17, 15, 90, 14, 3.8)]
@@ -188,11 +187,11 @@ def scene_defense(lang, lazy):
                f'<img src="/assets/art/defense/{name}.webp" alt="" width="256" height="256" loading="lazy">')
         return (f'<div class="unit act idle" style="{at(x, y)}--dw:{dw};--d:{d}s;">{img}'
                 f'<img class="pad" src="/assets/art/defense/cushion_{cushion}.webp" alt="" width="256" height="112" loading="lazy"></div>')
-    crew = "".join(unit(*u) for u in [("tori", "rare", "3%", "60%", "17%", .2), ("saja", "legend", "27%", "66%", "18%", .9), ("samsaek", "hero", "70%", "63%", "17%", .5),
+    crew = "".join(unit(*u) for u in [("tori", "rare", "3%", "57%", "17%", .2), ("saja", "legend", "27%", "61%", "18%", .9), ("samsaek", "hero", "70%", "58%", "17%", .5),
                                       ("coco", "rare", "4%", "33%", "18%", 1.2), ("golden", "legend", "72%", "33%", "19%", .7), ("chui", "mythic", "34%", "32%", "29%", 0)])
     line = [("pigeon", 64, 63, 72), ("squirrel", 94, 87, 96), ("pigeon", 64, 63, 72), ("crow", 80, 69, 86), ("raccoon", 78, 65, 96), ("king_pigeon", 156, 133, 160), ("pigeon", 64, 63, 72), ("squirrel", 94, 87, 96)]
     march = "".join(f'<div class="march act" style="--d:-{i * 3}s">{sheet("defense", n, w, h, 4, f"{dw}px", "run", "--t:.6s;")}</div>' for i, (n, w, h, dw) in enumerate(line))
-    return f'<div class="lane">{march}</div><div class="cast">{crew}</div>'
+    return f'<span class="bg grass"></span><span class="hedge"></span><div class="lane">{march}</div><div class="cast">{crew}</div>'
 
 
 def scene_puzzle(lang, lazy):
@@ -205,24 +204,46 @@ def scene_puzzle(lang, lazy):
     return bg("puzzle", w=1920, h=957, lazy=lazy) + '<div class="cast">' + "".join(one(*f) for f in fr) + one("chui_1", 34, 10, 31, 0) + "</div>"
 
 
+def scene_idle(lang, lazy):
+    def mob(n, w, h, x, y, dw, d):
+        return (f'<img class="act idle" src="/assets/art/idle/{n}.webp" alt="" width="{w}" height="{h}" loading="lazy" '
+                f'style="{at(f"{x}%", f"{y}%")}width:{dw}%;height:auto;--t:.9s;--d:{d}s">')
+    pack = [("mosquito", 167, 144, 52, 41, 12, .3), ("crow", 207, 188, 68, 34, 15, .6), ("bee", 191, 211, 62, 49, 12, .1), ("boss", 316, 369, 74, 13, 29, .5),
+            ("squirrel", 203, 192, 60, 19, 16, .8), ("frog", 222, 211, 56, 3, 17, .2), ("pigeon", 201, 191, 74, 2, 16, .4), ("pigeon", 201, 191, 87, 5, 14, .7)]
+    return (bg("idle", w=1080, h=720, lazy=lazy) + '<div class="cast">'
+            + sheet("idle", "cat", 169, 172, 6, "25%", "act run", at("-2%", "10%", "--t:.95s;"))
+            + "".join(mob(*m) for m in pack[:4]) + sheet("idle", "chui", 206, 169, 6, "33%", "act run", at("21%", "4%", "--t:.8s;"))
+            + "".join(mob(*m) for m in pack[4:]) + "</div>")
+
+
+def scene_expedition(lang, lazy):
+    def foe(n, w, h, x, y, dw, d):
+        return (f'<img class="act idle" src="/assets/art/expedition/{n}.webp" alt="" width="{w}" height="{h}" loading="lazy" '
+                f'style="{at(f"{x}%", f"{y}%")}width:{dw}%;height:auto;--d:{d}s">')
+    party = [("happy", 129, 141, 0, 23, 1.3), ("mong", 117, 153, 18, 26, 1.1), ("chui", 131, 154, 8, 5, 1.2), ("sikbbang", 137, 153, 29, 7, 1.0)]
+    return (bg("expedition", w=1595, h=1000, lazy=lazy) + '<div class="cast">'
+            + "".join(sheet("expedition", n, w, h, 4, "23%", "act run", at(f"{x}%", f"{y}%", f"--t:{s}s;")) for n, w, h, x, y, s in party)
+            + foe("frog", 115, 92, 80, 27, 17, .6) + foe("mushroom", 131, 118, 60, 25, 18, .2) + foe("slime", 111, 99, 73, 5, 20, .9) + "</div>")
+
+
 SCENES = {
     "station": scene_station, "survivors": scene_survivors, "defense": scene_defense, "puzzle": scene_puzzle,
+    "idle": scene_idle, "expedition": scene_expedition,
     "town": lambda lang, lazy: bg("town", "cut_4", 941, 1672, lazy),
-    "expedition": lambda lang, lazy: bg("expedition", "key", 1024, 500, lazy),
-    "idle": lambda lang, lazy: bg("idle", "cut_8", 720, 533, lazy),
 }
 FLIP = {"survivors", "puzzle", "expedition"}  # 글 상자가 오른쪽
 
 DOORS = {
-    "station": bg("station", w=1734, h=907, lazy=False) + px("station", "chui", 32, 32, 2, 5, 0, "who act run", "--t:1.1s;"),
-    "survivors": '<span class="bg" style="background:url(/assets/art/survivors/ground.png) 0 0/768px;image-rendering:pixelated"></span>'
+    "station": '<span class="bg night"></span>' + px("station", "chui", 32, 32, 2, 5, 0, "who act run", "--t:1.1s;"),
+    "survivors": '<span class="bg" style="background:url(/assets/art/survivors/ground.png) 30% 0/1024px;image-rendering:pixelated"></span>'
                  + px("survivors", "chui", 21, 18, 4, 6, 0, "who act run", "--t:.5s;"),
-    "defense": '<span class="bg" style="background:#ff9f3a"></span>'
+    "defense": '<span class="bg grass"></span><span class="hedge"></span>'
                '<div class="unit who act" style="--dw:min(62%,190px)">' + sheet("defense", "chui", 390, 365, 4, "100%", "run", "--t:2.4s;")
                + '<img class="pad" src="/assets/art/defense/cushion_mythic.webp" alt="" width="256" height="115"></div>',
     "puzzle": bg("puzzle", w=1920, h=957, lazy=False)
               + '<img class="who act" src="/assets/art/puzzle/chui_1.webp" alt="" width="363" height="295" style="width:min(66%,200px);height:auto">',
-    "town": '<img class="bg" src="/assets/art/town/bg.webp" alt="" width="720" height="1280" style="object-position:52% 84%">',
+    "idle": bg("idle", w=1080, h=720, lazy=False) + '<div class="who duo act">' + sheet("idle", "cat", 169, 172, 6, "58%", "run", "--t:.95s;") + sheet("idle", "chui", 206, 169, 6, "78%", "run", "--t:.8s;") + "</div>",
+    "expedition": bg("expedition", w=1595, h=1000, lazy=False) + sheet("expedition", "chui", 131, 154, 4, "min(76%,170px)", "who act run", "--t:1.2s;"),
 }
 
 
@@ -296,7 +317,7 @@ def stores(a, lang, source):
     t = T[lang]
     name = pick(a, "name", lang)
     if a["status"] != "released":
-        return f'<p class="soon">{t["soon"]}</p>'
+        return f'<p class="soon">{t["ended" if a["status"] == "ended" else "soon"]}</p>'
     out = []
     for key, cls, icon in (("play", "btn-main", PLAY_ICON), ("onestore", "", "")):
         if a.get(key):
@@ -414,7 +435,9 @@ def build(lang):
     t = T[lang]
     apps = [a for a in games() if a.get("show")]
     n = sum(a["status"] == "released" for a in apps)
-    word = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven"][n] if lang == "en" else str(n)
+
+    def word(k):
+        return ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven"][k] if lang == "en" else str(k)
     doors = "".join(f'<li><a class="door g-{a["g"]}" href="#{a["id"]}">{DOORS[a["id"]]}<span class="tag">{esc(pick(a, "job", lang))}<small>{esc(pick(a, "name", lang))}</small></span></a></li>'
                     for a in apps)
     items = []
@@ -430,7 +453,7 @@ def build(lang):
     items.sort(key=lambda i: i[1], reverse=True)
     cl = collabs(lang)
     body = f"""<section class="hero"><div class="wrap">
-<div class="hero-text"><h1>{t["h1"]}</h1><p>{t["lead"].format(n=word)}</p></div>
+<div class="hero-text"><h1>{t["h1"]}</h1><p>{t["lead"].format(n=word(n), m=word(len(apps) - n).lower())}</p></div>
 <ul class="doors" id="games">{doors}</ul>
 </div></section>
 <div style="height:clamp(56px,8vh,88px)"></div>
@@ -461,17 +484,13 @@ def wall(a, lang):
 def points(a, lang):
     t = T[lang]
     title = f'<div class="sec-head"><h2>{esc(pick(a, "points_title", lang))}</h2></div>'
-    if a.get("modes"):
-        rows = "".join(f'<li><img src="/assets/art/puzzle/mode_{m["id"]}.webp" alt="" width="462" height="186" loading="lazy"><h3>{esc(pick(m, "t", lang))}</h3><p>{esc(pick(m, "d", lang))}</p></li>'
-                       for m in a["modes"])
-        return f'<section class="sec"><div class="wrap">{title}<ul class="modes">{rows}</ul></div></section>'
     pts = pick(a, "points", lang)
     if not exists(f'assets/art/{a["id"]}/screen_{lang}_{len(pts)}.webp'):
         rows = "".join(f'<li><h3>{esc(p["t"])}</h3><p>{esc(p["d"])}</p></li>' for p in pts)
         return f'<section class="sec g-{a["g"]}"><div class="wrap">{title}<ul class="steps">{rows}</ul></div></section>'
-    rows = "".join(f'<li><h3>{esc(p["t"])}</h3><p>{esc(p["d"])}</p><img src="/assets/art/{a["id"]}/screen_{lang}_{i}.webp" alt="{esc(t["shot_alt"].format(t=p["t"]))}" width="540" height="960" loading="lazy" decoding="async"></li>'
+    rows = "".join(f'<li><h3>{esc(p["t"])}</h3><p>{esc(p["d"])}</p><img src="/assets/art/{a["id"]}/screen_{lang}_{i}.webp" alt="{esc(t["shot_alt"].format(t=p["t"]))}" width="540" height="{a.get("shot_h", 960)}" loading="lazy" decoding="async"></li>'
                    for i, p in enumerate(pts, 1))
-    return f'<section class="sec g-{a["g"]}"><div class="wrap">{title}<ul class="shots" style="--cols:{len(pts)}" tabindex="0" aria-label="{esc(pick(a, "points_title", lang))}">{rows}</ul></div></section>'
+    return f'<section class="sec g-{a["g"]}"><div class="wrap">{title}<ul class="shots" style="--cols:{len(pts) if len(pts) < 6 else 4}" tabindex="0" aria-label="{esc(pick(a, "points_title", lang))}">{rows}</ul></div></section>'
 
 
 def build_game(a, lang):

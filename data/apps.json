@@ -30,13 +30,6 @@
     "collab_code": "CHUI-DEFENSE"
   },
   {
-    "id": "expedition", "show": false, "status": "dev", "collab_live": false,
-    "name": "츄이 원정대", "name_en": "Chui Expedition",
-    "tagline": "턴제 카드 로그라이크", "tagline_en": "Turn-based card roguelike",
-    "desc": "", "desc_en": "", "icon": "", "page": "", "play": "", "onestore": "",
-    "collab_code": "CHUI-EXPEDITION"
-  },
-  {
     "id": "puzzle", "show": true, "status": "released", "collab_live": true,
     "name": "츄이의 퍼즐놀이", "name_en": "Chui's Puzzle Play",
     "tagline": "댕냥 퍼즐 모음", "tagline_en": "Puzzle collection with dogs and cats",
@@ -46,14 +39,21 @@
     "collab_code": "CHUI-PUZZLE"
   },
   {
-    "id": "idle", "show": false, "status": "dev", "collab_live": false,
+    "id": "idle", "show": true, "status": "testing", "collab_live": false,
     "name": "츄이와 길냥이", "name_en": "Chui and the Calico",
     "tagline": "방치형 RPG", "tagline_en": "Idle RPG",
-    "desc": "", "desc_en": "", "icon": "", "page": "", "play": "", "onestore": "",
+    "desc": "", "desc_en": "", "icon": "assets/icons/idle.png", "page": "idle/", "play": "", "onestore": "",
     "collab_code": "CHUI-IDLE"
   },
   {
-    "id": "town", "show": true, "status": "testing", "collab_live": false,
+    "id": "expedition", "show": true, "status": "testing", "collab_live": false,
+    "name": "츄이 원정대", "name_en": "Chui Expedition",
+    "tagline": "강아지 파티 턴제 카드 모험", "tagline_en": "A turn-based card adventure with a party of pups",
+    "desc": "", "desc_en": "", "icon": "assets/icons/expedition.png", "page": "roguelike/", "play": "", "onestore": "",
+    "collab_code": "CHUI-EXPEDITION"
+  },
+  {
+    "id": "town", "show": false, "status": "ended", "collab_live": false,
     "name": "따끈따끈 츄이카페", "name_en": "Toasty Chui Cafe",
     "tagline": "애견카페와 농장 경영", "tagline_en": "Dog cafe and farm sim",
     "desc": "포메라니안 사장 츄이의 애견카페! 손님에게 음료와 디저트를 내주고, 레시피를 연구하고, 친구들을 직원으로 뽑고, 가게를 꾸미고, 농장에서 재료를 키우는 귀여운 경영 게임입니다.",
