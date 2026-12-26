@@ -1,6 +1,16 @@
 [
   {
     "app": "survivors",
+    "id": 11,
+    "version": "0.1.13",
+    "date": "2026-12-26",
+    "title": "새로 그린 산책길",
+    "body": "• 맵 8곳의 바닥을 모두 새로 그렸어요. 공원에는 산책길과 꽃밭이, 바닷가에는 파도가 닿은 모래밭이 있어요.\n• 홈 화면이 공원 한가운데로 바뀌었어요. 메뉴는 공원 안내판처럼 초록색이에요.\n• 전투 화면 위쪽 정보가 바닥과 섞이지 않아 잘 보여요.\n• 업데이트 소식을 푸시 알림으로 받을 수 있어요. 설정 → 게임 → 푸시 알림에서 끌 수 있어요.\n• 이벤트·혜택 알림(광고)은 동의한 분께만 보내요. 기본은 꺼져 있어요.",
+    "title_en": "Freshly drawn walks",
+    "body_en": "• The ground on all 8 maps is redrawn. The park has a winding path and flower beds, and the beach has wet sand along the waves.\n• The home screen now stands in the middle of the park, and menus are green like a park sign.\n• The information at the top of a battle is easier to read against the ground.\n• Get update news as push notifications. Turn it off in Settings → Game → Push notifications.\n• Event & offer alerts (Ad) are sent only if you agree. They are off by default."
+  },
+  {
+    "app": "survivors",
     "id": 10,
     "version": "0.1.12",
     "date": "2026-12-22",
@@ -101,6 +111,16 @@
   },
   {
     "app": "station",
+    "id": 15,
+    "version": "0.1.15",
+    "date": "2026-12-26",
+    "title": "정거장이 새로워졌어요",
+    "body": "• 채굴장과 연구소를 새로 그렸어요: 깊은 밤 우주에 노란 창불과 알전구가 켜져요\n• 크루와 츄이가 훨씬 크게 보이고, 장면도 넓어졌어요\n• 한 번에 나오는 크루를 줄여 누가 누군지 잘 보여요. 나머지는 돌아가며 나오고, 장면에 고정한 크루는 늘 보여요\n• 화면 색을 밤하늘 남색과 금빛으로 맞췄어요\n• 장소 이동 버튼은 장면 오른쪽 위로 옮겼어요",
+    "title_en": "A brand-new look for the station",
+    "body_en": "• The Mine and the Lab are redrawn: deep night space with warm yellow windows and string lights\n• Crew and Chui appear much bigger, and the scene is taller\n• Fewer crew show at once, so you can tell who is who. The others take turns, and crew pinned to the scene always stay\n• Screens now share the same night navy and gold\n• The button to switch places moved to the top right of the scene"
+  },
+  {
+    "app": "station",
     "id": 14,
     "version": "0.1.14",
     "date": "2026-12-21",
@@ -181,6 +201,16 @@
   },
   {
     "app": "puzzle",
+    "id": 6,
+    "version": "0.1.5",
+    "date": "2026-12-26",
+    "title": "화면을 밝고 큼직하게 새로 그렸어요!",
+    "body": "어둡던 화면을 맑은 하늘과 공원으로 바꿨어요. 판은 하얗게, 그림과 버튼은 크게 바꿔 한눈에 보여요.\n첫 화면에는 츄이와 친구들이 나와서 반겨 줘요. 큰 버튼을 누르면 마지막에 하던 놀이를 바로 이어서 해요.\n강아지 집 정리의 집을 새로 그렸고, 되돌리기 같은 도구는 큰 그림 버튼이 됐어요.\n스테이지를 깨면 츄이와 친구들이 화면 가득 축하해 줘요.",
+    "title_en": "A brighter, bigger new look!",
+    "body_en": "The dark screens are now clear skies and a sunny park. Boards are white, and pictures and buttons are bigger, so everything is easy to see.\nChui and friends greet you on the home screen. Tap the big button to jump back into the game you played last.\nPuppy Houses has newly drawn houses, and tools like Undo are now big picture buttons.\nClear a stage and Chui's whole crew fills the screen to celebrate."
+  },
+  {
+    "app": "puzzle",
     "id": 5,
     "version": "0.1.4",
     "date": "2026-12-22",
@@ -228,6 +258,16 @@
     "body": "퍼즐 여덟 가지와 오늘의 도전이 기다려요. 매일 들어와 출석 선물과 미션을 받고, 친구 29마리를 모두 만나 보세요!",
     "title_en": "Chui's Puzzle Play is open!",
     "body_en": "Eight puzzle modes and a Daily Challenge are waiting. Check in every day for gifts and missions, and collect all 29 friends!"
+  },
+  {
+    "app": "defense",
+    "id": 7,
+    "version": "0.4.0",
+    "date": "2026-12-25",
+    "title": "게임이 새 옷을 입었어요",
+    "body": "• 전투 화면이 넓어졌어요. 배경이 화면 끝까지 차고, 위아래 정보는 나무판으로 깔끔하게 모았어요.\n• 보스가 훨씬 커졌고 보스 체력은 맨 위 큰 막대로 보여요. 적도 더 크고 또렷해요.\n• 웨이브 막대에 보스와 강화 카드가 나오는 자리가 미리 보여요.\n• 소환·강화 버튼이 커졌고, 쓸 수 있는 에너지가 소환 바로 위에 있어요.\n• 월드맵·크루·모집·상점·결과까지 모든 창을 밝은 크림색과 나무로 바꿨어요.",
+    "title_en": "A fresh new look",
+    "body_en": "• Battles feel bigger: the background fills the whole screen, and info sits neatly on wooden boards.\n• Bosses are much larger, with their health on one big bar at the top. Enemies are bigger and clearer too.\n• The wave bar shows where bosses and upgrade cards are coming up.\n• Summon and upgrade buttons are bigger, and your energy sits right above Summon.\n• The map, crew, recruit, shop and result screens now use bright cream and wood."
   },
   {
     "app": "defense",
